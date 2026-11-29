@@ -120,7 +120,7 @@ export function dictionary() {
     footer: {
       rights: 'Të gjitha të drejtat e rezervuara.',
       privacy: 'Politika e Privatësisë',
-      madeBy: 'Realizuar nga ZEROZERO Solutions',
+      madeBy: 'Realizuar nga ZEROZERO Accounting',
     },
     tools: {
       sectionTitle: 'Kalkulatori i Pagës Falas',

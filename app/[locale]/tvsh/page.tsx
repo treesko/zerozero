@@ -1,7 +1,7 @@
 import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
-import { TVSHCalculator } from '@/components/calculators/TVSHCalculator'
+import VatCalculator from '@/components/VatCalculator'
 import { RevealController } from '@/components/RevealController'
 import { BackToTop } from '@/components/BackToTop'
 import { BreadcrumbJsonLd } from '@/components/JsonLd'
@@ -26,7 +26,7 @@ export default async function TVSHPage({ params }: { params: Promise<Props['para
 
       <Section container className="pt-16">
         <div className="reveal">
-          <TVSHCalculator locale={locale} t={t.tvsh} />
+          <VatCalculator lang={locale} />
         </div>
       </Section>
 

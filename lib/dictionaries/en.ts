@@ -72,7 +72,7 @@ export function dictionary() {
       fields: { name: 'Name*', company: 'Company', email: 'Email*', phone: 'Phone', size: 'Company size', message: 'Message*' },
       checkbox: 'I agree to the privacy policy', submit: 'Send Message', success: 'Thanks! Your message has been sent. We’ll get back to you soon.'
     },
-    footer: { rights: 'All rights reserved.', privacy: 'Privacy Policy' },
+    footer: { rights: 'All rights reserved.', privacy: 'Privacy Policy', madeBy: 'Made by ZEROZERO Solutions' },
     tools: {
       sectionTitle: 'Free Salary Calculator',
       sectionSubtitle: 'Calculate your Kosovo net/gross salary with up-to-date tax rates',

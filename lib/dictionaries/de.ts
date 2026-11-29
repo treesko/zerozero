@@ -71,7 +71,7 @@ export function dictionary() {
       fields: { name: 'Name*', company: 'Unternehmen', email: 'E-Mail*', phone: 'Telefon', size: 'Unternehmensgröße', message: 'Nachricht*' },
       checkbox: 'Ich stimme der Datenschutzerklärung zu', submit: 'Nachricht senden', success: 'Danke! Ihre Nachricht wurde gesendet. Wir melden uns in Kürze.'
     },
-    footer: { rights: 'Alle Rechte vorbehalten.', privacy: 'Datenschutzerklärung' },
+    footer: { rights: 'Alle Rechte vorbehalten.', privacy: 'Datenschutzerklärung', madeBy: 'Entwickelt von ZEROZERO Solutions' },
     tools: {
       sectionTitle: 'Kostenloser Gehaltsrechner',
       sectionSubtitle: 'Berechnen Sie Ihr Kosovo Netto-/Bruttogehalt mit aktuellen Steuersätzen',

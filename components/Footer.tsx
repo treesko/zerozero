@@ -49,8 +49,9 @@ export function Footer({ locale, t }: { locale: 'en'|'sq'|'de', t: Dict }) {
           </div>
         </div>
 
-        <div className="mt-8 text-xs text-primary-500 dark:text-primary-400">
+        <div className="mt-8 flex flex-col gap-2 text-xs text-primary-500 dark:text-primary-400 md:flex-row md:items-center md:justify-between">
           <a href={`${base}/privacy`} className="hover:text-primary dark:hover:text-white">{t.footer.privacy}</a>
+          <span>{t.footer.madeBy}</span>
         </div>
       </div>
     </footer>

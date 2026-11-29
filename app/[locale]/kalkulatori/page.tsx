@@ -1,7 +1,7 @@
 import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
-import { KosovoSalaryCalculator } from '@/components/calculators/KosovoSalaryCalculator'
+import SalaryCalculator from '@/components/SalaryCalculator'
 import { RevealController } from '@/components/RevealController'
 import { BackToTop } from '@/components/BackToTop'
 import { BreadcrumbJsonLd } from '@/components/JsonLd'
@@ -26,7 +26,7 @@ export default async function CalculatorPage({ params }: { params: Promise<Props
 
       <Section container className="pt-16">
         <div className="reveal">
-          <KosovoSalaryCalculator locale={locale} t={t.tools.salary} />
+          <SalaryCalculator lang={locale} />
         </div>
       </Section>
 

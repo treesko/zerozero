@@ -23,9 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
   const { locale, slug } = await params
   const t = getDictionary(locale)
   const article = t.resourcesData.find((r: any) => r.slug === slug)
-  if (!article) return { title: `Resource – ${t.brand}` }
+  if (!article) return { title: { absolute: `${t.resources.title} | ${t.brand}` } }
   return {
-    title: `${article.title} – ${t.brand}`,
+    title: { absolute: `${article.title} | ${t.brand}` },
     description: article.excerpt,
     alternates: {
       canonical: `${BASE_URL}/${locale}/resources/${slug}`,
@@ -59,7 +59,7 @@ export default async function ResourcePage({ params }: { params: Promise<Props['
       <NavBar locale={locale} t={t} />
       <Section>
         <div className="mx-auto max-w-3xl">
-          <Link href={`/${locale}/resources`} className="text-sm font-medium text-accent hover:underline">← {t.resources.title}</Link>
+          <Link href={`/${locale}/resources`} className="text-sm font-medium text-accent hover:underline">&larr; {t.resources.title}</Link>
           <h1 className="mt-4 text-4xl font-extrabold text-primary dark:text-white">{article.title}</h1>
           <div className="prose prose-slate mt-6 max-w-none dark:prose-invert">
             <p>{article.content}</p>

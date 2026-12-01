@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { locales, getDictionary } from '@/lib/i18n'
+import { DEADLINES_SLUG } from '@/lib/site'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
 
@@ -60,6 +61,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: {
         languages: Object.fromEntries(
           locales.map((l) => [l, `${BASE_URL}/${l}/tvsh`])
+        ),
+      },
+    })
+
+    // Tax deadline calendar (each language has its own slug)
+    routes.push({
+      url: `${BASE_URL}/${locale}/${DEADLINES_SLUG[locale]}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+      alternates: {
+        languages: Object.fromEntries(
+          locales.map((l) => [l, `${BASE_URL}/${l}/${DEADLINES_SLUG[l]}`])
         ),
       },
     })

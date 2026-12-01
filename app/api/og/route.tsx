@@ -3,9 +3,9 @@ import { ImageResponse } from 'next/og'
 export const runtime = 'edge'
 
 const localeText: Record<string, { label: string; tagline: string }> = {
-  sq: { label: 'Kontabilitet', tagline: 'Saktësi. Qartësi. Besim.' },
-  en: { label: 'Accounting', tagline: 'Precision. Clarity. Confidence.' },
-  de: { label: 'Buchhaltung', tagline: 'Präzision. Klarheit. Vertrauen.' },
+  sq: { label: 'Kontabilitet, Tatime, Ekspertiza Financiare', tagline: 'Saktësi. Qartësi. Besim.' },
+  en: { label: 'Accounting, Tax, Financial Expertise', tagline: 'Precision. Clarity. Confidence.' },
+  de: { label: 'Buchhaltung, Steuern, Finanzgutachten', tagline: 'Präzision. Klarheit. Vertrauen.' },
 }
 
 export async function GET(request: Request) {
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #0a1628 0%, #185b9e 100%)',
+          background: 'linear-gradient(135deg, #050032 0%, #185b9e 100%)',
           fontFamily: 'system-ui, sans-serif',
         }}
       >
@@ -51,20 +51,20 @@ export async function GET(request: Request) {
         >
           <div
             style={{
-              fontSize: 72,
+              fontSize: 64,
               fontWeight: 800,
               color: '#ffffff',
               letterSpacing: '-0.02em',
             }}
           >
-            zerozero
+            ZEROZERO ACCOUNTING
           </div>
           <div
             style={{
-              fontSize: 28,
+              fontSize: 26,
               fontWeight: 500,
               color: '#31aeff',
-              letterSpacing: '0.15em',
+              letterSpacing: '0.08em',
               textTransform: 'uppercase',
             }}
           >

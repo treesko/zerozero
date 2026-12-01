@@ -1,57 +1,39 @@
-import Image from 'next/image'
 import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
 import { Button } from '@/components/Button'
 import { ServiceCard } from '@/components/cards/ServiceCard'
-import { TestimonialCard } from '@/components/cards/TestimonialCard'
 import { ContactForm } from '@/components/ContactForm'
+import { ContactInfo } from '@/components/ContactInfo'
+import { CredentialCard } from '@/components/CredentialCard'
+import { ToolCards } from '@/components/ToolCards'
+import { HeroDeadlineCard } from '@/components/HeroDeadlineCard'
+import { CallButton } from '@/components/CallButton'
 import { RevealController } from '@/components/RevealController'
 import { BackToTop } from '@/components/BackToTop'
-import { ToolsSection } from '@/components/calculators/ToolsSection'
 import { FAQ } from '@/components/FAQ'
-import { FAQPageJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd'
+import { FAQPageJsonLd } from '@/components/JsonLd'
 import { getDictionary } from '@/lib/i18n'
 import type { Metadata } from 'next'
 
 type Props = { params: { locale: 'en' | 'sq' | 'de' } }
 
-function HeroGraphic() {
-  return (
-    <div className="relative h-72 w-full overflow-hidden rounded-xl bg-gradient-to-br from-primary-50 to-accent-50 shadow-sm dark:from-primary-900 dark:to-primary-950 md:h-80 lg:h-96">
-      <svg className="absolute -left-6 -top-6 h-40 w-40 text-accent/30 dark:text-accent/40" viewBox="0 0 100 100" fill="none">
-        <circle cx="50" cy="50" r="48" stroke="currentColor" strokeWidth="2"/>
-      </svg>
-      <svg className="absolute bottom-6 right-6 h-28 w-28 text-primary/20 dark:text-accent/30" viewBox="0 0 100 100" fill="none">
-        <rect x="10" y="10" width="80" height="80" rx="10" stroke="currentColor" strokeWidth="2"/>
-      </svg>
-      <div className="absolute inset-6">
-        <div className="grid h-full grid-rows-3 gap-3">
-          <div className="rounded-md bg-white/80 p-4 shadow-sm dark:bg-primary-800/70">
-            <div className="h-2 w-1/3 rounded bg-accent/70"></div>
-            <div className="mt-3 flex items-end gap-2">
-              {[30, 50, 80, 45, 90].map((h, i) => (
-                <div key={i} className="w-5 rounded bg-primary-300 dark:bg-accent/50" style={{ height: `${h}%` }} />
-              ))}
-            </div>
-          </div>
-          <div className="rounded-md bg-white/80 p-4 shadow-sm dark:bg-primary-800/70">
-            <div className="h-2 w-24 rounded bg-primary-200 dark:bg-primary-600"></div>
-            <div className="mt-3 h-1.5 w-full rounded bg-accent/40 dark:bg-accent/50"></div>
-            <div className="mt-2 h-1.5 w-2/3 rounded bg-primary-300 dark:bg-primary-500"></div>
-          </div>
-          <div className="rounded-md bg-white/80 p-4 shadow-sm dark:bg-primary-800/70">
-            <div className="flex items-center justify-between">
-              <div className="h-2 w-28 rounded bg-primary-200 dark:bg-primary-600"></div>
-              <div className="h-6 w-16 rounded bg-accent/50 dark:bg-accent/60"></div>
-            </div>
-            <div className="mt-3 h-1.5 w-4/5 rounded bg-primary-200 dark:bg-primary-500"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
+const iconProps = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
+
+// One icon per service, in the order of t.services.items.
+const SERVICE_ICONS = [
+  <svg key="books" {...iconProps}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>,
+  <svg key="tax" {...iconProps}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M9 15l6-6" /><circle cx="9.5" cy="10.5" r=".5" /><circle cx="14.5" cy="14.5" r=".5" /></svg>,
+  <svg key="payroll" {...iconProps}><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" /></svg>,
+  <svg key="open" {...iconProps}><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /><path d="M9 21v-6h6v6" /></svg>,
+  <svg key="audit" {...iconProps}><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /><path d="m8.5 11 2 2 3.5-3.5" /></svg>,
+  <svg key="advice" {...iconProps}><path d="M3 3v18h18" /><path d="m7 15 4-4 3 3 5-6" /></svg>,
+  <svg key="expert" {...iconProps}><path d="m12 3 8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z" /><path d="m9 12 2 2 4-4" /></svg>,
+]
+
+const CheckIcon = ({ className }: { className?: string }) => (
+  <svg className={className} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+)
 
 export default async function Page({ params }: { params: Promise<Props['params']> }) {
   const { locale } = await params
@@ -69,22 +51,24 @@ export default async function Page({ params }: { params: Promise<Props['params']
             <p className="mb-8 max-w-xl text-lg text-primary-600 dark:text-primary-200">{t.hero.subtitle}</p>
             <div className="flex flex-wrap gap-3">
               <Button as="a" href={`/${locale}#contact`}>{t.hero.primaryCta}</Button>
-              <Button as="a" href={`/${locale}#services`} variant="secondary">{t.hero.secondaryCta}</Button>
+              <Button as="a" href={`/${locale}#services`} variant="secondary">{t.hero.servicesCta}</Button>
             </div>
           </div>
           <div className="reveal">
-            <HeroGraphic />
+            <HeroDeadlineCard locale={locale} t={t} />
           </div>
         </div>
       </Section>
 
-      {/* Trust / Stats Strip */}
+      {/* Highlights strip */}
       <Section container className="py-8">
         <div className="reveal grid grid-cols-2 gap-6 rounded-xl border border-primary-100 bg-white p-6 text-sm shadow-sm dark:border-primary-800 dark:bg-primary-900 md:grid-cols-4">
-          {t.stats.map((s) => (
-            <div key={s.label} className="text-center">
-              <div className="text-xl font-extrabold text-primary dark:text-white">{s.value}</div>
-              <div className="mt-1 text-primary-600 dark:text-primary-300">{s.label}</div>
+          {t.highlights.map((h) => (
+            <div key={h} className="flex flex-col items-center gap-2 text-center">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent/10 text-accent">
+                <CheckIcon />
+              </span>
+              <div className="font-bold text-primary dark:text-white">{h}</div>
             </div>
           ))}
         </div>
@@ -97,8 +81,8 @@ export default async function Page({ params }: { params: Promise<Props['params']
           <p className="reveal text-primary-600 dark:text-primary-300">{t.services.intro}</p>
         </div>
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {t.services.items.map((s) => (
-            <ServiceCard key={s.title} title={s.title} description={s.desc} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3h18v14H3z"/><path d="M3 7h18"/><path d="M7 21h10"/></svg>} />
+          {t.services.items.map((s, i) => (
+            <ServiceCard key={s.title} title={s.title} description={s.desc} items={s.subs} icon={SERVICE_ICONS[i % SERVICE_ICONS.length]} />
           ))}
         </div>
       </Section>
@@ -106,32 +90,43 @@ export default async function Page({ params }: { params: Promise<Props['params']
       {/* About */}
       <Section id="about">
         <div className="grid items-center gap-10 md:grid-cols-2">
-          {/* Photo */}
           <div className="reveal flex justify-center md:order-2">
-            <div className="relative h-64 w-64 overflow-hidden rounded-2xl shadow-lg md:h-80 md:w-80">
-              <Image
-                src="/images/hafiz-placeholder.svg"
-                alt="Hafiz Bajraktari"
-                fill
-                className="object-cover"
-              />
-            </div>
+            <CredentialCard name={t.credential.name} role={t.credential.role} company={t.credential.company} />
           </div>
-          {/* Text */}
           <div className="reveal md:order-1">
             <h2 className="mb-4 text-3xl font-bold text-primary dark:text-white">{t.about.title}</h2>
             <p className="mb-4 text-primary-700 dark:text-primary-200">{t.about.p1}</p>
             <p className="mb-6 text-primary-700 dark:text-primary-200">{t.about.p2}</p>
             <ul className="space-y-3">
               {t.about.bullets.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-primary-700 dark:text-primary-200">
-                  <svg className="mt-1 flex-shrink-0 text-accent" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                  <span>{item}</span>
+                <li key={item.title} className="flex items-start gap-3 text-primary-700 dark:text-primary-200">
+                  <CheckIcon className="mt-1 flex-shrink-0 text-accent" />
+                  <span><strong className="font-semibold text-primary dark:text-white">{item.title}:</strong> {item.desc}</span>
                 </li>
               ))}
             </ul>
+            <div className="mt-8">
+              <Button as="a" href={`/${locale}/team`} variant="secondary">{t.hero.secondaryCta}</Button>
+            </div>
           </div>
         </div>
+      </Section>
+
+      {/* How we start working together */}
+      <Section id="process" className="bg-primary-50 dark:bg-primary-900/50">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="reveal mb-3 text-3xl font-bold text-primary dark:text-white">{t.process.title}</h2>
+          <p className="reveal text-primary-600 dark:text-primary-300">{t.process.intro}</p>
+        </div>
+        <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {t.process.steps.map((step, i) => (
+            <li key={step.title} className="reveal rounded-xl border border-primary-100 bg-white p-6 shadow-sm dark:border-primary-800 dark:bg-primary-900">
+              <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent text-base font-bold text-white">{i + 1}</span>
+              <h3 className="mb-2 text-base font-semibold text-primary dark:text-white">{step.title}</h3>
+              <p className="text-sm text-primary-600 dark:text-primary-300">{step.desc.charAt(0).toUpperCase() + step.desc.slice(1)}</p>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       {/* Industries */}
@@ -140,41 +135,24 @@ export default async function Page({ params }: { params: Promise<Props['params']
           <h2 className="reveal mb-3 text-3xl font-bold text-primary dark:text-white">{t.industries.title}</h2>
           <p className="reveal text-primary-600 dark:text-primary-300">{t.industries.intro}</p>
         </div>
-        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {t.industries.items.map((c) => (
-            <div key={c.t} className="reveal rounded-full border border-primary-100 bg-white px-5 py-3 text-sm shadow-sm dark:border-primary-800 dark:bg-primary-900">
-              <div className="font-semibold text-primary dark:text-white">{c.t}</div>
-              <div className="text-primary-600 dark:text-primary-300">{c.d}</div>
-            </div>
+        <ul className="reveal mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2">
+          {t.industries.items.map((item) => (
+            <li key={item} className="rounded-full border border-primary-100 bg-white px-4 py-2 text-sm font-medium text-primary-700 shadow-sm dark:border-primary-800 dark:bg-primary-900 dark:text-primary-200">
+              {item}
+            </li>
           ))}
-        </div>
+          <li className="rounded-full bg-accent/10 px-4 py-2 text-sm font-semibold text-accent">{t.industries.more}</li>
+        </ul>
       </Section>
 
-      {/* Interactive Tools */}
-      <Section id="tools" className="bg-primary-50 dark:bg-primary-900/50">
-        <ToolsSection locale={locale} t={t.tools} />
-      </Section>
-
-      {/* Testimonials */}
-      <Section id="testimonials">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="reveal mb-3 text-3xl font-bold text-primary dark:text-white">{t.testimonials.title}</h2>
-          <p className="reveal text-primary-600 dark:text-primary-300">{t.testimonials.intro}</p>
-        </div>
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {t.testimonials.items.map((item) => (
-            <TestimonialCard key={item.quote} quote={item.quote} name={item.name} role={item.role} />
-          ))}
-        </div>
-      </Section>
-
-      {/* Resources */}
-      <Section id="resources">
+      {/* Resources: tools first, then articles */}
+      <Section id="resources" className="bg-primary-50 dark:bg-primary-900/50">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="reveal mb-3 text-3xl font-bold text-primary dark:text-white">{t.resources.title}</h2>
           <p className="reveal text-primary-600 dark:text-primary-300">{t.resources.intro}</p>
         </div>
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <ToolCards locale={locale} t={t} className="mt-10" />
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
           {t.resourcesData.slice(0, 3).map((a) => (
             <article key={a.slug} className="reveal rounded-xl border border-primary-100 bg-white p-6 shadow-sm dark:border-primary-800 dark:bg-primary-900">
               <h3 className="mb-2 text-base font-semibold text-primary dark:text-white">{a.title}</h3>
@@ -189,21 +167,25 @@ export default async function Page({ params }: { params: Promise<Props['params']
       </Section>
 
       {/* FAQ */}
-      <Section id="faq" className="bg-primary-50 dark:bg-primary-900/50">
+      <Section id="faq">
         <FAQ title={t.faq.title} intro={t.faq.intro} items={t.faq.items} />
         <FAQPageJsonLd items={t.faq.items} />
       </Section>
 
       {/* Contact */}
-      <Section id="contact">
+      <Section id="contact" className="bg-primary-50 dark:bg-primary-900/50">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="reveal mb-3 text-3xl font-bold text-primary dark:text-white">{t.contact.title}</h2>
           <p className="reveal text-primary-600 dark:text-primary-300">{t.contact.intro}</p>
         </div>
-        <ContactForm t={t} />
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <ContactForm t={t} />
+          <ContactInfo info={t.contact.info} />
+        </div>
       </Section>
 
       <Footer locale={locale} t={t} />
+      <CallButton label={t.nav.call} />
       <BackToTop />
       <RevealController />
     </main>
@@ -223,7 +205,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
   }
 
   return {
-    title: t.metaTitle,
+    title: { absolute: t.metaTitle },
     description: t.metaDescription,
     keywords: t.metaKeywords,
     alternates: {
@@ -236,9 +218,10 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
       },
     },
     openGraph: {
-      title: `${t.brand} – ${t.hero.title}`,
+      title: t.metaTitle,
       description: t.metaDescription,
       url: `${BASE_URL}/${locale}`,
+      siteName: t.brand,
       locale: localeToOg[locale] || 'en_US',
       alternateLocale: Object.entries(localeToOg)
         .filter(([l]) => l !== locale)
@@ -248,7 +231,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
           url: `/api/og?locale=${locale}`,
           width: 1200,
           height: 630,
-          alt: `${t.brand} – ${t.slogan}`,
+          alt: `${t.brand}. ${t.slogan}`,
         },
       ],
     },

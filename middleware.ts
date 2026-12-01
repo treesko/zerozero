@@ -6,6 +6,17 @@ const DEFAULT_LOCALE = 'sq'
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  // www.zerozero-ks.com -> zerozero-ks.com (301), keeping path and query.
+  const host = request.headers.get('host') || ''
+  if (host.startsWith('www.')) {
+    const url = request.nextUrl.clone()
+    url.host = host.slice(4)
+    url.port = ''
+    url.protocol = 'https'
+    return NextResponse.redirect(url, 301)
+  }
+
   // Ignore next internals and public files
   if (
     pathname.startsWith('/_next') ||

@@ -19,23 +19,23 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
+  // Every page sets its full title (already ending in "| ZEROZERO ACCOUNTING"),
+  // so the template must not add the name a second time.
   title: {
-    default: 'zerozero – Kontabilitet & Këshillim Financiar në Kosovë',
-    template: '%s | zerozero',
+    default: 'ZEROZERO ACCOUNTING | Kontabilitet, Tatime dhe Ekspertiza Financiare në Prishtinë',
+    template: '%s',
   },
   description:
-    'zerozero është firma premium e kontabilitetit dhe këshillimit financiar në Prishtinë, Kosovë. Ndihmojmë bizneset të kthejnë numrat në vendime të qarta. Saktësi. Qartësi. Besim.',
+    'ZEROZERO ACCOUNTING në Prishtinë: kontabilitet, deklarime në ATK, paga, hapje biznesi, auditim dhe ekspertiza financiare. Kontabilist i certifikuar.',
   keywords: [
     'kontabilitet', 'kontabilist Prishtinë', 'kontabilist Kosovë',
-    'mbajtje e librave', 'planifikim tatimor', 'këshillim financiar',
-    'pagat Kosovë', 'TVSH Kosovë', 'ATK', 'deklarim tatimor',
-    'raportim financiar', 'biznese të vogla Kosovë', 'startup Kosovë',
-    'llogaritës i pagës', 'kalkulatori i TVSH', 'kontabilitet Prishtinë',
-    'shërbime kontabiliteti', 'kontabilist', 'tatimi mbi të ardhurat',
+    'mbajtje e librave', 'deklarime tatimore', 'ATK', 'TVSH Kosovë',
+    'pagat Kosovë', 'hapje biznesi', 'auditim', 'ekspertiza financiare',
+    'ZEROZERO ACCOUNTING',
   ],
-  authors: [{ name: 'zerozero' }],
-  creator: 'zerozero',
-  publisher: 'zerozero',
+  authors: [{ name: 'ZEROZERO ACCOUNTING' }],
+  creator: 'ZEROZERO ACCOUNTING',
+  publisher: 'ZEROZERO ACCOUNTING L.L.C.',
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -48,24 +48,24 @@ export const metadata: Metadata = {
     locale: 'sq_AL',
     alternateLocale: ['en_US', 'de_DE'],
     url: BASE_URL,
-    siteName: 'zerozero',
-    title: 'zerozero – Kontabilitet & Këshillim Financiar në Kosovë',
+    siteName: 'ZEROZERO ACCOUNTING',
+    title: 'ZEROZERO ACCOUNTING | Kontabilitet, Tatime dhe Ekspertiza Financiare në Prishtinë',
     description:
-      'zerozero është firma premium e kontabilitetit dhe këshillimit financiar në Prishtinë, Kosovë. Saktësi. Qartësi. Besim.',
+      'ZEROZERO ACCOUNTING në Prishtinë: kontabilitet, deklarime në ATK, paga, hapje biznesi, auditim dhe ekspertiza financiare. Kontabilist i certifikuar.',
     images: [
       {
         url: '/api/og?locale=sq',
         width: 1200,
         height: 630,
-        alt: 'zerozero – Saktësi. Qartësi. Besim.',
+        alt: 'ZEROZERO ACCOUNTING. Saktësi. Qartësi. Besim.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'zerozero – Kontabilitet & Këshillim Financiar',
+    title: 'ZEROZERO ACCOUNTING | Kontabilitet, Tatime dhe Ekspertiza Financiare',
     description:
-      'Firma premium e kontabilitetit dhe këshillimit financiar në Prishtinë, Kosovë. Saktësi. Qartësi. Besim.',
+      'Kontabilitet, deklarime në ATK, paga, hapje biznesi, auditim dhe ekspertiza financiare në Prishtinë, Kosovë.',
     images: ['/api/og?locale=sq'],
   },
   robots: {

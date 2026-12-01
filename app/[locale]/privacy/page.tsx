@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
   const { locale } = await params
   const t = getDictionary(locale)
   return {
-    title: `${t.privacy.title} – ${t.brand}`,
+    title: { absolute: t.privacy.metaTitle },
     description: t.privacy.p1,
     alternates: {
       canonical: `${BASE_URL}/${locale}/privacy`,

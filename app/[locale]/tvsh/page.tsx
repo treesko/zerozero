@@ -2,7 +2,8 @@ import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
 import VatCalculator from '@/components/VatCalculator'
-import { RevealController } from '@/components/RevealController'
+import { ToolPage } from '@/components/ToolPage'
+import { CallButton } from '@/components/CallButton'
 import { BackToTop } from '@/components/BackToTop'
 import { BreadcrumbJsonLd } from '@/components/JsonLd'
 import { getDictionary } from '@/lib/i18n'
@@ -20,19 +21,19 @@ export default async function TVSHPage({ params }: { params: Promise<Props['para
     <main>
       <BreadcrumbJsonLd items={[
         { name: t.nav.home, url: `${BASE_URL}/${locale}` },
-        { name: t.tvsh.metaTitle.split(' | ')[0], url: `${BASE_URL}/${locale}/tvsh` },
+        { name: t.tvsh.h1, url: `${BASE_URL}/${locale}/tvsh` },
       ]} />
       <NavBar locale={locale} t={t} />
 
-      <Section container className="pt-16">
-        <div className="reveal">
+      <Section container className="pt-12">
+        <ToolPage copy={t.tvsh} contactHref={`/${locale}#contact`}>
           <VatCalculator lang={locale} />
-        </div>
+        </ToolPage>
       </Section>
 
       <Footer locale={locale} t={t} />
+      <CallButton label={t.nav.call} />
       <BackToTop />
-      <RevealController />
     </main>
   )
 }
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
   const t = getDictionary(locale)
 
   return {
-    title: t.tvsh.metaTitle,
+    title: { absolute: t.tvsh.metaTitle },
     description: t.tvsh.metaDescription,
     keywords: t.tvsh.metaKeywords,
     alternates: {

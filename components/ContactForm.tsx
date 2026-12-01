@@ -1,6 +1,7 @@
 "use client"
 import React from 'react'
 import { Button } from './Button'
+import { SITE } from '@/lib/site'
 
 type Dict = {
   contact: {
@@ -12,9 +13,13 @@ type Dict = {
       size: string
       message: string
     }
+    sizePlaceholder: string
+    sizeOptions: string[]
     checkbox: string
     submit: string
     success: string
+    error: string
+    mailSubject: string
     sending?: string
     errors?: {
       name?: string
@@ -144,17 +149,25 @@ export function ContactForm({ t }: { t: Dict }) {
     setStatus('submitting')
     setErrors({})
 
-    // Simulate API call (replace with actual API endpoint)
+    // The site has no mail server: the message is prepared in the visitor's own
+    // email app, addressed to info@zerozero-ks.com, and they press "Send" there.
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1500))
+      const f = t.contact.fields
+      const clean = (s: string) => s.replace(/\*$/, '')
+      const value = (k: string) => String(formData.get(k) || '').trim()
+      const lines = [
+        `${clean(f.name)}: ${value('name')}`,
+        `${clean(f.company)}: ${value('company')}`,
+        `${clean(f.email)}: ${value('email')}`,
+        `${clean(f.phone)}: ${value('phone')}`,
+        `${clean(f.size)}: ${value('size')}`,
+        '',
+        value('message'),
+      ]
+      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(t.contact.mailSubject)}&body=${encodeURIComponent(lines.join('\n'))}`
       setStatus('success')
       form.reset()
       setTouched(new Set())
-
-      // Auto-hide success message after 5 seconds
-      setTimeout(() => {
-        setStatus('idle')
-      }, 5000)
     } catch {
       setStatus('error')
     }
@@ -165,12 +178,12 @@ export function ContactForm({ t }: { t: Dict }) {
   const inputErrorClass = 'border-red-400 focus:border-red-400 focus:ring-red-200 dark:border-red-500'
 
   return (
-    <div className="mx-auto mt-8 max-w-3xl">
+    <div>
       {/* Status messages with aria-live for accessibility */}
       <div aria-live="polite" aria-atomic="true" className="sr-only">
-        {status === 'submitting' && 'Sending your message...'}
+        {status === 'submitting' && t.contact.sending}
         {status === 'success' && t.contact.success}
-        {status === 'error' && 'An error occurred. Please try again.'}
+        {status === 'error' && t.contact.error}
       </div>
 
       {status === 'success' && (
@@ -196,7 +209,7 @@ export function ContactForm({ t }: { t: Dict }) {
             <svg className="h-5 w-5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
             </svg>
-            <span>Something went wrong. Please try again.</span>
+            <span>{t.contact.error}</span>
           </div>
         </div>
       )}
@@ -204,7 +217,7 @@ export function ContactForm({ t }: { t: Dict }) {
       <form
         ref={formRef}
         onSubmit={onSubmit}
-        className="reveal grid grid-cols-1 gap-4 rounded-xl border border-primary-100 bg-white p-4 shadow-sm sm:p-6 md:grid-cols-2 dark:border-primary-800 dark:bg-primary-900"
+        className="reveal grid grid-cols-1 gap-4 rounded-xl border border-primary-100 bg-white p-4 shadow-sm sm:grid-cols-2 sm:p-6 dark:border-primary-800 dark:bg-primary-900"
         noValidate
       >
         {/* Name */}
@@ -293,16 +306,15 @@ export function ContactForm({ t }: { t: Dict }) {
             name="size"
             className={`${inputBaseClass} ${inputNormalClass} bg-white dark:bg-primary-900`}
           >
-            <option value="1-5">1-5 employees</option>
-            <option value="6-20">6-20 employees</option>
-            <option value="21-50">21-50 employees</option>
-            <option value="51-200">51-200 employees</option>
-            <option value="200+">200+ employees</option>
+            <option value="">{t.contact.sizePlaceholder}</option>
+            {t.contact.sizeOptions.map((opt) => (
+              <option key={opt} value={opt}>{opt}</option>
+            ))}
           </select>
         </div>
 
         {/* Message */}
-        <div className="md:col-span-2">
+        <div className="sm:col-span-2">
           <label htmlFor="message" className="mb-1 block text-sm font-medium text-primary-700 dark:text-primary-200">
             {t.contact.fields.message}
           </label>
@@ -326,7 +338,7 @@ export function ContactForm({ t }: { t: Dict }) {
         </div>
 
         {/* Checkbox */}
-        <div className="md:col-span-2">
+        <div className="sm:col-span-2">
           <div className="flex items-start gap-3">
             <input
               id="agree"
@@ -350,7 +362,7 @@ export function ContactForm({ t }: { t: Dict }) {
         </div>
 
         {/* Submit */}
-        <div className="md:col-span-2">
+        <div className="sm:col-span-2">
           <Button
             type="submit"
             className="w-full md:w-auto"

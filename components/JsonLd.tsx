@@ -1,113 +1,125 @@
 import { getDictionary } from '@/lib/i18n'
 import type { Locale } from '@/lib/i18n'
+import { SITE } from '@/lib/site'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
 
-const descriptions: Record<Locale, { org: string; service: string; site: string }> = {
+const descriptions: Record<Locale, { org: string; site: string }> = {
   sq: {
-    org: 'zerozero është firma premium e kontabilitetit dhe këshillimit financiar në Prishtinë, Kosovë. Ndihmojmë bizneset të kthejnë numrat në vendime të qarta.',
-    service: 'Shërbime moderne të kontabilitetit dhe këshillimit financiar për NVM-të, startup-et dhe freelancerët në Kosovë. Saktësi. Qartësi. Besim.',
-    site: 'Firma moderne e kontabilitetit dhe këshillimit financiar në Prishtinë, Kosovë. Saktësi. Qartësi. Besim.',
+    org: 'ZEROZERO ACCOUNTING është zyrë kontabiliteti në Prishtinë: kontabilitet, deklarime tatimore në ATK, paga, hapje biznesi, auditim, konsulencë financiare dhe ekspertiza financiare.',
+    site: 'ZEROZERO ACCOUNTING: kontabilitet, tatime dhe ekspertiza financiare në Prishtinë, Kosovë.',
   },
   en: {
-    org: 'zerozero is a premium accounting and advisory firm in Prishtina, Kosovo helping businesses turn numbers into clear decisions.',
-    service: 'Modern accounting and advisory services for SMBs, startups, and freelancers in Kosovo. Precision. Clarity. Confidence.',
-    site: 'Modern accounting and advisory firm in Prishtina, Kosovo. Precision. Clarity. Confidence.',
+    org: 'ZEROZERO ACCOUNTING is an accounting office in Prishtina: accounting, tax filings with TAK, payroll, business registration, audit, financial advisory and financial expertise.',
+    site: 'ZEROZERO ACCOUNTING: accounting, tax and financial expertise in Prishtina, Kosovo.',
   },
   de: {
-    org: 'zerozero ist eine Premium-Buchhaltungs- und Beratungsfirma in Prishtina, Kosovo, die Unternehmen hilft, Zahlen in klare Entscheidungen zu verwandeln.',
-    service: 'Moderne Buchhaltungs- und Beratungsdienstleistungen für KMU, Startups und Freelancer im Kosovo. Präzision. Klarheit. Vertrauen.',
-    site: 'Moderne Buchhaltungs- und Beratungsfirma in Prishtina, Kosovo. Präzision. Klarheit. Vertrauen.',
+    org: 'ZEROZERO ACCOUNTING ist ein Buchhaltungsbüro in Prishtina: Buchhaltung, Steuererklärungen bei der ATK, Lohnabrechnung, Firmengründung, Prüfung, Finanzberatung und Finanzgutachten.',
+    site: 'ZEROZERO ACCOUNTING: Buchhaltung, Steuern und Finanzgutachten in Prishtina, Kosovo.',
   },
+}
+
+const sameAs = [SITE.facebook, SITE.instagram, SITE.mapsUrl]
+
+const address = {
+  '@type': 'PostalAddress',
+  streetAddress: SITE.streetAddress,
+  addressLocality: SITE.locality,
+  postalCode: SITE.postalCode,
+  addressCountry: 'XK',
+}
+
+function JsonLdScript({ schema }: { schema: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 }
 
 export function OrganizationJsonLd({ locale }: { locale: string }) {
   const l = (locale as Locale) || 'sq'
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'zerozero',
-    url: BASE_URL,
-    logo: `${BASE_URL}/images/logo.svg`,
-    description: descriptions[l].org,
-    sameAs: [
-      'https://www.facebook.com/profile.php?id=61561896255149',
-      'https://www.instagram.com/zerozeroaccounting/',
-    ],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'customer service',
-      availableLanguage: ['English', 'Albanian', 'German'],
-    },
-  }
-
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    <JsonLdScript
+      schema={{
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: SITE.name,
+        legalName: SITE.legalName,
+        url: SITE.url,
+        logo: `${SITE.url}/images/logo.svg`,
+        description: descriptions[l]?.org ?? descriptions.sq.org,
+        telephone: SITE.phoneIntl,
+        email: SITE.email,
+        address,
+        sameAs,
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'customer service',
+          telephone: SITE.phoneIntl,
+          email: SITE.email,
+          areaServed: 'XK',
+          availableLanguage: ['Albanian', 'English', 'German'],
+        },
+      }}
     />
   )
 }
 
 export function AccountingServiceJsonLd({ locale }: { locale: string }) {
-  const l = (locale as Locale) || 'sq'
+  const l: Locale = locale === 'en' || locale === 'de' ? locale : 'sq'
   const t = getDictionary(l)
-
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'AccountingService',
-    name: 'zerozero',
-    url: BASE_URL,
-    logo: `${BASE_URL}/images/logo.svg`,
-    description: descriptions[l].service,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Prishtinë',
-      addressRegion: 'Kosovë',
-      addressCountry: 'XK',
-    },
-    areaServed: [
-      { '@type': 'Country', name: 'Kosovo' },
-      { '@type': 'Country', name: 'Albania' },
-      { '@type': 'Country', name: 'Germany' },
-    ],
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: t.services.title,
-      itemListElement: t.services.items.map((item) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: item.title,
-          description: item.desc,
-        },
-      })),
-    },
-  }
-
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    <JsonLdScript
+      schema={{
+        '@context': 'https://schema.org',
+        '@type': 'AccountingService',
+        name: SITE.name,
+        legalName: SITE.legalName,
+        url: SITE.url,
+        logo: `${SITE.url}/images/logo.svg`,
+        image: `${SITE.url}/images/logo.svg`,
+        description: descriptions[l].org,
+        telephone: SITE.phoneIntl,
+        email: SITE.email,
+        address,
+        geo: { '@type': 'GeoCoordinates', latitude: SITE.lat, longitude: SITE.lng },
+        hasMap: SITE.mapsUrl,
+        areaServed: { '@type': 'Country', name: 'Kosovo' },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: '09:00',
+            closes: '17:00',
+          },
+        ],
+        sameAs,
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: t.services.title,
+          itemListElement: t.services.items.map((item) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: item.title,
+              description: item.subs.length > 0 ? `${item.desc} ${item.subs.join(', ')}.` : item.desc,
+            },
+          })),
+        },
+      }}
     />
   )
 }
 
 export function WebSiteJsonLd({ locale }: { locale: string }) {
   const l = (locale as Locale) || 'sq'
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'zerozero',
-    url: BASE_URL,
-    description: descriptions[l].site,
-    inLanguage: ['en', 'sq', 'de'],
-  }
-
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    <JsonLdScript
+      schema={{
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: SITE.name,
+        url: SITE.url,
+        description: descriptions[l]?.site ?? descriptions.sq.site,
+        inLanguage: ['sq', 'en', 'de'],
+      }}
     />
   )
 }
@@ -115,23 +127,17 @@ export function WebSiteJsonLd({ locale }: { locale: string }) {
 type FAQItem = { question: string; answer: string }
 
 export function FAQPageJsonLd({ items }: { items: FAQItem[] }) {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: items.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  }
-
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    <JsonLdScript
+      schema={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: items.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      }}
     />
   )
 }
@@ -139,21 +145,18 @@ export function FAQPageJsonLd({ items }: { items: FAQItem[] }) {
 type BreadcrumbItem = { name: string; url: string }
 
 export function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] }) {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  }
-
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    <JsonLdScript
+      schema={{
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: items.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.name,
+          item: item.url,
+        })),
+      }}
     />
   )
 }
@@ -167,32 +170,23 @@ type ArticleJsonLdProps = {
 }
 
 export function ArticleJsonLd({ title, description, url, datePublished, dateModified }: ArticleJsonLdProps) {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: title,
-    description,
-    url,
-    datePublished: datePublished || new Date().toISOString(),
-    dateModified: dateModified || new Date().toISOString(),
-    author: {
-      '@type': 'Organization',
-      name: 'zerozero',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'zerozero',
-      logo: {
-        '@type': 'ImageObject',
-        url: `${BASE_URL}/images/logo.svg`,
-      },
-    },
-  }
-
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    <JsonLdScript
+      schema={{
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: title,
+        description,
+        url,
+        datePublished: datePublished || new Date().toISOString(),
+        dateModified: dateModified || new Date().toISOString(),
+        author: { '@type': 'Organization', name: SITE.name },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE.name,
+          logo: { '@type': 'ImageObject', url: `${BASE_URL}/images/logo.svg` },
+        },
+      }}
     />
   )
 }

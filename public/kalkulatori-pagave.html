@@ -289,6 +289,13 @@ function taxOf(base){
   if(b10>0){x+=b10*0.10;parts.push([t.b10,r2(b10*0.10)]);}
   return {t:r2(x),parts};
 }
+// Display only: the bracket rows must add up to the tax total. The total stays as
+// calculated; the last row shows the total minus the rows above it.
+function taxRows(R){
+  const rows=R.parts.map(p=>[p[0],p[1]]);
+  if(rows.length>1) rows[rows.length-1][1]=r2(R.tax-rows.slice(0,-1).reduce((a,p)=>a+p[1],0));
+  return rows;
+}
 function fromGross(g){
   g=r2(g);const pe=st.pen?r2(g*st.ee/100):0, pr=st.pen?r2(g*st.er/100):0, base=r2(g-pe), tx=taxOf(base), net=r2(base-tx.t);
   return {g,pe,pr,base,tax:tx.t,parts:tx.parts,net,cost:r2(g+pr)};
@@ -315,7 +322,7 @@ function calc(){
   h+=`<tr class="minus"><td>${t.eePen}${st.pen?' ('+st.ee+'%)':''}</td><td>${st.pen?'− '+fmt(R.pe):fmt(0)}</td></tr>`;
   h+=`<tr><td>${t.base}</td><td>${fmt(R.base)}</td></tr>`;
   h+=`<tr class="minus"><td>${t.incTax} (${st.tax?(st.emp==='s'?t.tS:t.tP):t.tNo})</td><td>${st.tax?'− '+fmt(R.tax):fmt(0)}</td></tr>`;
-  if(st.tax&&R.parts.length>1) R.parts.forEach(p=>{h+=`<tr><td class="brk" style="padding-left:14px">${p[0]}</td><td class="brk">${fmt(p[1])}</td></tr>`;});
+  if(st.tax&&R.parts.length>1) taxRows(R).forEach(p=>{h+=`<tr><td class="brk" style="padding-left:14px">${p[0]}</td><td class="brk">${fmt(p[1])}</td></tr>`;});
   h+=`<tr class="total"><td>${t.net}</td><td>${fmt(R.net)}</td></tr>`;
   h+=`<tr class="sec"><td colspan="2">${t.costSec}</td></tr>`;
   h+=`<tr><td>${t.erPen}${st.pen?' ('+st.er+'%)':''}</td><td>${fmt(R.pr)}</td></tr>`;
@@ -422,7 +429,7 @@ async function makePdf(R){
   row(t.eePen+(st.pen?' ('+st.ee+'%)':''),st.pen?'- '+fmt(R.pe):fmt(0),{red:st.pen});
   row(t.base,fmt(R.base));
   row(t.incTax+' ('+(st.tax?(st.emp==='s'?t.tS:t.tP):t.tNo)+')',st.tax?'- '+fmt(R.tax):fmt(0),{red:st.tax});
-  if(st.tax&&R.parts.length>1) R.parts.forEach(p=>row(p[0],fmt(p[1]),{small:1,ind:1}));
+  if(st.tax&&R.parts.length>1) taxRows(R).forEach(p=>row(p[0],fmt(p[1]),{small:1,ind:1}));
   row(t.net,fmt(R.net),{total:1});
   sec(t.costSec);
   row(t.erPen+(st.pen?' ('+st.er+'%)':''),fmt(R.pr));

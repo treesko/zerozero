@@ -86,3 +86,19 @@ test('salary net to gross returns the requested net for large amounts', () => {
   }
   assert.equal(missed, 0)
 })
+
+test('derived values above the limit stay exact: gross found from net, and yearly figures', () => {
+  for (const emp of ['p', 's']) {
+    paySt.emp = emp
+    for (let i = 0; i < 2000; i++) {
+      const c = i === 0 ? MAXC : MAXC - rand(MAXC / 10)
+      const r = pay.fromNet(c / 100) // the gross is larger than the input limit
+      const g = cents(r.g)
+      nearest(cents(r.pe), g * 5n, 100n, `pension at gross ${r.g}`)
+      assert.equal(cents(r.base), g - cents(r.pe))
+      assert.equal(cents(r.net), cents(r.base) - cents(r.tax))
+      assert.equal(cents(r.cost), g + cents(r.pr))
+      for (const x of [r.g, r.net, r.cost]) assert.equal(cents(Math.round((x * 12 + Number.EPSILON) * 100) / 100), cents(x) * 12n)
+    }
+  }
+})

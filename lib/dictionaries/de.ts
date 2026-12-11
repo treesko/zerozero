@@ -380,7 +380,7 @@ export function dictionary() {
         },
         {
           "question": "Wann muss ich mich für die MwSt. registrieren?",
-          "answer": "Die MwSt.-Registrierung ist verpflichtend, wenn der Umsatz des Unternehmens innerhalb des Kalenderjahres die Schwelle von 30,000 € überschreitet. Unternehmen mit einem Umsatz unter dieser Schwelle können sich freiwillig registrieren. Ab der Registrierung berechnet das Unternehmen die MwSt. auf seinen Rechnungen und erklärt sie monatlich bei der ATK."
+          "answer": "Die MwSt.-Registrierung ist verpflichtend, wenn der Umsatz des Unternehmens innerhalb des Kalenderjahres die Schwelle von 30.000 € überschreitet. Unternehmen mit einem Umsatz unter dieser Schwelle können sich freiwillig registrieren. Ab der Registrierung berechnet das Unternehmen die MwSt. auf seinen Rechnungen und erklärt sie monatlich bei der ATK."
         },
         {
           "question": "Wie finde ich den Nettobetrag aus einem Betrag mit MwSt.?",

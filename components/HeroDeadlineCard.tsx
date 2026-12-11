@@ -29,7 +29,7 @@ export function HeroDeadlineCard({ locale, t }: { locale: Locale; t: Dict }) {
           <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border border-white/10" aria-hidden="true" />
           <div className="relative flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-white">{c.label}</span>
-            <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#185b9e]">{when}</span>
+            <span className="rounded-full bg-[#31aeff] px-3 py-1 text-xs font-semibold text-[#050032]">{when}</span>
           </div>
           <p className="relative mt-3 text-3xl font-extrabold leading-tight">
             {dayMonth(next.date, locale)}

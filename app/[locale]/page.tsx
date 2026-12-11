@@ -121,7 +121,7 @@ export default async function Page({ params }: { params: Promise<Props['params']
         <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {t.process.steps.map((step, i) => (
             <li key={step.title} className="reveal rounded-xl border border-primary-100 bg-white p-6 shadow-sm dark:border-primary-800 dark:bg-primary-900">
-              <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-base font-bold text-white">{i + 1}</span>
+              <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent text-base font-bold text-[#050032]">{i + 1}</span>
               <h3 className="mb-2 text-base font-semibold text-primary dark:text-white">{step.title}</h3>
               <p className="text-sm text-primary-600 dark:text-primary-300">{step.desc.charAt(0).toUpperCase() + step.desc.slice(1)}</p>
             </li>

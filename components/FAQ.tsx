@@ -26,7 +26,7 @@ function FAQItem({ question, answer, isOpen, onToggle }: FAQItem & { isOpen: boo
         <span
           className={cn(
             'flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-primary-200 text-primary-600 transition-all dark:border-primary-700 dark:text-primary-300',
-            isOpen && 'rotate-45 bg-primary border-primary text-white dark:bg-primary dark:border-primary dark:text-white'
+            isOpen && 'rotate-45 bg-accent border-accent text-[#050032] dark:bg-accent dark:border-accent dark:text-[#050032]'
           )}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">

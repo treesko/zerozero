@@ -81,7 +81,7 @@ export function DeadlinesPage({ locale }: { locale: Locale }) {
                           <span className="text-xs text-primary-600 dark:text-primary-300">{weekdayName(item.actual, locale)}</span>
                         </div>
                         {isNext && (
-                          <span className="mt-1 inline-block rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">{t.deadlines.next}</span>
+                          <span className="mt-1 inline-block rounded-full bg-[#31aeff] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#050032]">{t.deadlines.next}</span>
                         )}
                         {isPast && (
                           <span className="mt-1 inline-block rounded-full bg-primary-100 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary-600 dark:bg-primary-800 dark:text-primary-300">{t.deadlines.passed}</span>

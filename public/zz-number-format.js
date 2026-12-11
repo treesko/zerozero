@@ -12,6 +12,7 @@
     else if (/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.') // 1.500,00
     // While typing, e.g. "1,5000" on the way to 15,000, or "1,"
     else if (/^\d+(,\d*)*(,\d{3,}|,)(\.\d*)?$/.test(s)) s = s.replace(/,/g, '')
+    else if (/^\d{1,3}(,\d{3})+,\d{1,2}$/.test(s)) s = s.replace(/,/g, '') // typing 1,234,567
     else return null // not a number we can read safely
     var x = parseFloat(s)
     return isFinite(x) ? x : null

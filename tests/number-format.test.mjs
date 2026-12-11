@@ -21,6 +21,12 @@ test('half-typed and unreadable input', () => {
   for (const bad of ['abc', '-5', '1,50.00', '1.2.3', '1,,5x']) assert.equal(parse(bad), null, bad)
 })
 
+test('typing large amounts never shows an error', () => {
+  for (const full of ['1,234,567', '12,345,678.50', '1,000,000'])
+    for (let i = 1; i <= full.length; i++) assert.notEqual(parse(full.slice(0, i)), null, full.slice(0, i))
+  assert.equal(parse('1,234,567'), 1234567)
+})
+
 test('format and round trip', () => {
   assert.equal(format(1000), '1,000.00')
   assert.equal(format(1.5), '1.50')

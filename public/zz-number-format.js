@@ -24,7 +24,10 @@
   function ungroup(s) {
     return /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(String(s)) ? String(s).replace(/,/g, '') : s
   }
-  var api = { parse: parse, format: format, ungroup: ungroup }
+  // Largest amount a visitor may enter. Results stay exact to the cent far beyond it
+  // (see tests/large-amounts.test.mjs).
+  var MAX = 999999999.99
+  var api = { parse: parse, format: format, ungroup: ungroup, MAX: MAX }
   if (typeof module !== 'undefined' && module.exports) module.exports = api
   else root.ZZNum = api
 })(this)

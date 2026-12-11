@@ -99,6 +99,12 @@
   /* Draw the calculator only when it is filled in, so nothing jumps while loading. */
   html:not(.ready) .grid,html:not(.ready) .toast{visibility:hidden}
   .boot-err{max-width:980px;margin:8px auto;padding:16px;border:2px solid var(--red);border-radius:12px;background:#fff;color:var(--navy);font-weight:600;text-align:center}
+  /* long amounts: columns may shrink, and the summary boxes stack */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid>*{min-width:0}
+  @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+  .big.long,.year.long{grid-template-columns:minmax(0,1fr)}
+  .tw td:last-child{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -208,7 +214,10 @@ document.addEventListener('DOMContentLoaded',function(){
   function ungroup(s) {
     return /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(String(s)) ? String(s).replace(/,/g, '') : s
   }
-  var api = { parse: parse, format: format, ungroup: ungroup }
+  // Largest amount a visitor may enter. Results stay exact to the cent far beyond it
+  // (see tests/large-amounts.test.mjs).
+  var MAX = 999999999.99
+  var api = { parse: parse, format: format, ungroup: ungroup, MAX: MAX }
   if (typeof module !== 'undefined' && module.exports) module.exports = api
   else root.ZZNum = api
 })(this)
@@ -216,7 +225,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script>
 const T={
- sq:{badNum:'Shumë e palexueshme. Shkruajeni p.sh. 1,500.50',inputs:'Të dhënat',what:'Çfarë doni të llogaritni?',g2n:'Bruto në Neto',n2g:'Neto në Bruto',amtG:'Paga bruto mujore',amtN:'Paga neto mujore që dëshironi',
+ sq:{tooBig:'Shuma më e madhe e lejuar është 999,999,999.99 €',badNum:'Shumë e palexueshme. Shkruajeni p.sh. 1,500.50',inputs:'Të dhënat',what:'Çfarë doni të llogaritni?',g2n:'Bruto në Neto',n2g:'Neto në Bruto',amtG:'Paga bruto mujore',amtN:'Paga neto mujore që dëshironi',
   done:'Gati',emp:'Lloji i punëdhënësit',primary:'Primar',secondary:'Sekondar',tax:'Tatimi në pagë',withTax:'Me tatim',noTax:'Pa tatim',
   pen:'Kontributi pensional',withPen:'Me<span class="lg"> kontribut</span>',noPen:'Pa<span class="lg"> kontribut</span>',adv:'Opsione të avancuara',
   eeRate:'Kontributi i punëtorit',erRate:'Kontributi i punëdhënësit',advHint:'Norma e detyrueshme është 5% + 5%. Kontributet vullnetare mund të rriten deri në 15% për secilën palë.',
@@ -227,7 +236,7 @@ const T={
   copy:'Kopjo',reset:'Rifillo',pdf:'Shkarko ose ndaj PDF',pdfTitle:'Llogaritja e pagës',date:'Data',dirL:'Llogaritja',pdfNote:'Normat sipas legjislacionit në fuqi në Kosovë (2026): kontributi pensional 5% + 5%; tatimi te punëdhënësi primar 0% deri në 250 €, 8% nga 250 € deri në 450 €, 10% mbi 450 €; te punëdhënësi sekondar 10%. Ky dokument është informues dhe nuk zëvendëson deklarimin zyrtar në ATK dhe Trust.',pdfMade:'Përgatitur me Kalkulatorin e Pagave të ZEROZERO ACCOUNTING',pdfErr:'PDF nuk mund të krijohej në këtë shfletues',copied:'Rezultati u kopjua',noCopy:'Kopjimi nuk u lejua në këtë shfletues',
   note:'<span class="brk">Normat sipas legjislacionit në fuqi në Kosovë (2026). Kalkulatori është informues; për llogaritje zyrtare dhe deklarime në ATK dhe Trust, kontaktoni ZEROZERO ACCOUNTING.</span>',
   emp1:'Primar',emp2:'Sekondar',hdr:'Llogaritja e pagës (ZEROZERO ACCOUNTING)'},
- en:{badNum:'This amount cannot be read. Write it like 1,500.50',inputs:'Inputs',what:'What do you want to calculate?',g2n:'Gross to Net',n2g:'Net to Gross',amtG:'Monthly gross salary',amtN:'Desired monthly net salary',
+ en:{tooBig:'The largest amount allowed is €999,999,999.99',badNum:'This amount cannot be read. Write it like 1,500.50',inputs:'Inputs',what:'What do you want to calculate?',g2n:'Gross to Net',n2g:'Net to Gross',amtG:'Monthly gross salary',amtN:'Desired monthly net salary',
   done:'Done',emp:'Employer type',primary:'Primary',secondary:'Secondary',tax:'Income tax',withTax:'With tax',noTax:'No tax',
   pen:'Pension contribution',withPen:'With<span class="lg"> pension</span>',noPen:'No<span class="lg"> pension</span>',adv:'Advanced options',
   eeRate:'Employee contribution',erRate:'Employer contribution',advHint:'The mandatory rate is 5% + 5%. Voluntary contributions can go up to 15% for each side.',
@@ -238,7 +247,7 @@ const T={
   copy:'Copy',reset:'Reset',pdf:'Download or share PDF',pdfTitle:'Salary calculation',date:'Date',dirL:'Calculation',pdfNote:'Rates according to the legislation in force in Kosovo (2026): pension contribution 5% + 5%; tax with the primary employer 0% up to €250, 8% from €250 to €450, 10% above €450; with a secondary employer 10%. This document is for information only and does not replace official filings with TAK and Trust.',pdfMade:'Prepared with the ZEROZERO ACCOUNTING Salary Calculator',pdfErr:'The PDF could not be created in this browser',copied:'Result copied',noCopy:'Copying is not allowed in this browser',
   note:'<b>How is it calculated?</b><br>The employee pension contribution is deducted from the gross salary; the remainder is the taxable income. For the <b>primary</b> employer, tax is progressive on a monthly basis: <b>0%</b> up to €250, <b>8%</b> from €250.01 to €450 and <b>10%</b> above €450. For a <b>secondary</b> employer a flat <b>10%</b> applies to the full taxable income. The employer contribution is not deducted from the employee\'s salary; it is added to the employer\'s cost.<br><span class="brk">Rates according to the legislation in force in Kosovo (2026). This calculator is for information only; for official calculations and filings with TAK and Trust, contact ZEROZERO ACCOUNTING.</span>',
   emp1:'Primary',emp2:'Secondary',hdr:'Salary calculation (ZEROZERO ACCOUNTING)'},
- de:{badNum:'Betrag nicht lesbar. Schreiben Sie z. B. 1,500.50',inputs:'Eingaben',what:'Was möchten Sie berechnen?',g2n:'Brutto zu Netto',n2g:'Netto zu Brutto',amtG:'Monatliches Bruttogehalt',amtN:'Gewünschtes monatliches Nettogehalt',
+ de:{tooBig:'Der höchste zulässige Betrag ist 999,999,999.99 €',badNum:'Betrag nicht lesbar. Schreiben Sie z. B. 1,500.50',inputs:'Eingaben',what:'Was möchten Sie berechnen?',g2n:'Brutto zu Netto',n2g:'Netto zu Brutto',amtG:'Monatliches Bruttogehalt',amtN:'Gewünschtes monatliches Nettogehalt',
   done:'Fertig',emp:'Art des Arbeitgebers',primary:'Haupt',secondary:'Neben',tax:'Lohnsteuer',withTax:'Mit Steuer',noTax:'Ohne Steuer',
   pen:'Rentenbeitrag',withPen:'Mit<span class="lg"> Beitrag</span>',noPen:'Ohne<span class="lg"> Beitrag</span>',adv:'Erweiterte Optionen',
   eeRate:'Arbeitnehmerbeitrag',erRate:'Arbeitgeberbeitrag',advHint:'Der Pflichtsatz beträgt 5% + 5%. Freiwillige Beiträge sind bis zu 15% je Seite möglich.',
@@ -290,11 +299,11 @@ function fromNet(n){
   for(let d=-0.05;d<=0.05;d=r2(d+0.01)){const x=fromGross(g+d);if(x.net===r2(n)) return x;}
   return fromGross(g);
 }
-function parseAmt(){const x=ZZNum.parse($('amt').value);return x===null?0:x;}
+function parseAmt(){const x=ZZNum.parse($('amt').value);return x===null||x>ZZNum.MAX?0:x;}
 
 let last=null;
 function calc(){
-  const bad=ZZNum.parse($('amt').value)===null;$('amtErr').hidden=!bad;
+  const n=ZZNum.parse($('amt').value),bad=n===null||n>ZZNum.MAX;$('amtErr').hidden=!bad;$('amtErr').textContent=n===null?t.badNum:t.tooBig;
   const R=st.dir==='g2n'?fromGross(parseAmt()):fromNet(parseAmt());last=bad?null:R;const g2n=st.dir==='g2n';
   $('amtLbl').textContent=g2n?t.amtG:t.amtN;
   $('vG').textContent=fmt(R.g); $('vN').textContent=fmt(R.net);
@@ -311,6 +320,7 @@ function calc(){
   h+=`<tr><td>${t.trust}</td><td>${fmt(r2(R.pe+R.pr))}</td></tr>`;
   h+=`<tr class="total" style="border-bottom:0"><td style="border-bottom:0">${t.cost}</td><td style="border-bottom:0">${fmt(R.cost)}</td></tr>`;
   $('tbl').innerHTML=h;
+  const long=fmt(R.cost*12).length>13;document.querySelector('.big').classList.toggle('long',fmt(R.g).length>13);document.querySelector('.year').classList.toggle('long',long);
   $('yG').textContent=fmt(r2(R.g*12)); $('yN').textContent=fmt(r2(R.net*12)); $('yC').textContent=fmt(r2(R.cost*12));
   const tot=R.cost||1;
   $('bar').innerHTML=[[R.net,'var(--sky)'],[R.pe,'var(--blue)'],[R.tax,'#f2a541'],[R.pr,'#99c2eb']].map(([v,c])=>`<div style="width:${v/tot*100}%;background:${c}"></div>`).join('');

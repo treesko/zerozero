@@ -78,6 +78,12 @@
   /* Draw the calculator only when it is filled in, so nothing jumps while loading. */
   html:not(.ready) .grid,html:not(.ready) .toast{visibility:hidden}
   .boot-err{max-width:980px;margin:8px auto;padding:16px;border:2px solid var(--red);border-radius:12px;background:#fff;color:var(--navy);font-weight:600;text-align:center}
+  /* long amounts: columns may shrink, and the summary boxes stack */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid>*{min-width:0}
+  @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+  .big.long,.year.long{grid-template-columns:minmax(0,1fr)}
+  .tw td:last-child{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -163,7 +169,10 @@ document.addEventListener('DOMContentLoaded',function(){
   function ungroup(s) {
     return /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(String(s)) ? String(s).replace(/,/g, '') : s
   }
-  var api = { parse: parse, format: format, ungroup: ungroup }
+  // Largest amount a visitor may enter. Results stay exact to the cent far beyond it
+  // (see tests/large-amounts.test.mjs).
+  var MAX = 999999999.99
+  var api = { parse: parse, format: format, ungroup: ungroup, MAX: MAX }
   if (typeof module !== 'undefined' && module.exports) module.exports = api
   else root.ZZNum = api
 })(this)
@@ -171,7 +180,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script>
 const T={
- sq:{badNum:'Shumë e palexueshme. Shkruajeni p.sh. 1,500.50',inputs:'Të dhënat',rate:'Norma e TVSH',std:'standarde',red:'e reduktuar',total:'Totali me TVSH',base:'Baza pa TVSH',vat:'TVSH',vatShort:'TVSH',
+ sq:{tooBig:'Shuma më e madhe e lejuar është 999,999,999.99 €',badNum:'Shumë e palexueshme. Shkruajeni p.sh. 1,500.50',inputs:'Të dhënat',rate:'Norma e TVSH',std:'standarde',red:'e reduktuar',total:'Totali me TVSH',base:'Baza pa TVSH',vat:'TVSH',vatShort:'TVSH',
   src:'po llogaritet nga kjo',hint:'Shkruani shumën në cilindo rresht: nga baza gjeni TVSH dhe totalin, nga TVSH gjeni bazën dhe totalin, ose nga totali gjeni bazën dhe TVSH.',
   result:'Rezultati',baseS:'Baza',totalS:'Totali',calc:'Llogaritja',from:'Nga',fromT:'totali me TVSH',fromB:'baza pa TVSH',fromV:'shuma e TVSH',
   formula:'Formula',fT:'Baza = Totali / (1 + {r}%)',fB:'TVSH = Baza × {r}%',fV:'Baza = TVSH / {r}%',
@@ -180,7 +189,7 @@ const T={
   pdfMade:'Përgatitur me Kalkulatorin e TVSH-së të ZEROZERO ACCOUNTING',hdr:'Llogaritja e TVSH-së (ZEROZERO ACCOUNTING)',
   pdfNote:'Normat e TVSH në Kosovë: 18% norma standarde dhe 8% norma e reduktuar për mallrat dhe shërbimet e përcaktuara me ligj. Ky dokument është informues dhe nuk zëvendëson faturën apo deklarimin zyrtar në ATK.',
   note:'<span class="brk">Norma standarde e TVSH në Kosovë është 18%, ndërsa norma e reduktuar 8% vlen për mallrat dhe shërbimet e përcaktuara me ligj. Kalkulatori është informues; për pyetje rreth TVSH dhe deklarimeve në ATK, kontaktoni ZEROZERO ACCOUNTING.</span>'},
- en:{badNum:'This amount cannot be read. Write it like 1,500.50',inputs:'Inputs',rate:'VAT rate',std:'standard',red:'reduced',total:'Total incl. VAT',base:'Net amount (excl. VAT)',vat:'VAT',vatShort:'VAT',
+ en:{tooBig:'The largest amount allowed is €999,999,999.99',badNum:'This amount cannot be read. Write it like 1,500.50',inputs:'Inputs',rate:'VAT rate',std:'standard',red:'reduced',total:'Total incl. VAT',base:'Net amount (excl. VAT)',vat:'VAT',vatShort:'VAT',
   src:'calculating from this',hint:'Enter an amount in any row: from the net amount get VAT and the total, from VAT get the net amount and the total, or from the total get the net amount and VAT.',
   result:'Result',baseS:'Net',totalS:'Total',calc:'Calculation',from:'From',fromT:'total incl. VAT',fromB:'net amount',fromV:'VAT amount',
   formula:'Formula',fT:'Net = Total / (1 + {r}%)',fB:'VAT = Net × {r}%',fV:'Net = VAT / {r}%',
@@ -189,7 +198,7 @@ const T={
   pdfMade:'Prepared with the ZEROZERO ACCOUNTING VAT Calculator',hdr:'VAT calculation (ZEROZERO ACCOUNTING)',
   pdfNote:'VAT rates in Kosovo: 18% standard rate and 8% reduced rate for goods and services defined by law. This document is for information only and does not replace an invoice or an official filing with TAK.',
   note:'<span class="brk">The standard VAT rate in Kosovo is 18%; the reduced 8% rate applies to goods and services defined by law. This calculator is for information only; for VAT questions and filings with TAK, contact ZEROZERO ACCOUNTING.</span>'},
- de:{badNum:'Betrag nicht lesbar. Schreiben Sie z. B. 1,500.50',inputs:'Eingaben',rate:'MwSt.-Satz',std:'Normalsatz',red:'ermäßigt',total:'Gesamt inkl. MwSt.',base:'Netto (ohne MwSt.)',vat:'MwSt.',vatShort:'MwSt.',
+ de:{tooBig:'Der höchste zulässige Betrag ist 999,999,999.99 €',badNum:'Betrag nicht lesbar. Schreiben Sie z. B. 1,500.50',inputs:'Eingaben',rate:'MwSt.-Satz',std:'Normalsatz',red:'ermäßigt',total:'Gesamt inkl. MwSt.',base:'Netto (ohne MwSt.)',vat:'MwSt.',vatShort:'MwSt.',
   src:'wird daraus berechnet',hint:'Geben Sie einen Betrag in eine beliebige Zeile ein: aus dem Nettobetrag MwSt. und Gesamt, aus der MwSt. Netto und Gesamt, oder aus dem Gesamtbetrag Netto und MwSt.',
   result:'Ergebnis',baseS:'Netto',totalS:'Gesamt',calc:'Berechnung',from:'Aus',fromT:'Gesamt inkl. MwSt.',fromB:'Nettobetrag',fromV:'MwSt.-Betrag',
   formula:'Formel',fT:'Netto = Gesamt / (1 + {r}%)',fB:'MwSt. = Netto × {r}%',fV:'Netto = MwSt. / {r}%',
@@ -211,7 +220,7 @@ const $=id=>document.getElementById(id);
 const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
 const fmt=x=>L==='en'?'€'+ZZNum.format(x):ZZNum.format(x)+' €';
 const fin=x=>ZZNum.format(x);
-function parse(v){const x=ZZNum.parse(v);return x===null?0:x;}
+function parse(v){const x=ZZNum.parse(v);return x===null||x>ZZNum.MAX?0:x;}
 
 let last=null;
 function compute(){
@@ -222,12 +231,13 @@ function compute(){
   return {b,v,tot};
 }
 function render(){
-  const bad=ZZNum.parse($(st.src).value)===null;$('numErr').hidden=!bad;
+  const n=ZZNum.parse($(st.src).value),bad=n===null||n>ZZNum.MAX;$('numErr').hidden=!bad;$('numErr').textContent=n===null?t.badNum:t.tooBig;
   const R=compute();last=bad?null:R;
   ['total','base','vat'].forEach(id=>{$('f-'+id).classList.toggle('src',id===st.src);
     if(id!==st.src) $(id).value=fin(id==='total'?R.tot:id==='base'?R.b:R.v);});
   const vl=t.vat+' ('+st.rate+'%)';
   $('vatLbl').textContent=vl; $('vatS').textContent=vl;
+  document.querySelector('.big').classList.toggle('long',fmt(R.tot).length>11);
   $('vB').textContent=fmt(R.b); $('vV').textContent=fmt(R.v); $('vT').textContent=fmt(R.tot);
   const fr={total:t.fromT,base:t.fromB,vat:t.fromV}[st.src];
   const fo={total:t.fT,base:t.fB,vat:t.fV}[st.src].replace('{r}',st.rate);

@@ -18,7 +18,7 @@ function Row({ icon, label, children }: { icon: React.ReactNode; label: string; 
         {icon}
       </span>
       <div className="min-w-0">
-        <div className="text-xs font-semibold uppercase tracking-wider text-primary-500 dark:text-primary-400">{label}</div>
+        <div className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300">{label}</div>
         <div className="text-sm font-medium text-primary-800 dark:text-white">{children}</div>
       </div>
     </div>

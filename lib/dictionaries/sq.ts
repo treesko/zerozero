@@ -186,10 +186,10 @@ export function dictionary() {
       contactTitle: 'Kontakti',
     },
     calculator: {
-      metaTitle: 'Kalkulatori i Pagës në Kosovë – Bruto në Neto | ZEROZERO',
+      metaTitle: 'Kalkulatori i Pagës në Kosovë: Bruto në Neto | ZEROZERO ACCOUNTING',
       metaDescription: 'Llogaritni pagën bruto në neto ose neto në bruto në Kosovë. Kalkulator falas për pagat, tatimin dhe kontributet pensionale.',
       metaKeywords: ['kalkulator i pagës', 'kalkulator i pagave', 'paga bruto', 'paga neto', 'bruto në neto', 'neto në bruto', 'llogaritja e pagës në Kosovë', 'tatimi në paga', 'kontributet pensionale', 'paga në Kosovë', 'kalkulator bruto neto'],
-      h1: 'Kalkulatori i Pagës në Kosovë – Bruto në Neto dhe Neto në Bruto',
+      h1: 'Kalkulatori i Pagës në Kosovë: Bruto në Neto dhe Neto në Bruto',
       intro: [
         'Llogaritni pagën tuaj neto nga paga bruto ose pagën bruto nga paga neto, shpejt dhe lehtë me kalkulatorin falas të ZEROZERO ACCOUNTING.',
         'Kalkulatori është përshtatur për sistemin e tatimit në paga në Kosovë dhe ju mundëson të bëni llogaritje për punëdhënësin primar ose sekondar, me ose pa kontribut pensional.',
@@ -240,11 +240,11 @@ export function dictionary() {
         note: 'Vlera mujore me kontribut pensional 5% + 5%, të llogaritura me këtë kalkulator.',
         columns: ['Punëdhënësi', 'Paga bruto', 'Paga neto', 'Kosto totale e punëdhënësit'],
         rows: [
-          ['Primar', '500,00 €', '456,50 €', '525,00 €'],
-          ['Primar', '784,79 €', '700,00 €', '824,03 €'],
-          ['Primar', '800,00 €', '713,00 €', '840,00 €'],
-          ['Primar', '1.000,00 €', '884,00 €', '1.050,00 €'],
-          ['Sekondar', '500,00 €', '427,50 €', '525,00 €'],
+          ['Primar', '500.00 €', '456.50 €', '525.00 €'],
+          ['Primar', '784.79 €', '700.00 €', '824.03 €'],
+          ['Primar', '800.00 €', '713.00 €', '840.00 €'],
+          ['Primar', '1,000.00 €', '884.00 €', '1,050.00 €'],
+          ['Sekondar', '500.00 €', '427.50 €', '525.00 €'],
         ],
       },
       faqTitle: 'Pyetjet më të shpeshta',
@@ -293,7 +293,7 @@ export function dictionary() {
       intro: 'Llogaritni bazën, TVSH dhe totalin me normën standarde 18% ose me normën e reduktuar 8%.',
       howTitle: 'Si llogaritet?',
       how: [
-        'Nga totali: Baza = Totali / 1,18 (ose / 1,08), TVSH = Totali minus Baza.',
+        'Nga totali: Baza = Totali / 1.18 (ose / 1.08), TVSH = Totali minus Baza.',
         'Nga baza: TVSH = Baza × 18% (ose 8%), Totali = Baza + TVSH.',
         'Nga TVSH: Baza = TVSH / 18% (ose 8%), Totali = Baza + TVSH.',
       ],

@@ -347,7 +347,7 @@ export function ContactForm({ t }: { t: Dict }) {
               required
               aria-invalid={errors.agree ? 'true' : undefined}
               aria-describedby={errors.agree ? 'agree-error' : undefined}
-              className="mt-1 h-5 w-5 rounded border-primary-300 text-accent focus:ring-accent"
+              className="mt-1 h-5 w-5 rounded border-primary-300 text-primary dark:text-accent focus:ring-accent"
               onChange={handleCheckboxChange}
             />
             <label htmlFor="agree" className="text-sm text-primary-700 dark:text-primary-200">

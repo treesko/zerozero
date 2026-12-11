@@ -179,10 +179,10 @@ export function dictionary() {
       contactTitle: 'Contact',
     },
     calculator: {
-      metaTitle: 'Kosovo Salary Calculator – Gross to Net | ZEROZERO',
+      metaTitle: 'Kosovo Salary Calculator: Gross to Net | ZEROZERO ACCOUNTING',
       metaDescription: 'Calculate gross to net or net to gross salary in Kosovo. Free calculator for salaries, payroll tax and pension contributions.',
       metaKeywords: ['salary calculator Kosovo', 'payroll calculator Kosovo', 'gross salary', 'net salary', 'gross to net', 'net to gross', 'payroll tax Kosovo', 'pension contributions Kosovo'],
-      h1: 'Kosovo Salary Calculator – Gross to Net and Net to Gross',
+      h1: 'Kosovo Salary Calculator: Gross to Net and Net to Gross',
       intro: [
         'Calculate your net salary from gross, or your gross salary from net, quickly and easily with the free ZEROZERO ACCOUNTING calculator.',
         'The calculator follows the Kosovo payroll tax system and lets you calculate for a primary or secondary employer, with or without pension contributions.',

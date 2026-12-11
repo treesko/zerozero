@@ -59,7 +59,7 @@ export default async function ResourcePage({ params }: { params: Promise<Props['
       <NavBar locale={locale} t={t} />
       <Section>
         <div className="mx-auto max-w-3xl">
-          <Link href={`/${locale}/resources`} className="text-sm font-medium text-accent hover:underline">&larr; {t.resources.title}</Link>
+          <Link href={`/${locale}/resources`} className="text-sm font-medium text-primary dark:text-accent hover:underline">&larr; {t.resources.title}</Link>
           <h1 className="mt-4 text-4xl font-extrabold text-primary dark:text-white">{article.title}</h1>
           <div className="prose prose-slate mt-6 max-w-none dark:prose-invert">
             <p>{article.content}</p>

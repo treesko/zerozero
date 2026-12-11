@@ -20,6 +20,7 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
   const [scrolled, setScrolled] = useState(false)
   const [mounted, setMounted] = useState(false)
   const toolsRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
   const base = `/${locale}`
   const isHome = pathname === base
@@ -36,6 +37,15 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+  }, [open])
+
+  // Move keyboard focus into the mobile menu when it opens; Escape closes it.
+  useEffect(() => {
+    if (!open) return
+    const focus = window.setTimeout(() => closeRef.current?.focus(), 50)
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('keydown', onKey)
+    return () => { window.clearTimeout(focus); document.removeEventListener('keydown', onKey) }
   }, [open])
 
   // Close the tools dropdown on outside click or Escape.
@@ -82,14 +92,16 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
     <div
       id="mobile-menu"
       className={cn(
-        'lg:hidden fixed inset-0 z-[9999] w-full max-w-full overflow-x-hidden bg-white dark:bg-primary-950 transition-opacity duration-300',
-        open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+        'lg:hidden fixed inset-0 z-[9999] w-full max-w-full overflow-x-hidden bg-white dark:bg-primary-950 transition-all duration-300',
+        // invisible also removes the closed menu from the keyboard and screen readers
+        open ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
       )}
       aria-hidden={!open}
     >
       <div className="flex items-center justify-between border-b border-primary-100 bg-white px-6 py-4 dark:border-primary-800 dark:bg-primary-950">
         <a href={base} onClick={() => setOpen(false)} className="flex-shrink-0">{logo('sm')}</a>
         <button
+          ref={closeRef}
           onClick={() => setOpen(false)}
           className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-primary-200 text-primary-700 hover:bg-primary-50 active:bg-primary-100 dark:border-primary-700 dark:text-primary-200 dark:hover:bg-primary-800"
           aria-label={t.nav.menuClose}
@@ -160,7 +172,7 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
                     type="button"
                     className={cn(
                       'nav-underline inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium transition-colors',
-                      toolsActive ? 'text-accent' : 'text-primary-700 hover:text-primary dark:text-primary-200 dark:hover:text-white'
+                      toolsActive ? 'text-primary dark:text-accent' : 'text-primary-700 hover:text-primary dark:text-primary-200 dark:hover:text-white'
                     )}
                     aria-haspopup="true"
                     aria-expanded={toolsOpen}
@@ -177,7 +189,7 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
                           href={x.href}
                           className={cn(
                             'block rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-primary-50 dark:hover:bg-primary-800',
-                            pathname === x.href ? 'text-accent' : 'text-primary-700 dark:text-primary-200'
+                            pathname === x.href ? 'text-primary dark:text-accent' : 'text-primary-700 dark:text-primary-200'
                           )}
                           onClick={() => setToolsOpen(false)}
                         >
@@ -193,7 +205,7 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
                   href={l.href}
                   className={cn(
                     'nav-underline whitespace-nowrap text-sm font-medium transition-colors',
-                    l.active ? 'text-accent dark:text-accent' : 'text-primary-700 hover:text-primary dark:text-primary-200 dark:hover:text-white'
+                    l.active ? 'text-primary dark:text-accent' : 'text-primary-700 hover:text-primary dark:text-primary-200 dark:hover:text-white'
                   )}
                   aria-current={l.active ? 'page' : undefined}
                 >
@@ -268,8 +280,8 @@ function LangSwitcher({ locale, mobile }: { locale: Locale, mobile?: boolean }) 
             'font-semibold uppercase tracking-wide transition-colors',
             mobile ? 'px-3 py-2 text-sm' : 'px-1.5 py-1 text-xs',
             l.code === locale
-              ? 'text-primary dark:text-white'
-              : 'text-primary-400 hover:text-primary dark:text-primary-400 dark:hover:text-white'
+              ? 'text-primary underline underline-offset-4 dark:text-white'
+              : 'text-primary-600 hover:text-primary dark:text-primary-300 dark:hover:text-white'
           )}
         >
           {l.label}

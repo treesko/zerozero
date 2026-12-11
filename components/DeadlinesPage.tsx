@@ -75,19 +75,19 @@ export function DeadlinesPage({ locale }: { locale: Locale }) {
                         )}
                       >
                         <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-                          <span className={cn('text-base font-bold', isNext ? 'text-[#31aeff]' : 'text-primary dark:text-white')}>
+                          <span className={cn('text-base font-bold', isNext ? 'text-primary dark:text-accent' : 'text-primary dark:text-white')}>
                             {dayMonth(item.actual, locale)}
                           </span>
-                          <span className="text-xs text-primary-500 dark:text-primary-400">{weekdayName(item.actual, locale)}</span>
+                          <span className="text-xs text-primary-600 dark:text-primary-300">{weekdayName(item.actual, locale)}</span>
                         </div>
                         {isNext && (
-                          <span className="mt-1 inline-block rounded-full bg-[#31aeff] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">{t.deadlines.next}</span>
+                          <span className="mt-1 inline-block rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">{t.deadlines.next}</span>
                         )}
                         {isPast && (
                           <span className="mt-1 inline-block rounded-full bg-primary-100 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary-600 dark:bg-primary-800 dark:text-primary-300">{t.deadlines.passed}</span>
                         )}
                         <p className="mt-1 text-sm text-primary-700 dark:text-primary-200">{item.label[locale]}</p>
-                        {note && <p className="mt-1 text-xs italic text-primary-500 dark:text-primary-400">{note}</p>}
+                        {note && <p className="mt-1 text-xs italic text-primary-600 dark:text-primary-300">{note}</p>}
                       </li>
                     )
                   })}

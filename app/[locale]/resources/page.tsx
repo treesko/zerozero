@@ -51,7 +51,7 @@ export default async function ResourcesPage({ params }: { params: Promise<Props[
                 <Link href={`/${locale}/resources/${a.slug}`} className="hover:underline">{a.title}</Link>
               </h2>
               <p className="mb-3 text-sm text-primary-600 dark:text-primary-300">{a.excerpt}</p>
-              <Link href={`/${locale}/resources/${a.slug}`} className="text-sm font-semibold text-accent hover:underline">{t.resources.readMore}</Link>
+              <Link href={`/${locale}/resources/${a.slug}`} className="text-sm font-semibold text-primary dark:text-accent hover:underline">{t.resources.readMore}</Link>
             </article>
           ))}
         </div>

@@ -179,10 +179,10 @@ export function dictionary() {
       contactTitle: 'Kontakt',
     },
     calculator: {
-      metaTitle: 'Gehaltsrechner Kosovo – Brutto zu Netto | ZEROZERO',
+      metaTitle: 'Gehaltsrechner Kosovo: Brutto zu Netto | ZEROZERO ACCOUNTING',
       metaDescription: 'Brutto zu Netto oder Netto zu Brutto im Kosovo berechnen. Kostenloser Rechner für Gehälter, Lohnsteuer und Rentenbeiträge.',
       metaKeywords: ['Gehaltsrechner Kosovo', 'Lohnrechner Kosovo', 'Bruttogehalt', 'Nettogehalt', 'Brutto Netto', 'Netto Brutto', 'Lohnsteuer Kosovo', 'Rentenbeitrag Kosovo'],
-      h1: 'Gehaltsrechner Kosovo – Brutto zu Netto und Netto zu Brutto',
+      h1: 'Gehaltsrechner Kosovo: Brutto zu Netto und Netto zu Brutto',
       intro: [
         'Berechnen Sie schnell und einfach Ihr Nettogehalt aus dem Brutto oder das Bruttogehalt aus dem Netto mit dem kostenlosen Rechner von ZEROZERO ACCOUNTING.',
         'Der Rechner folgt dem Lohnsteuersystem im Kosovo und rechnet für Haupt- oder Nebenarbeitgeber, mit oder ohne Rentenbeitrag.',
@@ -233,11 +233,11 @@ export function dictionary() {
         note: 'Monatliche Beträge mit 5% + 5% Rentenbeitrag, berechnet mit diesem Rechner.',
         columns: ['Arbeitgeber', 'Bruttogehalt', 'Nettogehalt', 'Gesamtkosten Arbeitgeber'],
         rows: [
-          ['Haupt', '500,00 €', '456,50 €', '525,00 €'],
-          ['Haupt', '784,79 €', '700,00 €', '824,03 €'],
-          ['Haupt', '800,00 €', '713,00 €', '840,00 €'],
-          ['Haupt', '1.000,00 €', '884,00 €', '1.050,00 €'],
-          ['Neben', '500,00 €', '427,50 €', '525,00 €'],
+          ['Haupt', '500.00 €', '456.50 €', '525.00 €'],
+          ['Haupt', '784.79 €', '700.00 €', '824.03 €'],
+          ['Haupt', '800.00 €', '713.00 €', '840.00 €'],
+          ['Haupt', '1,000.00 €', '884.00 €', '1,050.00 €'],
+          ['Neben', '500.00 €', '427.50 €', '525.00 €'],
         ],
       },
       faqTitle: 'Häufige Fragen',
@@ -286,7 +286,7 @@ export function dictionary() {
       intro: 'Berechnen Sie Netto, MwSt. und Gesamtbetrag mit dem Normalsatz von 18% oder dem ermäßigten Satz von 8%.',
       howTitle: 'Wie wird gerechnet?',
       how: [
-        'Aus dem Gesamtbetrag: Netto = Gesamt / 1,18 (oder / 1,08), MwSt. = Gesamt minus Netto.',
+        'Aus dem Gesamtbetrag: Netto = Gesamt / 1.18 (oder / 1.08), MwSt. = Gesamt minus Netto.',
         'Aus dem Nettobetrag: MwSt. = Netto × 18% (oder 8%), Gesamt = Netto + MwSt.',
         'Aus der MwSt.: Netto = MwSt. / 18% (oder 8%), Gesamt = Netto + MwSt.',
       ],

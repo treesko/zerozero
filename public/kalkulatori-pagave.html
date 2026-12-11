@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#0c3156;--text:#1a3a5c;--blue:#185b9e;--blue2:#144d86;--sky:#31aeff;--bg:#cce0f5;--soft:#e8f2fb;--line:#cce0f5;--muted:#5a7290;--red:#dc2626}
+  :root{--navy:#0c3156;--text:#1a3a5c;--blue:#185b9e;--blue2:#144d86;--sky:#31aeff;--bg:#cce0f5;--soft:#e8f2fb;--line:#cce0f5;--muted:#465f7e;--red:#dc2626}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:transparent}
   body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);padding:4px}
@@ -18,7 +18,7 @@
   label.lbl{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:14px 0 6px}
   .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:999px;padding:4px;gap:4px}
   .seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--blue2);padding:10px 6px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
-  .seg button.on{background:var(--sky);color:#fff;box-shadow:0 3px 10px rgba(49,174,255,.35)}
+  .seg button.on{background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(49,174,255,.35)}
   .amount{position:relative}
   .amount input{width:100%;font:inherit;font-size:30px;font-weight:700;color:var(--blue);border:2px solid #99c2eb;border-radius:12px;padding:12px 50px 12px 16px;outline:none;transition:.15s;background:rgba(232,242,251,.5)}
   .amount input:focus{border-color:var(--sky)}
@@ -37,7 +37,7 @@
   .big small{display:block;font-size:14px;color:var(--blue)}
   .big b{display:block;font-size:26px;font-weight:700;line-height:1.25;margin-top:2px}
   .bxG{background:var(--bg)} .bxG b{color:var(--navy)}
-  .bxN{background:rgba(49,174,255,.1)} .bxN b{color:var(--sky)}
+  .bxN{background:rgba(49,174,255,.1)} .bxN b{color:var(--blue)}
   .big .main{outline:2px solid var(--sky);outline-offset:-2px}
   .tw{border:1px solid var(--line);border-radius:12px;overflow:hidden}
   .tw table td{padding:9px 14px}
@@ -60,7 +60,7 @@
   .actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
   .actions #pdf{flex-basis:100%}
   .actions button{flex:1;border:0;font:inherit;font-size:14px;font-weight:600;padding:11px;border-radius:999px;cursor:pointer}
-  .btn1{background:var(--sky);color:var(--navy)}
+  .btn1{background:var(--blue);color:#fff}
   .btn1{color:#fff}
   .btn2{background:var(--soft);color:var(--blue)}
   .note{grid-column:1/-1;font-size:12.5px;color:var(--muted);line-height:1.7}
@@ -90,11 +90,14 @@
     td{padding:7px 2px}
     .year b{font-size:12.5px}
     body.typing .live{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;
-      background:var(--sky);color:#fff;border-radius:12px;padding:9px 12px}
+      background:var(--blue);color:#fff;border-radius:12px;padding:9px 12px}
     .live small{display:block;font-size:11px;color:#e6f5ff}
     .live b{font-size:22px;font-weight:700}
     .live button{border:0;background:#fff;color:var(--blue);font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:10px}
   }
+  .err{color:var(--red);font-size:12.5px;font-weight:600;margin-top:6px}
+  /* Draw the calculator only when it is filled in, so nothing jumps while loading. */
+  html:not(.ready) .grid,html:not(.ready) .toast{visibility:hidden}
 </style>
 </head>
 <body>
@@ -107,11 +110,12 @@
       </div>
       <div class="full">
         <label class="lbl" id="amtLbl"></label>
-        <div class="amount"><input id="amt" type="text" inputmode="decimal" enterkeyhint="done" value="800" autocomplete="off"><span>€</span></div>
+        <div class="amount"><input id="amt" type="text" inputmode="decimal" enterkeyhint="done" value="800.00" autocomplete="off" aria-labelledby="amtLbl" aria-describedby="amtErr"><span>€</span></div>
+        <p class="err" id="amtErr" role="alert" data-t="badNum" hidden></p>
         <div class="live" id="live"><div><small id="lLbl"></small><b id="lV"></b></div><button type="button" id="done" data-t="done"></button></div>
         <div class="chips" id="chips">
           <button data-a="500">500 €</button><button data-a="600">600 €</button><button data-a="800">800 €</button>
-          <button data-a="1000">1 000 €</button><button data-a="1500">1 500 €</button><button data-a="2000">2 000 €</button>
+          <button data-a="1000">1,000 €</button><button data-a="1500">1,500 €</button><button data-a="2000">2,000 €</button>
         </div>
         <label class="lbl" data-t="emp"></label>
         <div class="seg" id="emp"><button data-v="p" class="on" data-t="primary"></button><button data-v="s" data-t="secondary"></button></div>
@@ -163,9 +167,10 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/zz-number-format.js"></script>
 <script>
 const T={
- sq:{inputs:'Të dhënat',what:'Çfarë doni të llogaritni?',g2n:'Bruto në Neto',n2g:'Neto në Bruto',amtG:'Paga bruto mujore',amtN:'Paga neto mujore që dëshironi',
+ sq:{badNum:'Shumë e palexueshme. Shkruajeni p.sh. 1,500.50',inputs:'Të dhënat',what:'Çfarë doni të llogaritni?',g2n:'Bruto në Neto',n2g:'Neto në Bruto',amtG:'Paga bruto mujore',amtN:'Paga neto mujore që dëshironi',
   done:'Gati',emp:'Lloji i punëdhënësit',primary:'Primar',secondary:'Sekondar',tax:'Tatimi në pagë',withTax:'Me tatim',noTax:'Pa tatim',
   pen:'Kontributi pensional',withPen:'Me<span class="lg"> kontribut</span>',noPen:'Pa<span class="lg"> kontribut</span>',adv:'Opsione të avancuara',
   eeRate:'Kontributi i punëtorit',erRate:'Kontributi i punëdhënësit',advHint:'Norma e detyrueshme është 5% + 5%. Kontributet vullnetare mund të rriten deri në 15% për secilën palë.',
@@ -174,9 +179,9 @@ const T={
   costSec:'Kosto për punëdhënësin',erPen:'Kontributi pensional i punëdhënësit',trust:'Kontributi total në Trust',cost:'Kosto totale e punëdhënësit',
   yGross:'Bruto vjetore',yNet:'Neto vjetore',yCost:'Kosto vjetore',deduct:'Zbritjet e punonjësit',lNet:'Neto',lEe:'Kontributi i punëtorit',lTax:'Tatimi',lEr:'Kontributi i punëdhënësit',
   copy:'Kopjo',reset:'Rifillo',pdf:'Shkarko ose ndaj PDF',pdfTitle:'Llogaritja e pagës',date:'Data',dirL:'Llogaritja',pdfNote:'Normat sipas legjislacionit në fuqi në Kosovë (2026): kontributi pensional 5% + 5%; tatimi te punëdhënësi primar 0% deri në 250 €, 8% nga 250 € deri në 450 €, 10% mbi 450 €; te punëdhënësi sekondar 10%. Ky dokument është informues dhe nuk zëvendëson deklarimin zyrtar në ATK dhe Trust.',pdfMade:'Përgatitur me Kalkulatorin e Pagave të ZEROZERO ACCOUNTING',pdfErr:'PDF nuk mund të krijohej në këtë shfletues',copied:'Rezultati u kopjua',noCopy:'Kopjimi nuk u lejua në këtë shfletues',
-  note:'<b>Si llogaritet?</b><br>Kontributi pensional i punëtorit zbritet nga paga bruto dhe pjesa që mbetet është baza e tatueshme. Te punëdhënësi <b>primar</b> tatimi llogaritet në mënyrë progresive në baza mujore: <b>0%</b> deri në 250 €, <b>8%</b> nga 250,01 € deri në 450 € dhe <b>10%</b> mbi 450 €. Te punëdhënësi <b>sekondar</b> aplikohet norma fikse prej <b>10%</b> në tërë bazën e tatueshme. Kontributi i punëdhënësit nuk zbritet nga paga e punëtorit, por i shtohet kostos së punëdhënësit.<br><span class="brk">Normat sipas legjislacionit në fuqi në Kosovë (2026). Kalkulatori është informues; për llogaritje zyrtare dhe deklarime në ATK dhe Trust, kontaktoni ZEROZERO ACCOUNTING.</span>',
+  note:'<span class="brk">Normat sipas legjislacionit në fuqi në Kosovë (2026). Kalkulatori është informues; për llogaritje zyrtare dhe deklarime në ATK dhe Trust, kontaktoni ZEROZERO ACCOUNTING.</span>',
   emp1:'Primar',emp2:'Sekondar',hdr:'Llogaritja e pagës (ZEROZERO ACCOUNTING)'},
- en:{inputs:'Inputs',what:'What do you want to calculate?',g2n:'Gross to Net',n2g:'Net to Gross',amtG:'Monthly gross salary',amtN:'Desired monthly net salary',
+ en:{badNum:'This amount cannot be read. Write it like 1,500.50',inputs:'Inputs',what:'What do you want to calculate?',g2n:'Gross to Net',n2g:'Net to Gross',amtG:'Monthly gross salary',amtN:'Desired monthly net salary',
   done:'Done',emp:'Employer type',primary:'Primary',secondary:'Secondary',tax:'Income tax',withTax:'With tax',noTax:'No tax',
   pen:'Pension contribution',withPen:'With<span class="lg"> pension</span>',noPen:'No<span class="lg"> pension</span>',adv:'Advanced options',
   eeRate:'Employee contribution',erRate:'Employer contribution',advHint:'The mandatory rate is 5% + 5%. Voluntary contributions can go up to 15% for each side.',
@@ -187,7 +192,7 @@ const T={
   copy:'Copy',reset:'Reset',pdf:'Download or share PDF',pdfTitle:'Salary calculation',date:'Date',dirL:'Calculation',pdfNote:'Rates according to the legislation in force in Kosovo (2026): pension contribution 5% + 5%; tax with the primary employer 0% up to €250, 8% from €250 to €450, 10% above €450; with a secondary employer 10%. This document is for information only and does not replace official filings with TAK and Trust.',pdfMade:'Prepared with the ZEROZERO ACCOUNTING Salary Calculator',pdfErr:'The PDF could not be created in this browser',copied:'Result copied',noCopy:'Copying is not allowed in this browser',
   note:'<b>How is it calculated?</b><br>The employee pension contribution is deducted from the gross salary; the remainder is the taxable income. For the <b>primary</b> employer, tax is progressive on a monthly basis: <b>0%</b> up to €250, <b>8%</b> from €250.01 to €450 and <b>10%</b> above €450. For a <b>secondary</b> employer a flat <b>10%</b> applies to the full taxable income. The employer contribution is not deducted from the employee\'s salary; it is added to the employer\'s cost.<br><span class="brk">Rates according to the legislation in force in Kosovo (2026). This calculator is for information only; for official calculations and filings with TAK and Trust, contact ZEROZERO ACCOUNTING.</span>',
   emp1:'Primary',emp2:'Secondary',hdr:'Salary calculation (ZEROZERO ACCOUNTING)'},
- de:{inputs:'Eingaben',what:'Was möchten Sie berechnen?',g2n:'Brutto zu Netto',n2g:'Netto zu Brutto',amtG:'Monatliches Bruttogehalt',amtN:'Gewünschtes monatliches Nettogehalt',
+ de:{badNum:'Betrag nicht lesbar. Schreiben Sie z. B. 1,500.50',inputs:'Eingaben',what:'Was möchten Sie berechnen?',g2n:'Brutto zu Netto',n2g:'Netto zu Brutto',amtG:'Monatliches Bruttogehalt',amtN:'Gewünschtes monatliches Nettogehalt',
   done:'Fertig',emp:'Art des Arbeitgebers',primary:'Haupt',secondary:'Neben',tax:'Lohnsteuer',withTax:'Mit Steuer',noTax:'Ohne Steuer',
   pen:'Rentenbeitrag',withPen:'Mit<span class="lg"> Beitrag</span>',noPen:'Ohne<span class="lg"> Beitrag</span>',adv:'Erweiterte Optionen',
   eeRate:'Arbeitnehmerbeitrag',erRate:'Arbeitgeberbeitrag',advHint:'Der Pflichtsatz beträgt 5% + 5%. Freiwillige Beiträge sind bis zu 15% je Seite möglich.',
@@ -196,7 +201,7 @@ const T={
   costSec:'Kosten für den Arbeitgeber',erPen:'Rentenbeitrag Arbeitgeber',trust:'Gesamtbeitrag an Trust',cost:'Gesamtkosten Arbeitgeber',
   yGross:'Brutto jährlich',yNet:'Netto jährlich',yCost:'Kosten jährlich',deduct:'Abzüge Arbeitnehmer',lNet:'Netto',lEe:'Arbeitnehmerbeitrag',lTax:'Steuer',lEr:'Arbeitgeberbeitrag',
   copy:'Kopieren',reset:'Zurücksetzen',pdf:'PDF herunterladen oder teilen',pdfTitle:'Gehaltsberechnung',date:'Datum',dirL:'Berechnung',pdfNote:'Sätze nach geltendem Recht im Kosovo (2026): Rentenbeitrag 5% + 5%; Steuer beim Hauptarbeitgeber 0% bis 250 €, 8% von 250 € bis 450 €, 10% über 450 €; beim Nebenarbeitgeber 10%. Dieses Dokument dient nur zur Information und ersetzt keine offiziellen Meldungen an ATK und Trust.',pdfMade:'Erstellt mit dem Gehaltsrechner von ZEROZERO ACCOUNTING',pdfErr:'Das PDF konnte in diesem Browser nicht erstellt werden',copied:'Ergebnis kopiert',noCopy:'Kopieren ist in diesem Browser nicht erlaubt',
-  note:'<b>Wie wird gerechnet?</b><br>Der Rentenbeitrag des Arbeitnehmers wird vom Bruttogehalt abgezogen; der Rest ist das steuerpflichtige Einkommen. Beim <b>Hauptarbeitgeber</b> ist die Steuer monatlich progressiv: <b>0%</b> bis 250 €, <b>8%</b> von 250,01 € bis 450 € und <b>10%</b> über 450 €. Beim <b>Nebenarbeitgeber</b> gilt ein fester Satz von <b>10%</b> auf das gesamte steuerpflichtige Einkommen. Der Arbeitgeberbeitrag wird nicht vom Gehalt abgezogen, sondern erhöht die Kosten des Arbeitgebers.<br><span class="brk">Sätze nach geltendem Recht im Kosovo (2026). Der Rechner dient nur zur Information; für offizielle Berechnungen und Meldungen an ATK und Trust kontaktieren Sie ZEROZERO ACCOUNTING.</span>',
+  note:'<span class="brk">Sätze nach geltendem Recht im Kosovo (2026). Der Rechner dient nur zur Information; für offizielle Berechnungen und Meldungen an ATK und Trust kontaktieren Sie ZEROZERO ACCOUNTING.</span>',
   emp1:'Hauptarbeitgeber',emp2:'Nebenarbeitgeber',hdr:'Gehaltsberechnung (ZEROZERO ACCOUNTING)'}
 };
 let L='sq';
@@ -213,8 +218,7 @@ document.getElementById('note').innerHTML=t.note;
 const st={dir:'g2n',emp:'p',tax:1,pen:1,ee:5,er:5};
 const $=id=>document.getElementById(id);
 const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
-const fmt=x=>L==='en'?'€'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
-  :x.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const fmt=x=>L==='en'?'€'+ZZNum.format(x):ZZNum.format(x)+' €';
 
 ['eeRate','erRate'].forEach(id=>{const s=$(id);for(let i=5;i<=15;i++){const o=document.createElement('option');o.value=i;o.textContent=i+'%';s.appendChild(o);}
   s.onchange=()=>{st[id==='eeRate'?'ee':'er']=+s.value;calc();};});
@@ -240,13 +244,12 @@ function fromNet(n){
   for(let d=-0.05;d<=0.05;d=r2(d+0.01)){const x=fromGross(g+d);if(x.net===r2(n)) return x;}
   return fromGross(g);
 }
-function parseAmt(){let v=$('amt').value.replace(/\s/g,'');
-  if(v.includes(',')) v=v.replace(/\./g,'').replace(',','.');
-  const x=parseFloat(v);return isNaN(x)||x<0?0:x;}
+function parseAmt(){const x=ZZNum.parse($('amt').value);return x===null?0:x;}
 
 let last=null;
 function calc(){
-  const R=st.dir==='g2n'?fromGross(parseAmt()):fromNet(parseAmt());last=R;const g2n=st.dir==='g2n';
+  const bad=ZZNum.parse($('amt').value)===null;$('amtErr').hidden=!bad;
+  const R=st.dir==='g2n'?fromGross(parseAmt()):fromNet(parseAmt());last=bad?null:R;const g2n=st.dir==='g2n';
   $('amtLbl').textContent=g2n?t.amtG:t.amtN;
   $('vG').textContent=fmt(R.g); $('vN').textContent=fmt(R.net);
   $('bxG').classList.toggle('main',!g2n); $('bxN').classList.toggle('main',g2n);
@@ -276,15 +279,15 @@ seg('dir','dir');seg('emp','emp');seg('tax','tax',Number);seg('pen','pen',Number
 
 const amt=$('amt'), mob=()=>window.matchMedia('(max-width:760px)').matches;
 amt.addEventListener('input',calc);
-amt.addEventListener('focus',()=>{if(mob()){document.body.classList.add('typing');sendHeight();}});
-amt.addEventListener('blur',()=>{document.body.classList.remove('typing');sendHeight();});
+amt.addEventListener('focus',()=>{amt.value=ZZNum.ungroup(amt.value);if(mob()){document.body.classList.add('typing');sendHeight();}});
+amt.addEventListener('blur',()=>{const n=ZZNum.parse(amt.value);if(n!==null&&amt.value.trim())amt.value=ZZNum.format(r2(n));document.body.classList.remove('typing');sendHeight();});
 amt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();amt.blur();}});
 $('done').addEventListener('pointerdown',e=>{e.preventDefault();amt.blur();});
 document.addEventListener('touchstart',e=>{if(document.activeElement===amt&&!e.target.closest('.amount')&&!e.target.closest('#live'))amt.blur();},{passive:true});
-$('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{amt.value=b.dataset.a;amt.blur();calc();});
+$('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{amt.blur();amt.value=ZZNum.format(+b.dataset.a);calc();});
 document.querySelector('details').addEventListener('toggle',sendHeight);
 
-$('reset').onclick=()=>{amt.value='800';st.ee=st.er=5;$('eeRate').value=5;$('erRate').value=5;
+$('reset').onclick=()=>{amt.value='800.00';st.ee=st.er=5;$('eeRate').value=5;$('erRate').value=5;
   [['dir','g2n'],['emp','p'],['tax','1'],['pen','1']].forEach(([id,v])=>$(id).querySelector(`[data-v="${v}"]`).click());};
 $('copy').onclick=async()=>{if(!last) return;const R=last;
   const txt=`${t.hdr}
@@ -418,10 +421,13 @@ $('pdf').onclick=async()=>{
 };
 
 /* Auto height for the parent page iframe */
-function sendHeight(){try{parent.postMessage({type:'zz-calc-height',height:document.documentElement.scrollHeight},'*');}catch(e){}}
+function sendHeight(){try{parent.postMessage({type:'zz-calc-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*');}catch(e){}}
 window.addEventListener('load',sendHeight);
 try{new ResizeObserver(sendHeight).observe(document.body);}catch(e){}
 calc();
+function reveal(){document.documentElement.classList.add('ready');sendHeight();}
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,700))]).then(reveal,reveal);
+[600,1600,3200].forEach(ms=>setTimeout(sendHeight,ms));
 </script>
 </body>
 </html>

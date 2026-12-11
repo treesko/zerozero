@@ -335,7 +335,7 @@ seg('dir','dir');seg('emp','emp');seg('tax','tax',Number);seg('pen','pen',Number
 
 const amt=$('amt'), mob=()=>window.matchMedia('(max-width:760px)').matches;
 amt.addEventListener('input',calc);
-amt.addEventListener('focus',()=>{amt.value=ZZNum.ungroup(amt.value);if(mob()){document.body.classList.add('typing');sendHeight();}});
+amt.addEventListener('focus',()=>{const u=ZZNum.ungroup(amt.value);if(u!==amt.value){amt.value=u;amt.select();}if(mob()){document.body.classList.add('typing');sendHeight();}});
 amt.addEventListener('blur',()=>{const n=ZZNum.parse(amt.value);if(n!==null&&amt.value.trim())amt.value=ZZNum.format(r2(n));document.body.classList.remove('typing');sendHeight();});
 amt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();amt.blur();}});
 $('done').addEventListener('pointerdown',e=>{e.preventDefault();amt.blur();});

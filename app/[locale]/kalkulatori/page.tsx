@@ -8,10 +8,11 @@ import { BackToTop } from '@/components/BackToTop'
 import { BreadcrumbJsonLd, FAQPageJsonLd, WebPageJsonLd } from '@/components/JsonLd'
 import { getDictionary } from '@/lib/i18n'
 import type { Metadata } from 'next'
+import { SITE } from '@/lib/site'
 
 type Props = { params: { locale: 'en' | 'sq' | 'de' } }
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zerozero-ks.com'
+const BASE_URL = SITE.url
 
 export default async function CalculatorPage({ params }: { params: Promise<Props['params']> }) {
   const { locale } = await params

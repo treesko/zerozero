@@ -15,6 +15,7 @@ import { FAQ } from '@/components/FAQ'
 import { FAQPageJsonLd } from '@/components/JsonLd'
 import { getDictionary } from '@/lib/i18n'
 import type { Metadata } from 'next'
+import { SITE } from '@/lib/site'
 
 type Props = { params: { locale: 'en' | 'sq' | 'de' } }
 
@@ -192,7 +193,7 @@ export default async function Page({ params }: { params: Promise<Props['params']
   )
 }
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zerozero-ks.com'
+const BASE_URL = SITE.url
 
 export async function generateMetadata({ params }: { params: Promise<Props['params']> }): Promise<Metadata> {
   const { locale } = await params

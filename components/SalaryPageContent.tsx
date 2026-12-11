@@ -128,7 +128,7 @@ export function SalaryPageContent({ copy, contactHref, children }: { copy: Copy;
             </div>
             <div className="flex flex-wrap gap-x-2">
               <dt className="font-semibold">{services.website}:</dt>
-              <dd><a href={SITE.url} className="underline">{SITE.url}</a></dd>
+              <dd><a href={SITE.website} className="underline">{SITE.website}</a></dd>
             </div>
           </dl>
         </section>

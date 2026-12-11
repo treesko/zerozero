@@ -8,11 +8,11 @@ import { CallButton } from './CallButton'
 import { BackToTop } from './BackToTop'
 import { BreadcrumbJsonLd } from './JsonLd'
 import { getDictionary } from '@/lib/i18n'
-import { DEADLINES_SLUG, type Locale } from '@/lib/site'
+import { SITE, DEADLINES_SLUG, type Locale } from '@/lib/site'
 import { buildCalendar, todayInKosovo, monthTitle, dayMonth, weekdayName, moveNote } from '@/lib/deadlinesCalendar'
 import { cn } from '@/lib/cn'
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zerozero-ks.com'
+const BASE_URL = SITE.url
 
 // Each language has its own slug (/sq/afatet, /en/deadlines, /de/fristen).
 // A route reached with the wrong language is redirected to the right slug.

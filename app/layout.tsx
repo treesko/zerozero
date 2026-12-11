@@ -7,6 +7,7 @@ import type { Locale } from '@/lib/i18n'
 import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { ToastProvider } from '@/components/Toast'
+import { SITE } from '@/lib/site'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -15,7 +16,7 @@ const poppins = Poppins({
   display: 'swap'
 })
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zerozero-ks.com'
+const BASE_URL = SITE.url
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),

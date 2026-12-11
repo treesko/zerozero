@@ -3,10 +3,11 @@ import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
 import { getDictionary } from '@/lib/i18n'
+import { SITE } from '@/lib/site'
 
 type Props = { params: { locale: 'en'|'sq'|'de' } }
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zerozero-ks.com'
+const BASE_URL = SITE.url
 
 export async function generateMetadata({ params }: { params: Promise<Props['params']> }): Promise<Metadata> {
   const { locale } = await params

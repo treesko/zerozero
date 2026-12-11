@@ -4,6 +4,7 @@ import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
 import { getDictionary } from '@/lib/i18n'
 import { SITE } from '@/lib/site'
+import { pageSocial } from '@/lib/social'
 
 type Props = { params: { locale: 'en'|'sq'|'de' } }
 
@@ -12,9 +13,11 @@ const BASE_URL = SITE.url
 export async function generateMetadata({ params }: { params: Promise<Props['params']> }): Promise<Metadata> {
   const { locale } = await params
   const t = getDictionary(locale)
+  const description = `${t.privacy.p1.split('. ').slice(0, 2).join('. ')}.`
   return {
     title: { absolute: t.privacy.metaTitle },
-    description: t.privacy.p1,
+    description,
+    ...pageSocial({ locale, path: '/privacy', title: t.privacy.metaTitle, description, page: 'privacy' }),
     alternates: {
       canonical: `${BASE_URL}/${locale}/privacy`,
       languages: {

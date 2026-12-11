@@ -7,6 +7,7 @@ import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
 import { SITE } from '@/lib/site'
+import { pageSocial } from '@/lib/social'
 
 type Props = { params: { locale: 'en'|'sq'|'de', slug: string } }
 
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
   return {
     title: { absolute: `${article.title} | ${t.brand}` },
     description: article.excerpt,
+    ...pageSocial({ locale, path: `/resources/${slug}`, title: `${article.title} | ${t.brand}`, description: article.excerpt, page: 'article', slug }),
     alternates: {
       canonical: `${BASE_URL}/${locale}/resources/${slug}`,
       languages: {

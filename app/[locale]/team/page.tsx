@@ -10,6 +10,7 @@ import { BreadcrumbJsonLd } from '@/components/JsonLd'
 import { getDictionary } from '@/lib/i18n'
 import type { Metadata } from 'next'
 import { SITE } from '@/lib/site'
+import { pageSocial } from '@/lib/social'
 
 type Props = { params: { locale: 'en' | 'sq' | 'de' } }
 
@@ -91,6 +92,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
     title: { absolute: t.team.metaTitle },
     description: t.team.metaDescription,
     keywords: t.team.metaKeywords,
+    ...pageSocial({ locale, path: '/team', title: t.team.metaTitle, description: t.team.metaDescription, page: 'team' }),
     alternates: {
       canonical: `${BASE_URL}/${locale}/team`,
       languages: {

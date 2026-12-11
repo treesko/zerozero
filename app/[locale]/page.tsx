@@ -16,6 +16,7 @@ import { FAQPageJsonLd } from '@/components/JsonLd'
 import { getDictionary } from '@/lib/i18n'
 import type { Metadata } from 'next'
 import { SITE } from '@/lib/site'
+import { pageSocial } from '@/lib/social'
 
 type Props = { params: { locale: 'en' | 'sq' | 'de' } }
 
@@ -199,12 +200,6 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
   const { locale } = await params
   const t = getDictionary(locale)
 
-  const localeToOg: Record<string, string> = {
-    en: 'en_US',
-    sq: 'sq_AL',
-    de: 'de_DE',
-  }
-
   return {
     title: { absolute: t.metaTitle },
     description: t.metaDescription,
@@ -218,23 +213,6 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
         'x-default': `${BASE_URL}/sq`,
       },
     },
-    openGraph: {
-      title: t.metaTitle,
-      description: t.metaDescription,
-      url: `${BASE_URL}/${locale}`,
-      siteName: t.brand,
-      locale: localeToOg[locale] || 'en_US',
-      alternateLocale: Object.entries(localeToOg)
-        .filter(([l]) => l !== locale)
-        .map(([, og]) => og),
-      images: [
-        {
-          url: `/api/og?locale=${locale}`,
-          width: 1200,
-          height: 630,
-          alt: `${t.brand}. ${t.slogan}`,
-        },
-      ],
-    },
+    ...pageSocial({ locale, path: '', title: t.metaTitle, description: t.metaDescription, page: 'home' }),
   }
 }

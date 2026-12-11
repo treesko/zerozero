@@ -9,6 +9,7 @@ import { BreadcrumbJsonLd, FAQPageJsonLd, WebPageJsonLd } from '@/components/Jso
 import { getDictionary } from '@/lib/i18n'
 import type { Metadata } from 'next'
 import { SITE } from '@/lib/site'
+import { pageSocial } from '@/lib/social'
 
 type Props = { params: { locale: 'en' | 'sq' | 'de' } }
 
@@ -54,21 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
     title: { absolute: t.calculator.metaTitle },
     description: t.calculator.metaDescription,
     keywords: t.calculator.metaKeywords,
-    openGraph: {
-      type: 'website',
-      title: t.calculator.metaTitle,
-      description: t.calculator.metaDescription,
-      url: `${BASE_URL}/${locale}/kalkulatori`,
-      siteName: t.brand,
-      locale: { sq: 'sq_AL', en: 'en_US', de: 'de_DE' }[locale],
-      images: [{ url: `/api/og?locale=${locale}`, width: 1200, height: 630, alt: t.calculator.h1 }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: t.calculator.metaTitle,
-      description: t.calculator.metaDescription,
-      images: [`/api/og?locale=${locale}`],
-    },
+    ...pageSocial({ locale, path: '/kalkulatori', title: t.calculator.metaTitle, description: t.calculator.metaDescription, page: 'kalkulatori' }),
     alternates: {
       canonical: `${BASE_URL}/${locale}/kalkulatori`,
       languages: {

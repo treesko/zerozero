@@ -279,18 +279,161 @@ export function dictionary() {
       },
     },
     tvsh: {
-      metaTitle: 'MwSt.-Rechner für den Kosovo | ZEROZERO ACCOUNTING',
-      metaDescription: 'Kostenloser MwSt.-Rechner für den Kosovo: Netto, MwSt. und Gesamtbetrag mit dem Normalsatz von 18% oder dem ermäßigten Satz von 8% berechnen.',
-      metaKeywords: ['MwSt Rechner Kosovo', 'Kosovo MwSt 18%', 'Kosovo MwSt 8%', 'Mehrwertsteuer Kosovo', 'TVSH Rechner'],
-      h1: 'MwSt.-Rechner für den Kosovo',
-      intro: 'Berechnen Sie Netto, MwSt. und Gesamtbetrag mit dem Normalsatz von 18% oder dem ermäßigten Satz von 8%.',
-      howTitle: 'Wie wird gerechnet?',
-      how: [
-        'Aus dem Gesamtbetrag: Netto = Gesamt / 1.18 (oder / 1.08), MwSt. = Gesamt minus Netto.',
-        'Aus dem Nettobetrag: MwSt. = Netto × 18% (oder 8%), Gesamt = Netto + MwSt.',
-        'Aus der MwSt.: Netto = MwSt. / 18% (oder 8%), Gesamt = Netto + MwSt.',
+      "metaTitle": "MwSt.-Rechner Kosovo: 18% und 8% | ZEROZERO ACCOUNTING",
+      "metaDescription": "MwSt. 18% oder 8% im Kosovo berechnen: aus dem Nettobetrag, aus dem Gesamtbetrag oder aus dem MwSt.-Betrag. Kostenlos, mit Beispielen und PDF.",
+      "metaKeywords": [
+        "MwSt Rechner Kosovo",
+        "MwSt Kosovo",
+        "MwSt 18%",
+        "MwSt 8%",
+        "Netto aus Brutto",
+        "TVSH Rechner"
       ],
-      cta: 'Fragen? Kontaktieren Sie uns',
+      "h1": "MwSt.-Rechner Kosovo: Netto, MwSt. und Gesamtbetrag",
+      "intro": [
+        "Geben Sie einen der drei Beträge ein (Netto, MwSt. oder Gesamt), und der Rechner ermittelt die beiden anderen.",
+        "Wählen Sie den Normalsatz 18% oder den ermäßigten Satz 8%. Kostenlos, ohne Registrierung."
+      ],
+      "how": {
+        "title": "Wie wird die MwSt. berechnet?",
+        "intro": "Die Formel hängt davon ab, welchen Betrag Sie haben. Die Beispiele gelten für 18%; für 8% ersetzen Sie 1.18 durch 1.08 und 0.18 durch 0.08.",
+        "ways": [
+          {
+            "title": "Aus dem Nettobetrag",
+            "formula": "MwSt. = Netto × 0.18, Gesamt = Netto + MwSt.",
+            "text": "Wenn Sie den Preis ohne MwSt. kennen und wissen möchten, was der Kunde zahlt."
+          },
+          {
+            "title": "Aus dem Gesamtbetrag",
+            "formula": "Netto = Gesamt / 1.18, MwSt. = Gesamt minus Netto",
+            "text": "Wenn Sie den Endpreis haben. Ziehen Sie nicht 18% vom Gesamtbetrag ab: Die 18% werden auf den Nettobetrag berechnet."
+          },
+          {
+            "title": "Aus dem MwSt.-Betrag",
+            "formula": "Netto = MwSt. / 0.18, Gesamt = Netto + MwSt.",
+            "text": "Wenn Sie nur die MwSt. kennen und Netto und Gesamtbetrag suchen."
+          }
+        ]
+      },
+      "examples": {
+        "title": "Praktische Beispiele mit 18% und 8%",
+        "note": "Mit diesem Rechner berechnet. Die Spalte \"Aus\" zeigt den bekannten Betrag.",
+        "columns": [
+          "Satz",
+          "Aus",
+          "Netto",
+          "MwSt.",
+          "Gesamt"
+        ],
+        "rows": [
+          [
+            "18%",
+            "Netto",
+            "100.00 €",
+            "18.00 €",
+            "118.00 €"
+          ],
+          [
+            "18%",
+            "Gesamt",
+            "84.75 €",
+            "15.25 €",
+            "100.00 €"
+          ],
+          [
+            "18%",
+            "MwSt.",
+            "100.00 €",
+            "18.00 €",
+            "118.00 €"
+          ],
+          [
+            "8%",
+            "Netto",
+            "100.00 €",
+            "8.00 €",
+            "108.00 €"
+          ],
+          [
+            "8%",
+            "Gesamt",
+            "92.59 €",
+            "7.41 €",
+            "100.00 €"
+          ],
+          [
+            "18%",
+            "Gesamt",
+            "847.46 €",
+            "152.54 €",
+            "1,000.00 €"
+          ]
+        ]
+      },
+      "faqTitle": "Häufige Fragen zur MwSt.",
+      "faq": [
+        {
+          "question": "Wie hoch ist die MwSt. im Kosovo?",
+          "answer": "Der Normalsatz beträgt 18%. Der ermäßigte Satz von 8% gilt nur für gesetzlich festgelegte Waren und Dienstleistungen."
+        },
+        {
+          "question": "Wie finde ich den Nettobetrag aus einem Betrag mit MwSt.?",
+          "answer": "Teilen Sie den Gesamtbetrag beim Satz 18% durch 1.18, beim Satz 8% durch 1.08. Die MwSt. ist Gesamtbetrag minus Netto."
+        },
+        {
+          "question": "Warum kann ich nicht einfach 18% vom Gesamtbetrag abziehen?",
+          "answer": "Weil die 18% auf den Nettobetrag berechnet werden. Bei 100.00 € inklusive MwSt. beträgt das Netto 84.75 €, nicht 82.00 €."
+        },
+        {
+          "question": "Woher weiß ich, ob für meinen Verkauf 18% oder 8% gelten?",
+          "answer": "Das hängt nach dem MwSt.-Gesetz von der Art der Ware oder Dienstleistung ab. Prüfen Sie es im Zweifel vor der Rechnungsstellung."
+        },
+        {
+          "question": "Wann wird die MwSt. erklärt und gezahlt?",
+          "answer": "Erklärung und Zahlung für den Vormonat sind bis zum 20. des Folgemonats fällig. Fällt der Termin auf ein Wochenende oder einen Feiertag, verschiebt er sich auf den nächsten Werktag."
+        },
+        {
+          "question": "Warum kann meine Rechnung um 1 Cent vom Rechner abweichen?",
+          "answer": "Der Rechner arbeitet mit einem einzelnen Betrag. Auf einer Rechnung mit mehreren Zeilen kann die MwSt. je Zeile gerundet werden, sodass die Summe leicht abweicht."
+        },
+        {
+          "question": "Ersetzt das Ergebnis eine Rechnung oder Meldung an die ATK?",
+          "answer": "Nein. Ergebnis und PDF dienen nur zur Information."
+        }
+      ],
+      "links": {
+        "deadlines": "Steuerfristen-Kalender",
+        "salary": "Gehaltsrechner"
+      },
+      "services": {
+        "title": "Brauchen Sie Hilfe mit der MwSt.?",
+        "intro": "ZEROZERO ACCOUNTING kümmert sich um die MwSt. Ihres Unternehmens:",
+        "items": [
+          "Buchhaltung sowie Einkaufs- und Verkaufsbuch",
+          "MwSt.-Erklärung bei der ATK",
+          "MwSt.-Erstattung",
+          "Steuerberatung"
+        ],
+        "button": "ZEROZERO ACCOUNTING KONTAKTIEREN"
+      },
+      "sources": {
+        "title": "Offizielle Quellen",
+        "author": "Der Inhalt wird von ZEROZERO ACCOUNTING erstellt und geprüft, einem Anbieter professioneller Buchhaltungs- und Finanzberatungsleistungen im Kosovo.",
+        "links": [
+          {
+            "label": "Steuerverwaltung des Kosovo (ATK)",
+            "href": "https://www.atk-ks.org/en/"
+          },
+          {
+            "label": "Steuergesetze auf der Website der ATK (Albanisch)",
+            "href": "https://www.atk-ks.org/legjislacioni/ligjet/"
+          },
+          {
+            "label": "Amtsblatt der Republik Kosovo",
+            "href": "https://gzk.rks-gov.net/"
+          }
+        ]
+      }
     },
     deadlines: {
       metaTitle: 'Steuerfristen-Kalender | ZEROZERO ACCOUNTING',
@@ -319,6 +462,7 @@ export function dictionary() {
       ],
     },
     team: {
+      credentialShort: "Zertifizierter Buchhalter",
       badge: 'Ihr Partner',
       title: 'Lernen Sie Hafiz Bajraktari kennen',
       intro: 'Der Gründer von ZEROZERO ACCOUNTING und Ihr Partner für die Buchhaltung.',

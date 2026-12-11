@@ -286,18 +286,163 @@ export function dictionary() {
       },
     },
     tvsh: {
-      metaTitle: 'Kalkulatori i TVSH për Kosovë | ZEROZERO ACCOUNTING',
-      metaDescription: 'Kalkulator falas i TVSH për Kosovë: llogaritni bazën, TVSH dhe totalin me normën standarde 18% ose me normën e reduktuar 8%.',
-      metaKeywords: ['TVSH Kosovë', 'kalkulatori i TVSH', 'tatimi mbi vlerën e shtuar', '18% TVSH', '8% TVSH', 'TVSH kalkulatori Kosovë'],
-      h1: 'Kalkulatori i TVSH për Kosovë',
-      intro: 'Llogaritni bazën, TVSH dhe totalin me normën standarde 18% ose me normën e reduktuar 8%.',
-      howTitle: 'Si llogaritet?',
-      how: [
-        'Nga totali: Baza = Totali / 1.18 (ose / 1.08), TVSH = Totali minus Baza.',
-        'Nga baza: TVSH = Baza × 18% (ose 8%), Totali = Baza + TVSH.',
-        'Nga TVSH: Baza = TVSH / 18% (ose 8%), Totali = Baza + TVSH.',
+      "metaTitle": "Kalkulatori i TVSH në Kosovë: 18% dhe 8% | ZEROZERO ACCOUNTING",
+      "metaDescription": "Llogaritni TVSH 18% ose 8% në Kosovë: nga shuma pa TVSH, nga totali me TVSH ose nga vetë shuma e TVSH. Falas, me shembuj dhe PDF.",
+      "metaKeywords": [
+        "kalkulatori i TVSH",
+        "TVSH Kosovë",
+        "llogaritja e TVSH",
+        "TVSH 18%",
+        "TVSH 8%",
+        "baza pa TVSH",
+        "totali me TVSH",
+        "kalkulator TVSH online"
       ],
-      cta: 'Keni pyetje? Na kontaktoni',
+      "h1": "Kalkulatori i TVSH në Kosovë: Baza, TVSH dhe Totali",
+      "intro": [
+        "Shkruani njërën nga tri shumat (bazën, TVSH ose totalin) dhe kalkulatori i gjen dy të tjerat.",
+        "Zgjidhni normën standarde 18% ose normën e reduktuar 8%. Falas, pa regjistrim."
+      ],
+      "how": {
+        "title": "Si llogaritet TVSH?",
+        "intro": "Formula varet nga shuma që keni në dorë. Shembujt janë me normën 18%; për 8% zëvendësoni 1.18 me 1.08 dhe 0.18 me 0.08.",
+        "ways": [
+          {
+            "title": "Nga baza (shuma pa TVSH)",
+            "formula": "TVSH = Baza × 0.18, Totali = Baza + TVSH",
+            "text": "Përdoret kur e dini çmimin pa TVSH dhe doni të dini sa do të paguajë klienti."
+          },
+          {
+            "title": "Nga totali (shuma me TVSH)",
+            "formula": "Baza = Totali / 1.18, TVSH = Totali minus Baza",
+            "text": "Përdoret kur keni çmimin përfundimtar. Mos zbritni 18% nga totali: 18% llogaritet mbi bazën, jo mbi totalin."
+          },
+          {
+            "title": "Nga shuma e TVSH",
+            "formula": "Baza = TVSH / 0.18, Totali = Baza + TVSH",
+            "text": "Përdoret kur e dini vetëm TVSH-në dhe doni të gjeni bazën dhe totalin."
+          }
+        ]
+      },
+      "examples": {
+        "title": "Shembuj praktikë me 18% dhe 8%",
+        "note": "Vlerat janë llogaritur me këtë kalkulator. Kolona \"Nga\" tregon shumën që dihet.",
+        "columns": [
+          "Norma",
+          "Nga",
+          "Baza",
+          "TVSH",
+          "Totali"
+        ],
+        "rows": [
+          [
+            "18%",
+            "Baza",
+            "100.00 €",
+            "18.00 €",
+            "118.00 €"
+          ],
+          [
+            "18%",
+            "Totali",
+            "84.75 €",
+            "15.25 €",
+            "100.00 €"
+          ],
+          [
+            "18%",
+            "TVSH",
+            "100.00 €",
+            "18.00 €",
+            "118.00 €"
+          ],
+          [
+            "8%",
+            "Baza",
+            "100.00 €",
+            "8.00 €",
+            "108.00 €"
+          ],
+          [
+            "8%",
+            "Totali",
+            "92.59 €",
+            "7.41 €",
+            "100.00 €"
+          ],
+          [
+            "18%",
+            "Totali",
+            "847.46 €",
+            "152.54 €",
+            "1,000.00 €"
+          ]
+        ]
+      },
+      "faqTitle": "Pyetjet e shpeshta për TVSH",
+      "faq": [
+        {
+          "question": "Sa është norma e TVSH në Kosovë?",
+          "answer": "Norma standarde është 18%. Norma e reduktuar 8% vlen vetëm për mallrat dhe shërbimet e përcaktuara me ligj."
+        },
+        {
+          "question": "Si e gjej bazën kur kam vetëm shumën me TVSH?",
+          "answer": "Pjesëtoni totalin me 1.18 për normën 18%, ose me 1.08 për normën 8%. TVSH është totali minus baza."
+        },
+        {
+          "question": "Pse nuk mund ta gjej bazën duke zbritur 18% nga totali?",
+          "answer": "Sepse 18% llogaritet mbi bazën. Për 100.00 € me TVSH baza është 84.75 €, jo 82.00 €."
+        },
+        {
+          "question": "Si ta di nëse për shitjen time vlen 18% apo 8%?",
+          "answer": "Varet nga lloji i mallit ose i shërbimit sipas ligjit për TVSH. Nëse nuk jeni të sigurt, verifikojeni para faturimit."
+        },
+        {
+          "question": "Kur deklarohet dhe paguhet TVSH?",
+          "answer": "Deklarimi dhe pagesa për muajin paraprak bëhen deri më 20 të muajit pasues. Kur afati bie në fundjavë ose në festë zyrtare, kalon në ditën e parë të punës."
+        },
+        {
+          "question": "Pse fatura ime mund të ndryshojë me 1 cent nga kalkulatori?",
+          "answer": "Kalkulatori llogarit një shumë të vetme. Në një faturë me disa rreshta TVSH mund të rrumbullakohet për çdo rresht, prandaj totali mund të ndryshojë pak."
+        },
+        {
+          "question": "A e zëvendëson ky rezultat faturën ose deklarimin në ATK?",
+          "answer": "Jo. Rezultati dhe PDF janë vetëm informues."
+        }
+      ],
+      "links": {
+        "deadlines": "Kalendari i Afateve Tatimore",
+        "salary": "Kalkulatori i Pagës"
+      },
+      "services": {
+        "title": "Keni nevojë për ndihmë me TVSH?",
+        "intro": "ZEROZERO ACCOUNTING kujdeset për TVSH-në e biznesit tuaj:",
+        "items": [
+          "Kontabiliteti dhe libri i blerjeve e i shitjeve",
+          "Deklarimi i TVSH në ATK",
+          "Rimbursimi i TVSH",
+          "Këshillim tatimor"
+        ],
+        "button": "KONTAKTONI ZEROZERO ACCOUNTING"
+      },
+      "sources": {
+        "title": "Burimet zyrtare",
+        "author": "Përmbajtja përgatitet dhe kontrollohet nga ZEROZERO ACCOUNTING, ofrues i shërbimeve profesionale të kontabilitetit dhe këshillimit financiar në Kosovë.",
+        "links": [
+          {
+            "label": "Administrata Tatimore e Kosovës (ATK)",
+            "href": "https://www.atk-ks.org/"
+          },
+          {
+            "label": "Legjislacioni tatimor në faqen e ATK",
+            "href": "https://www.atk-ks.org/legjislacioni/ligjet/"
+          },
+          {
+            "label": "Gazeta Zyrtare e Republikës së Kosovës",
+            "href": "https://gzk.rks-gov.net/"
+          }
+        ]
+      }
     },
     deadlines: {
       metaTitle: 'Kalendari i Afateve Tatimore | ZEROZERO ACCOUNTING',
@@ -326,6 +471,7 @@ export function dictionary() {
       ],
     },
     team: {
+      credentialShort: "Kontabilist i Certifikuar",
       badge: 'Partneri Juaj',
       title: 'Njihuni me Hafiz Bajraktarin',
       intro: 'Themeluesi i ZEROZERO ACCOUNTING dhe partneri juaj për kontabilitet.',

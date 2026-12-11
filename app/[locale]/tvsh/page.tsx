@@ -2,13 +2,14 @@ import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
 import VatCalculator from '@/components/VatCalculator'
-import { ToolPage } from '@/components/ToolPage'
+import { VatPageContent } from '@/components/VatPageContent'
 import { CallButton } from '@/components/CallButton'
 import { BackToTop } from '@/components/BackToTop'
-import { BreadcrumbJsonLd } from '@/components/JsonLd'
+import { BreadcrumbJsonLd, FAQPageJsonLd, WebPageJsonLd } from '@/components/JsonLd'
 import { getDictionary } from '@/lib/i18n'
 import type { Metadata } from 'next'
 import { SITE } from '@/lib/site'
+import { pageSocial } from '@/lib/social'
 
 type Props = { params: { locale: 'en' | 'sq' | 'de' } }
 
@@ -22,14 +23,16 @@ export default async function TVSHPage({ params }: { params: Promise<Props['para
     <main>
       <BreadcrumbJsonLd items={[
         { name: t.nav.home, url: `${BASE_URL}/${locale}` },
-        { name: t.tvsh.h1, url: `${BASE_URL}/${locale}/tvsh` },
+        { name: t.nav.vatCalc, url: `${BASE_URL}/${locale}/tvsh` },
       ]} />
+      <WebPageJsonLd locale={locale} url={`${BASE_URL}/${locale}/tvsh`} name={t.tvsh.h1} description={t.tvsh.metaDescription} />
+      <FAQPageJsonLd items={t.tvsh.faq} />
       <NavBar locale={locale} t={t} />
 
       <Section container className="pt-12">
-        <ToolPage copy={t.tvsh} contactHref={`/${locale}#contact`}>
+        <VatPageContent copy={t.tvsh} locale={locale}>
           <VatCalculator lang={locale} />
-        </ToolPage>
+        </VatPageContent>
       </Section>
 
       <Footer locale={locale} t={t} />
@@ -47,6 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
     title: { absolute: t.tvsh.metaTitle },
     description: t.tvsh.metaDescription,
     keywords: t.tvsh.metaKeywords,
+    ...pageSocial({ locale, path: '/tvsh', title: t.tvsh.metaTitle, description: t.tvsh.metaDescription, page: 'tvsh' }),
     alternates: {
       canonical: `${BASE_URL}/${locale}/tvsh`,
       languages: {

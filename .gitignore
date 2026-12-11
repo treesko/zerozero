@@ -22,3 +22,6 @@ coverage/
 .DS_Store
 
 .vercel
+
+# TypeScript incremental build output
+*.tsbuildinfo

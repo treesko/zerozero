@@ -279,18 +279,161 @@ export function dictionary() {
       },
     },
     tvsh: {
-      metaTitle: 'Kosovo VAT Calculator | ZEROZERO ACCOUNTING',
-      metaDescription: 'Free Kosovo VAT calculator: work out the net amount, VAT and total at the standard 18% rate or the reduced 8% rate.',
-      metaKeywords: ['VAT calculator Kosovo', 'Kosovo VAT 18%', 'Kosovo VAT 8%', 'value added tax Kosovo', 'TVSH calculator'],
-      h1: 'Kosovo VAT Calculator',
-      intro: 'Calculate the net amount, VAT and total at the standard 18% rate or the reduced 8% rate.',
-      howTitle: 'How is it calculated?',
-      how: [
-        'From the total: Net = Total / 1.18 (or / 1.08), VAT = Total minus Net.',
-        'From the net amount: VAT = Net × 18% (or 8%), Total = Net + VAT.',
-        'From VAT: Net = VAT / 18% (or 8%), Total = Net + VAT.',
+      "metaTitle": "Kosovo VAT Calculator: 18% and 8% | ZEROZERO ACCOUNTING",
+      "metaDescription": "Calculate 18% or 8% VAT in Kosovo from the net amount, from the total including VAT or from the VAT amount itself. Free, with examples and PDF.",
+      "metaKeywords": [
+        "VAT calculator Kosovo",
+        "Kosovo VAT",
+        "VAT 18%",
+        "VAT 8%",
+        "net amount from total",
+        "TVSH calculator"
       ],
-      cta: 'Questions? Contact us',
+      "h1": "Kosovo VAT Calculator: Net, VAT and Total",
+      "intro": [
+        "Enter any one of the three amounts (net, VAT or total) and the calculator finds the other two.",
+        "Choose the standard 18% rate or the reduced 8% rate. Free, no registration."
+      ],
+      "how": {
+        "title": "How is VAT calculated?",
+        "intro": "The formula depends on the amount you have. The examples use 18%; for 8% replace 1.18 with 1.08 and 0.18 with 0.08.",
+        "ways": [
+          {
+            "title": "From the net amount (excluding VAT)",
+            "formula": "VAT = Net × 0.18, Total = Net + VAT",
+            "text": "Use this when you know the price without VAT and want to know what the customer pays."
+          },
+          {
+            "title": "From the total (including VAT)",
+            "formula": "Net = Total / 1.18, VAT = Total minus Net",
+            "text": "Use this when you have the final price. Do not subtract 18% from the total: the 18% is calculated on the net amount."
+          },
+          {
+            "title": "From the VAT amount",
+            "formula": "Net = VAT / 0.18, Total = Net + VAT",
+            "text": "Use this when you only know the VAT and want the net amount and the total."
+          }
+        ]
+      },
+      "examples": {
+        "title": "Practical examples at 18% and 8%",
+        "note": "Calculated with this calculator. The \"From\" column shows the amount that is known.",
+        "columns": [
+          "Rate",
+          "From",
+          "Net",
+          "VAT",
+          "Total"
+        ],
+        "rows": [
+          [
+            "18%",
+            "Net",
+            "€100.00",
+            "€18.00",
+            "€118.00"
+          ],
+          [
+            "18%",
+            "Total",
+            "€84.75",
+            "€15.25",
+            "€100.00"
+          ],
+          [
+            "18%",
+            "VAT",
+            "€100.00",
+            "€18.00",
+            "€118.00"
+          ],
+          [
+            "8%",
+            "Net",
+            "€100.00",
+            "€8.00",
+            "€108.00"
+          ],
+          [
+            "8%",
+            "Total",
+            "€92.59",
+            "€7.41",
+            "€100.00"
+          ],
+          [
+            "18%",
+            "Total",
+            "€847.46",
+            "€152.54",
+            "€1,000.00"
+          ]
+        ]
+      },
+      "faqTitle": "Common VAT questions",
+      "faq": [
+        {
+          "question": "What is the VAT rate in Kosovo?",
+          "answer": "The standard rate is 18%. The reduced 8% rate applies only to goods and services defined by law."
+        },
+        {
+          "question": "How do I find the net amount from a total that includes VAT?",
+          "answer": "Divide the total by 1.18 for the 18% rate, or by 1.08 for the 8% rate. The VAT is the total minus the net amount."
+        },
+        {
+          "question": "Why can I not just subtract 18% from the total?",
+          "answer": "Because the 18% is calculated on the net amount. For €100.00 including VAT the net amount is €84.75, not €82.00."
+        },
+        {
+          "question": "How do I know whether 18% or 8% applies to my sale?",
+          "answer": "It depends on the kind of goods or service under the VAT law. If you are not sure, check before you invoice."
+        },
+        {
+          "question": "When is VAT declared and paid?",
+          "answer": "The return and payment for the previous month are due by the 20th of the following month. When the date falls on a weekend or public holiday, it moves to the next working day."
+        },
+        {
+          "question": "Why might my invoice differ by 1 cent from the calculator?",
+          "answer": "The calculator works on a single amount. An invoice with several lines may round VAT line by line, so the total can differ slightly."
+        },
+        {
+          "question": "Does this result replace an invoice or a filing with TAK?",
+          "answer": "No. The result and the PDF are for information only."
+        }
+      ],
+      "links": {
+        "deadlines": "Tax Deadline Calendar",
+        "salary": "Salary Calculator"
+      },
+      "services": {
+        "title": "Need help with VAT?",
+        "intro": "ZEROZERO ACCOUNTING looks after your business VAT:",
+        "items": [
+          "Accounting and purchase and sales ledgers",
+          "VAT filing with TAK",
+          "VAT refunds",
+          "Tax advisory"
+        ],
+        "button": "CONTACT ZEROZERO ACCOUNTING"
+      },
+      "sources": {
+        "title": "Official sources",
+        "author": "This content is prepared and reviewed by ZEROZERO ACCOUNTING, a provider of professional accounting and financial advisory services in Kosovo.",
+        "links": [
+          {
+            "label": "Tax Administration of Kosovo (TAK)",
+            "href": "https://www.atk-ks.org/en/"
+          },
+          {
+            "label": "Tax legislation on the TAK website (Albanian)",
+            "href": "https://www.atk-ks.org/legjislacioni/ligjet/"
+          },
+          {
+            "label": "Official Gazette of the Republic of Kosovo",
+            "href": "https://gzk.rks-gov.net/"
+          }
+        ]
+      }
     },
     deadlines: {
       metaTitle: 'Tax Deadline Calendar | ZEROZERO ACCOUNTING',
@@ -319,6 +462,7 @@ export function dictionary() {
       ],
     },
     team: {
+      credentialShort: "Certified Accountant",
       badge: 'Your Partner',
       title: 'Meet Hafiz Bajraktari',
       intro: 'The founder of ZEROZERO ACCOUNTING and your accounting partner.',

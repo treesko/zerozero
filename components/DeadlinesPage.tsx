@@ -11,6 +11,7 @@ import { getDictionary } from '@/lib/i18n'
 import { SITE, DEADLINES_SLUG, type Locale } from '@/lib/site'
 import { buildCalendar, todayInKosovo, monthTitle, dayMonth, weekdayName, moveNote } from '@/lib/deadlinesCalendar'
 import { cn } from '@/lib/cn'
+import { pageSocial } from '@/lib/social'
 
 const BASE_URL = SITE.url
 
@@ -26,6 +27,7 @@ export function deadlinesMetadata(locale: Locale): Metadata {
   return {
     title: { absolute: t.deadlines.metaTitle },
     description: t.deadlines.metaDescription,
+    ...pageSocial({ locale, path: `/${DEADLINES_SLUG[locale]}`, title: t.deadlines.metaTitle, description: t.deadlines.metaDescription, page: 'afatet' }),
     alternates: {
       canonical: url(locale),
       languages: { en: url('en'), sq: url('sq'), de: url('de'), 'x-default': url('sq') },

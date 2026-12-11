@@ -8,9 +8,10 @@ import { ThemeToggle } from './ThemeToggle'
 import { cn } from '@/lib/cn'
 import { useActiveSection } from '@/lib/useActiveSection'
 import { SITE, DEADLINES_SLUG } from '@/lib/site'
+import { BUSINESS_SETUP } from '@/lib/businessSetup'
 
 type Dict = any
-type Locale = 'en' | 'sq' | 'de'
+type Locale = 'en' | 'sq' | 'de' | 'tr'
 
 const SECTION_IDS = ['services', 'about', 'faq', 'contact']
 
@@ -67,6 +68,7 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
 
   const links: Array<{ key: string; label: string; href: string; active: boolean }> = [
     { key: 'services', label: t.nav.services, href: sectionHref('services'), active: isHome && activeSection === 'services' },
+    { key: 'business', label: BUSINESS_SETUP[locale].navLabel, href: `${base}/business-setup`, active: pathname.startsWith(`${base}/business-setup`) },
     { key: 'about', label: t.nav.about, href: sectionHref('about'), active: isHome && activeSection === 'about' },
     { key: 'tools', label: t.nav.tools, href: '', active: false },
     { key: 'resources', label: t.nav.resources, href: `${base}/resources`, active: pathname.startsWith(`${base}/resources`) },
@@ -158,7 +160,7 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
           <a href={base} aria-label={`${t.brand}, ${t.nav.home}`} className="flex-shrink-0">{logo('lg')}</a>
 
           {/* Desktop nav */}
-          <nav className="hidden min-w-0 items-center gap-5 lg:flex xl:gap-7" aria-label="Primary">
+          <nav className="hidden min-w-0 items-center gap-5 lg:flex xl:gap-6" aria-label="Primary">
             {links.map((l) =>
               l.key === 'tools' ? (
                 <div
@@ -220,7 +222,7 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
             <ThemeToggle />
             <a
               href={SITE.phoneHref}
-              className="hidden items-center gap-2 whitespace-nowrap text-sm font-semibold text-primary hover:text-accent dark:text-white xl:inline-flex"
+              className="hidden items-center gap-2 whitespace-nowrap text-sm font-semibold text-primary hover:text-accent dark:text-white 2xl:inline-flex"
             >
               <PhoneIcon />
               {SITE.phoneDisplay}
@@ -264,11 +266,12 @@ function localizedRest(rest: string, target: Locale): string {
 
 function LangSwitcher({ locale, mobile }: { locale: Locale, mobile?: boolean }) {
   const pathname = usePathname()
-  const rest = pathname.replace(/^\/(en|sq|de)/, '') || ''
+  const rest = pathname.replace(/^\/(en|sq|de|tr)/, '') || ''
   const langs: Array<{ code: Locale, label: string }> = [
     { code: 'en', label: 'EN' },
     { code: 'sq', label: 'SQ' },
     { code: 'de', label: 'DE' },
+    { code: 'tr', label: 'TR' },
   ]
   return (
     <nav className="flex items-center gap-1" aria-label="Language selector">

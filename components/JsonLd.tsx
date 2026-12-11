@@ -5,6 +5,10 @@ import { SITE } from '@/lib/site'
 const BASE_URL = SITE.url
 
 const descriptions: Record<Locale, { org: string; site: string }> = {
+  tr: {
+    org: "ZEROZERO ACCOUNTING, Priştine'de bir muhasebe ofisidir: muhasebe, ATK vergi beyannameleri, bordro, şirket kuruluşu, denetim, mali danışmanlık ve mali bilirkişilik.",
+    site: "ZEROZERO ACCOUNTING: Priştine, Kosova'da muhasebe, vergi ve mali bilirkişilik.",
+  },
   sq: {
     org: 'ZEROZERO ACCOUNTING është zyrë kontabiliteti në Prishtinë: kontabilitet, deklarime tatimore në ATK, paga, hapje biznesi, auditim, konsulencë financiare dhe ekspertiza financiare.',
     site: 'ZEROZERO ACCOUNTING: kontabilitet, tatime dhe ekspertiza financiare në Prishtinë, Kosovë.',
@@ -63,7 +67,7 @@ export function OrganizationJsonLd({ locale }: { locale: string }) {
 }
 
 export function AccountingServiceJsonLd({ locale }: { locale: string }) {
-  const l: Locale = locale === 'en' || locale === 'de' ? locale : 'sq'
+  const l: Locale = locale === 'en' || locale === 'de' || locale === 'tr' ? locale : 'sq'
   const t = getDictionary(l)
   return (
     <JsonLdScript
@@ -118,7 +122,7 @@ export function WebSiteJsonLd({ locale }: { locale: string }) {
         name: SITE.name,
         url: SITE.url,
         description: descriptions[l]?.site ?? descriptions.sq.site,
-        inLanguage: ['sq', 'en', 'de'],
+        inLanguage: ['sq', 'en', 'de', 'tr'],
       }}
     />
   )

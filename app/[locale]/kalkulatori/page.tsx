@@ -1,3 +1,5 @@
+import { pageAlternates } from '@/lib/alternates'
+import type { Locale } from '@/lib/site'
 import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
@@ -11,7 +13,7 @@ import type { Metadata } from 'next'
 import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
 
-type Props = { params: { locale: 'en' | 'sq' | 'de' } }
+type Props = { params: { locale: Locale } }
 
 const BASE_URL = SITE.url
 
@@ -56,14 +58,6 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
     description: t.calculator.metaDescription,
     keywords: t.calculator.metaKeywords,
     ...pageSocial({ locale, path: '/kalkulatori', title: t.calculator.metaTitle, description: t.calculator.metaDescription, page: 'kalkulatori' }),
-    alternates: {
-      canonical: `${BASE_URL}/${locale}/kalkulatori`,
-      languages: {
-        'en': `${BASE_URL}/en/kalkulatori`,
-        'sq': `${BASE_URL}/sq/kalkulatori`,
-        'de': `${BASE_URL}/de/kalkulatori`,
-        'x-default': `${BASE_URL}/sq/kalkulatori`,
-      },
-    },
+    alternates: pageAlternates(locale, '/kalkulatori', { trFallback: true }),
   }
 }

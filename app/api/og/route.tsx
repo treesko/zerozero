@@ -10,7 +10,7 @@ const LOGO_PATH =
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
   const l = searchParams.get('locale')
-  const locale: Locale = l === 'en' || l === 'de' ? l : 'sq'
+  const locale: Locale = l === 'en' || l === 'de' || l === 'tr' ? l : 'sq'
   const p = searchParams.get('page') as OgPage
   const page: OgPage = OG_PAGES.includes(p) ? p : 'home'
   const { title, kicker } = ogText(locale, page, searchParams.get('slug') ?? undefined)

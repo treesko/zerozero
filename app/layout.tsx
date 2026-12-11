@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'sq_AL',
-    alternateLocale: ['en_US', 'de_DE'],
+    alternateLocale: ['en_US', 'de_DE', 'tr_TR'],
     url: BASE_URL,
     siteName: 'ZEROZERO ACCOUNTING',
     title: 'ZEROZERO ACCOUNTING | Kontabilitet, Tatime dhe Ekspertiza Financiare në Prishtinë',
@@ -86,6 +86,7 @@ export const metadata: Metadata = {
       'en': `${BASE_URL}/en`,
       'sq': `${BASE_URL}/sq`,
       'de': `${BASE_URL}/de`,
+      'tr': `${BASE_URL}/tr`,
       'x-default': `${BASE_URL}/sq`,
     },
   },

@@ -1,3 +1,5 @@
+import { pageAlternates } from '@/lib/alternates'
+import type { Locale } from '@/lib/site'
 import type { Metadata } from 'next'
 import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
@@ -6,7 +8,7 @@ import { getDictionary } from '@/lib/i18n'
 import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
 
-type Props = { params: { locale: 'en'|'sq'|'de' } }
+type Props = { params: { locale: Locale } }
 
 const BASE_URL = SITE.url
 
@@ -18,15 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
     title: { absolute: t.privacy.metaTitle },
     description,
     ...pageSocial({ locale, path: '/privacy', title: t.privacy.metaTitle, description, page: 'privacy' }),
-    alternates: {
-      canonical: `${BASE_URL}/${locale}/privacy`,
-      languages: {
-        'en': `${BASE_URL}/en/privacy`,
-        'sq': `${BASE_URL}/sq/privacy`,
-        'de': `${BASE_URL}/de/privacy`,
-        'x-default': `${BASE_URL}/sq/privacy`,
-      },
-    },
+    alternates: pageAlternates(locale, '/privacy'),
   }
 }
 

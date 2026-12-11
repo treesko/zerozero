@@ -94,9 +94,9 @@ const SQ_MONTHS = ['janar', 'shkurt', 'mars', 'prill', 'maj', 'qershor', 'korrik
 const SQ_WEEKDAYS = ['e diel', 'e hënë', 'e martë', 'e mërkurë', 'e enjte', 'e premte', 'e shtunë']
 const SQ_WEEKDAYS_ACC = ['dielën', 'hënën', 'martën', 'mërkurën', 'enjten', 'premten', 'shtunën']
 
-function intlDate(isoDate: string, locale: 'en' | 'de', opts: Intl.DateTimeFormatOptions): string {
+function intlDate(isoDate: string, locale: 'en' | 'de' | 'tr', opts: Intl.DateTimeFormatOptions): string {
   const { y, m, d } = parseIso(isoDate)
-  return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'de-DE', { timeZone: 'UTC', ...opts }).format(
+  return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale === 'tr' ? 'tr-TR' : 'de-DE', { timeZone: 'UTC', ...opts }).format(
     new Date(Date.UTC(y, m - 1, d)),
   )
 }
@@ -130,10 +130,12 @@ export function moveNote(item: CalendarItem, locale: Locale): string | null {
     if (locale === 'sq') return `${from} bie të ${SQ_WEEKDAYS_ACC[item.reason.weekday]}, afati kalon më ${to}.`
     const day = weekdayName(item.due, locale)
     if (locale === 'en') return `${from} falls on a ${day}, so the deadline moves to ${to}.`
+    if (locale === 'tr') return `${from} bir ${day} gününe denk gelir, bu nedenle son tarih ${to} tarihine kayar.`
     return `Der ${from} fällt auf einen ${day}, die Frist verschiebt sich auf den ${to}.`
   }
   const name = item.reason.name[locale]
   if (locale === 'sq') return `${from} është ditë pushimi (${name}), afati kalon më ${to}.`
   if (locale === 'en') return `${from} is a public holiday (${name}), so the deadline moves to ${to}.`
+  if (locale === 'tr') return `${from} resmi tatildir (${name}), bu nedenle son tarih ${to} tarihine kayar.`
   return `Der ${from} ist ein Feiertag (${name}), die Frist verschiebt sich auf den ${to}.`
 }

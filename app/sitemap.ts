@@ -1,123 +1,48 @@
 import { MetadataRoute } from 'next'
 import { locales, getDictionary } from '@/lib/i18n'
-import { SITE, DEADLINES_SLUG } from '@/lib/site'
+import { SITE, DEADLINES_SLUG, type Locale } from '@/lib/site'
 
 const BASE_URL = SITE.url
+
+type Page = {
+  path: (l: Locale) => string
+  changeFrequency: 'weekly' | 'monthly' | 'yearly'
+  priority: number
+  // true: there is no Turkish text yet, so the Turkish URL is not listed
+  noTurkish?: boolean
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: MetadataRoute.Sitemap = []
 
-  // Get resource slugs from English dictionary (slugs are the same across all locales)
-  const enDict = getDictionary('en')
-  const resourceSlugs = enDict.resourcesData.map((r) => r.slug)
+  // Resource slugs come from the English dictionary (same in every language).
+  const resourceSlugs = getDictionary('en').resourcesData.map((r) => r.slug)
 
-  // Generate URLs for each locale
-  for (const locale of locales) {
-    // Home page
-    routes.push({
-      url: `${BASE_URL}/${locale}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${BASE_URL}/${l}`])
-        ),
-      },
-    })
+  const pages: Page[] = [
+    { path: () => '', changeFrequency: 'weekly', priority: 1 },
+    { path: () => '/business-setup', changeFrequency: 'monthly', priority: 0.9 },
+    { path: () => '/team', changeFrequency: 'monthly', priority: 0.7 },
+    { path: () => '/kalkulatori', changeFrequency: 'monthly', priority: 0.8, noTurkish: true },
+    { path: () => '/tvsh', changeFrequency: 'monthly', priority: 0.8, noTurkish: true },
+    { path: (l) => `/${DEADLINES_SLUG[l]}`, changeFrequency: 'weekly', priority: 0.8 },
+    { path: () => '/resources', changeFrequency: 'weekly', priority: 0.8, noTurkish: true },
+    ...resourceSlugs.map((slug): Page => ({ path: () => `/resources/${slug}`, changeFrequency: 'monthly', priority: 0.6, noTurkish: true })),
+    { path: () => '/privacy', changeFrequency: 'yearly', priority: 0.3 },
+  ]
 
-    // Team page
-    routes.push({
-      url: `${BASE_URL}/${locale}/team`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${BASE_URL}/${l}/team`])
-        ),
-      },
-    })
-
-    // Calculator page
-    routes.push({
-      url: `${BASE_URL}/${locale}/kalkulatori`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${BASE_URL}/${l}/kalkulatori`])
-        ),
-      },
-    })
-
-    // TVSH calculator page
-    routes.push({
-      url: `${BASE_URL}/${locale}/tvsh`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${BASE_URL}/${l}/tvsh`])
-        ),
-      },
-    })
-
-    // Tax deadline calendar (each language has its own slug)
-    routes.push({
-      url: `${BASE_URL}/${locale}/${DEADLINES_SLUG[locale]}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${BASE_URL}/${l}/${DEADLINES_SLUG[l]}`])
-        ),
-      },
-    })
-
-    // Resources index page
-    routes.push({
-      url: `${BASE_URL}/${locale}/resources`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${BASE_URL}/${l}/resources`])
-        ),
-      },
-    })
-
-    // Individual resource pages
-    for (const slug of resourceSlugs) {
+  for (const page of pages) {
+    const langs = locales.filter((l) => !(page.noTurkish && l === 'tr'))
+    for (const locale of langs) {
       routes.push({
-        url: `${BASE_URL}/${locale}/resources/${slug}`,
+        url: `${BASE_URL}/${locale}${page.path(locale)}`,
         lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.6,
+        changeFrequency: page.changeFrequency,
+        priority: page.priority,
         alternates: {
-          languages: Object.fromEntries(
-            locales.map((l) => [l, `${BASE_URL}/${l}/resources/${slug}`])
-          ),
+          languages: Object.fromEntries(langs.map((l) => [l, `${BASE_URL}/${l}${page.path(l)}`])),
         },
       })
     }
-
-    // Privacy page
-    routes.push({
-      url: `${BASE_URL}/${locale}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${BASE_URL}/${l}/privacy`])
-        ),
-      },
-    })
   }
 
   return routes

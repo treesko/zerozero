@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-type Lang = 'sq' | 'en' | 'de';
+type Lang = 'sq' | 'en' | 'de' | 'tr';
 
 export default function VatCalculator({ lang = 'sq' }: { lang?: Lang }) {
   const [height, setHeight] = useState(1200);
@@ -20,7 +20,7 @@ export default function VatCalculator({ lang = 'sq' }: { lang?: Lang }) {
 
   return (
     <iframe
-      src={`/kalkulatori-tvsh.html?lang=${lang}`}
+      src={`/kalkulatori-tvsh.html?lang=${lang === 'tr' ? 'en' : lang}`}
       title="Kalkulatori i TVSH-së | ZEROZERO ACCOUNTING"
       style={{ width: '100%', height, border: 0, display: 'block' }}
       scrolling="no"

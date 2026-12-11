@@ -1,25 +1,25 @@
 // Public holidays in Kosovo, used to move tax deadlines to the next working day.
 // Keep this file free of imports so the tests in /tests can load it directly.
 
-export type HolidayName = { sq: string; en: string; de: string }
+export type HolidayName = { sq: string; en: string; de: string; tr: string }
 export type Holiday = { date: string; name: HolidayName } // date: YYYY-MM-DD
 
 // Holidays with a fixed date every year (month, day).
 export const FIXED_HOLIDAYS: Array<{ month: number; day: number; name: HolidayName }> = [
-  { month: 1, day: 1, name: { sq: 'Viti i Ri', en: "New Year's Day", de: 'Neujahr' } },
-  { month: 1, day: 2, name: { sq: 'Viti i Ri', en: "New Year's Day", de: 'Neujahr' } },
-  { month: 1, day: 7, name: { sq: 'Krishtlindjet ortodokse', en: 'Orthodox Christmas', de: 'Orthodoxe Weihnachten' } },
-  { month: 2, day: 17, name: { sq: 'Dita e Pavarësisë', en: 'Independence Day', de: 'Unabhängigkeitstag' } },
-  { month: 4, day: 9, name: { sq: 'Dita e Kushtetutës', en: 'Constitution Day', de: 'Verfassungstag' } },
-  { month: 5, day: 1, name: { sq: 'Dita e Punës', en: 'Labour Day', de: 'Tag der Arbeit' } },
-  { month: 5, day: 9, name: { sq: 'Dita e Evropës', en: 'Europe Day', de: 'Europatag' } },
-  { month: 12, day: 25, name: { sq: 'Krishtlindjet katolike', en: 'Catholic Christmas', de: 'Katholische Weihnachten' } },
+  { month: 1, day: 1, name: { sq: 'Viti i Ri', en: "New Year's Day", de: 'Neujahr', tr: 'Yılbaşı' } },
+  { month: 1, day: 2, name: { sq: 'Viti i Ri', en: "New Year's Day", de: 'Neujahr', tr: 'Yılbaşı' } },
+  { month: 1, day: 7, name: { sq: 'Krishtlindjet ortodokse', en: 'Orthodox Christmas', de: 'Orthodoxe Weihnachten', tr: 'Ortodoks Noeli' } },
+  { month: 2, day: 17, name: { sq: 'Dita e Pavarësisë', en: 'Independence Day', de: 'Unabhängigkeitstag', tr: 'Bağımsızlık Günü' } },
+  { month: 4, day: 9, name: { sq: 'Dita e Kushtetutës', en: 'Constitution Day', de: 'Verfassungstag', tr: 'Anayasa Günü' } },
+  { month: 5, day: 1, name: { sq: 'Dita e Punës', en: 'Labour Day', de: 'Tag der Arbeit', tr: 'Emek Günü' } },
+  { month: 5, day: 9, name: { sq: 'Dita e Evropës', en: 'Europe Day', de: 'Europatag', tr: 'Avrupa Günü' } },
+  { month: 12, day: 25, name: { sq: 'Krishtlindjet katolike', en: 'Catholic Christmas', de: 'Katholische Weihnachten', tr: 'Katolik Noeli' } },
 ]
 
-const CATHOLIC_EASTER = { sq: 'Pashkët katolike', en: 'Catholic Easter', de: 'Katholisches Ostern' }
-const ORTHODOX_EASTER = { sq: 'Pashkët ortodokse', en: 'Orthodox Easter', de: 'Orthodoxes Ostern' }
-const EID_AL_FITR = { sq: 'Fitër Bajrami', en: 'Eid al-Fitr', de: 'Ramadan-Bayram' }
-const EID_AL_ADHA = { sq: 'Kurban Bajrami', en: 'Eid al-Adha', de: 'Opferfest' }
+const CATHOLIC_EASTER = { sq: 'Pashkët katolike', en: 'Catholic Easter', de: 'Katholisches Ostern', tr: 'Katolik Paskalyası' }
+const ORTHODOX_EASTER = { sq: 'Pashkët ortodokse', en: 'Orthodox Easter', de: 'Orthodoxes Ostern', tr: 'Ortodoks Paskalyası' }
+const EID_AL_FITR = { sq: 'Fitër Bajrami', en: 'Eid al-Fitr', de: 'Ramadan-Bayram', tr: 'Ramazan Bayramı' }
+const EID_AL_ADHA = { sq: 'Kurban Bajrami', en: 'Eid al-Adha', de: 'Opferfest', tr: 'Kurban Bayramı' }
 
 // Movable holidays per year. IMPORTANT: confirm these each year with the official
 // decision of the Government of Kosovo. The Bajram dates are estimates.

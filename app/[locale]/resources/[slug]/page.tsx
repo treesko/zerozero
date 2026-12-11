@@ -1,3 +1,5 @@
+import { pageAlternates } from '@/lib/alternates'
+import type { Locale } from '@/lib/site'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -10,12 +12,12 @@ import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
 import { ARTICLE_DATES } from '@/lib/articleDates'
 
-type Props = { params: { locale: 'en'|'sq'|'de', slug: string } }
+type Props = { params: { locale: Locale, slug: string } }
 
 const BASE_URL = SITE.url
 
 export function generateStaticParams() {
-  const locales: Array<'en'|'sq'|'de'> = ['en','sq','de']
+  const locales: Array<Locale> = ['en','sq','de','tr']
   return locales.flatMap(locale => {
     const t = getDictionary(locale)
     return t.resourcesData.map((r: any) => ({ locale, slug: r.slug }))
@@ -31,15 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
     title: { absolute: `${article.title} | ${t.brand}` },
     description: article.excerpt,
     ...pageSocial({ locale, path: `/resources/${slug}`, title: `${article.title} | ${t.brand}`, description: article.excerpt, page: 'article', slug }),
-    alternates: {
-      canonical: `${BASE_URL}/${locale}/resources/${slug}`,
-      languages: {
-        'en': `${BASE_URL}/en/resources/${slug}`,
-        'sq': `${BASE_URL}/sq/resources/${slug}`,
-        'de': `${BASE_URL}/de/resources/${slug}`,
-        'x-default': `${BASE_URL}/sq/resources/${slug}`,
-      },
-    },
+    alternates: pageAlternates(locale, `/resources/${slug}`, { trFallback: true }),
   }
 }
 

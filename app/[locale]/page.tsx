@@ -1,3 +1,5 @@
+import { pageAlternates } from '@/lib/alternates'
+import type { Locale } from '@/lib/site'
 import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
@@ -18,7 +20,7 @@ import type { Metadata } from 'next'
 import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
 
-type Props = { params: { locale: 'en' | 'sq' | 'de' } }
+type Props = { params: { locale: Locale } }
 
 const iconProps = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
 
@@ -204,15 +206,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
     title: { absolute: t.metaTitle },
     description: t.metaDescription,
     keywords: t.metaKeywords,
-    alternates: {
-      canonical: `${BASE_URL}/${locale}`,
-      languages: {
-        'en': `${BASE_URL}/en`,
-        'sq': `${BASE_URL}/sq`,
-        'de': `${BASE_URL}/de`,
-        'x-default': `${BASE_URL}/sq`,
-      },
-    },
+    alternates: pageAlternates(locale, ''),
     ...pageSocial({ locale, path: '', title: t.metaTitle, description: t.metaDescription, page: 'home' }),
   }
 }

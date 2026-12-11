@@ -182,8 +182,8 @@ type ArticleJsonLdProps = {
   title: string
   description: string
   url: string
-  datePublished?: string
-  dateModified?: string
+  datePublished: string
+  dateModified: string
 }
 
 export function ArticleJsonLd({ title, description, url, datePublished, dateModified }: ArticleJsonLdProps) {
@@ -195,8 +195,8 @@ export function ArticleJsonLd({ title, description, url, datePublished, dateModi
         headline: title,
         description,
         url,
-        datePublished: datePublished || new Date().toISOString(),
-        dateModified: dateModified || new Date().toISOString(),
+        datePublished,
+        dateModified,
         author: { '@type': 'Organization', name: SITE.name },
         publisher: {
           '@type': 'Organization',

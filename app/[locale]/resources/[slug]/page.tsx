@@ -8,6 +8,7 @@ import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
 import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
+import { ARTICLE_DATES } from '@/lib/articleDates'
 
 type Props = { params: { locale: 'en'|'sq'|'de', slug: string } }
 
@@ -58,6 +59,8 @@ export default async function ResourcePage({ params }: { params: Promise<Props['
         title={article.title}
         description={article.excerpt}
         url={`${BASE_URL}/${locale}/resources/${slug}`}
+        datePublished={ARTICLE_DATES[slug].published}
+        dateModified={ARTICLE_DATES[slug].modified}
       />
       <NavBar locale={locale} t={t} />
       <Section>

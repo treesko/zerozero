@@ -27,7 +27,28 @@
   // Largest amount a visitor may enter. Results stay exact to the cent up to this limit
   // (see tests/large-amounts.test.mjs).
   var MAX = 999999999.99
-  var api = { parse: parse, format: format, ungroup: ungroup, MAX: MAX }
+  // Money is calculated in whole cents, and half a cent rounds UP. Plain integers are
+  // exact here (far below Number.MAX_SAFE_INTEGER up to the input limit).
+  // Cents are read from the decimal digits, so 100.005 becomes 10001.
+  function cents(x) {
+    var a = Math.abs(x)
+    var s = String(a)
+    if (s.indexOf('e') >= 0) s = a.toFixed(8)
+    var p = s.split('.')
+    var d = (p[1] || '') + '000'
+    var c = Number(p[0]) * 100 + Number(d.slice(0, 2)) + (d.charAt(2) >= '5' ? 1 : 0)
+    return x < 0 ? -c : c
+  }
+  // num / den as a whole number, half up. Both are whole numbers, den > 0.
+  function divUp(num, den) {
+    var a = Math.abs(num)
+    var q = Math.floor(a / den)
+    var r = a - q * den
+    if (r < 0) { q -= 1; r += den }
+    if (2 * r >= den) q += 1
+    return num < 0 ? -q : q
+  }
+  var api = { parse: parse, format: format, ungroup: ungroup, MAX: MAX, cents: cents, divUp: divUp }
   if (typeof module !== 'undefined' && module.exports) module.exports = api
   else root.ZZNum = api
 })(this)

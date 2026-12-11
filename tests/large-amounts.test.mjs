@@ -1,36 +1,18 @@
 // Up to the input limit, the calculators' results are the exact value rounded to the
-// nearest cent. The only open cases are exact half cents (rounding rule not decided).
+// cent, half a cent up.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
+import { vatCalculator, salaryCalculator, ZZNum, halfUp } from './calculators.mjs'
 
-const { MAX } = createRequire(import.meta.url)('../public/zz-number-format.js')
-const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8').replace(/\r\n/g, '\n')
-const fnSrc = (html, name) => {
-  const i = html.indexOf(`function ${name}(`)
-  assert.ok(i > 0, name + ' not found')
-  // single-line functions end on their own line, others at the first "\n}"
-  const line = html.slice(i, html.indexOf('\n', i))
-  return line.endsWith('}') && line.split('{').length === line.split('}').length ? line : html.slice(i, html.indexOf('\n}', i) + 2)
-}
-const r2Line = (html) => html.match(/^const r2=.*$/m)[0]
-
-const vatHtml = read('../public/kalkulatori-tvsh.html')
-const vatSt = { rate: 18, src: 'base' }
-let vatAmount = 0
-const compute = new Function('st', 'parse', '$', `${r2Line(vatHtml)}\n${fnSrc(vatHtml, 'compute')}\nreturn compute`)(vatSt, (v) => v, () => ({ value: vatAmount }))
-
-const payHtml = read('../public/kalkulatori-pagave.html')
-const paySt = { emp: 'p', tax: 1, pen: 1, ee: 5, er: 5 }
-const pay = new Function('st', 't', `${r2Line(payHtml)}\n${fnSrc(payHtml, 'taxOf')}\n${fnSrc(payHtml, 'fromGross')}\n${fnSrc(payHtml, 'fromNet')}\nreturn { fromGross, fromNet }`)(paySt, {})
+const { MAX } = ZZNum
+const vat = vatCalculator()
+const salary = salaryCalculator()
+const paySt = salary.st
+const pay = salary
 
 const cents = (x) => BigInt(Math.round(x * 100))
-// got must be num/den rounded to the nearest integer; at an exact half either neighbour
-const nearest = (got, num, den, label) => {
-  const twice = 2n * num - 2n * got * den
-  assert.ok(twice <= den && -twice <= den, `${label}: got ${got}, exact ${num}/${den}`)
-}
+// got must be num/den rounded to a whole number, half up
+const nearest = (got, num, den, label) => assert.equal(got, (2n * num + den) / (2n * den), `${label}: exact ${num}/${den}`)
 let seed = 12345
 const rand = (maxCents) => { seed = (seed * 48271) % 2147483647; const hi = seed; seed = (seed * 48271) % 2147483647; return 1 + Math.floor(((hi + seed / 2147483647) / 2147483647) * (maxCents - 1)) }
 const MAXC = Math.round(MAX * 100)
@@ -45,8 +27,7 @@ test('VAT: exact to the cent from every field up to the limit', () => {
       const c = i === 0 ? MAXC : rand(MAXC)
       const C = BigInt(c)
       for (const src of ['base', 'vat', 'total']) {
-        vatSt.rate = rate; vatSt.src = src; vatAmount = c / 100
-        const r = compute()
+        const r = vat(rate, src, c / 100)
         if (src === 'base') nearest(cents(r.v), C * R, 100n, `${rate}% base ${c}`)
         if (src === 'vat') nearest(cents(r.b), C * 100n, R, `${rate}% vat ${c}`)
         if (src === 'total') nearest(cents(r.b), C * 100n, 100n + R, `${rate}% total ${c}`)

@@ -234,7 +234,7 @@ export function dictionary() {
         columns: ['Employer', 'Gross salary', 'Net salary', 'Total employer cost'],
         rows: [
           ['Primary', '€500.00', '€456.50', '€525.00'],
-          ['Primary', '€784.79', '€700.00', '€824.03'],
+          ['Primary', '€784.80', '€700.00', '€824.04'],
           ['Primary', '€800.00', '€713.00', '€840.00'],
           ['Primary', '€1,000.00', '€884.00', '€1,050.00'],
           ['Secondary', '€500.00', '€427.50', '€525.00'],

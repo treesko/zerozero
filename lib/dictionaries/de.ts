@@ -234,7 +234,7 @@ export function dictionary() {
         columns: ['Arbeitgeber', 'Bruttogehalt', 'Nettogehalt', 'Gesamtkosten Arbeitgeber'],
         rows: [
           ['Haupt', '500.00 €', '456.50 €', '525.00 €'],
-          ['Haupt', '784.79 €', '700.00 €', '824.03 €'],
+          ['Haupt', '784.80 €', '700.00 €', '824.04 €'],
           ['Haupt', '800.00 €', '713.00 €', '840.00 €'],
           ['Haupt', '1,000.00 €', '884.00 €', '1,050.00 €'],
           ['Neben', '500.00 €', '427.50 €', '525.00 €'],

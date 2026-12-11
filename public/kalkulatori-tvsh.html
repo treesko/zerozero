@@ -182,7 +182,28 @@ document.addEventListener('DOMContentLoaded',function(){
   // Largest amount a visitor may enter. Results stay exact to the cent up to this limit
   // (see tests/large-amounts.test.mjs).
   var MAX = 999999999.99
-  var api = { parse: parse, format: format, ungroup: ungroup, MAX: MAX }
+  // Money is calculated in whole cents, and half a cent rounds UP. Plain integers are
+  // exact here (far below Number.MAX_SAFE_INTEGER up to the input limit).
+  // Cents are read from the decimal digits, so 100.005 becomes 10001.
+  function cents(x) {
+    var a = Math.abs(x)
+    var s = String(a)
+    if (s.indexOf('e') >= 0) s = a.toFixed(8)
+    var p = s.split('.')
+    var d = (p[1] || '') + '000'
+    var c = Number(p[0]) * 100 + Number(d.slice(0, 2)) + (d.charAt(2) >= '5' ? 1 : 0)
+    return x < 0 ? -c : c
+  }
+  // num / den as a whole number, half up. Both are whole numbers, den > 0.
+  function divUp(num, den) {
+    var a = Math.abs(num)
+    var q = Math.floor(a / den)
+    var r = a - q * den
+    if (r < 0) { q -= 1; r += den }
+    if (2 * r >= den) q += 1
+    return num < 0 ? -q : q
+  }
+  var api = { parse: parse, format: format, ungroup: ungroup, MAX: MAX, cents: cents, divUp: divUp }
   if (typeof module !== 'undefined' && module.exports) module.exports = api
   else root.ZZNum = api
 })(this)
@@ -234,11 +255,12 @@ function parse(v){const x=ZZNum.parse(v);return x===null||x>ZZNum.MAX?0:x;}
 
 let last=null;
 function compute(){
-  const r=st.rate/100, a=parse($(st.src).value);let b,v,tot;
-  if(st.src==='total'){tot=r2(a);b=r2(tot/(1+r));v=r2(tot-b);}
-  else if(st.src==='base'){b=r2(a);v=r2(b*r);tot=r2(b+v);}
-  else {v=r2(a);b=r2(v/r);tot=r2(b+v);}
-  return {b,v,tot};
+  // whole cents; half a cent rounds up
+  const R=st.rate, a=ZZNum.cents(parse($(st.src).value));let b,v,tot;
+  if(st.src==='total'){tot=a;b=ZZNum.divUp(tot*100,100+R);v=tot-b;}
+  else if(st.src==='base'){b=a;v=ZZNum.divUp(b*R,100);tot=b+v;}
+  else {v=a;b=ZZNum.divUp(v*100,R);tot=b+v;}
+  return {b:b/100,v:v/100,tot:tot/100};
 }
 function render(){
   const n=ZZNum.parse($(st.src).value),bad=n===null||n>ZZNum.MAX;$('numErr').hidden=!bad;$('numErr').textContent=n===null?t.badNum:t.tooBig;
@@ -266,7 +288,7 @@ $('rate').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   // Only typing changes the source field. Focus alone never recalculates.
   el.addEventListener('focus',()=>{const u=ZZNum.ungroup(el.value);if(u!==el.value){el.value=u;el.select();}setTimeout(()=>{try{if(document.activeElement===el) el.select();}catch(e){}},0);});
   el.addEventListener('input',()=>{st.src=id;render();});
-  el.addEventListener('blur',()=>{const n=ZZNum.parse(el.value);if(n!==null) el.value=fin(r2(n));});
+  el.addEventListener('blur',()=>{const n=ZZNum.parse(el.value);if(n!==null) el.value=fin(ZZNum.cents(n)/100);});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}});
 });
 document.addEventListener('touchstart',e=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&!e.target.closest('.amount'))a.blur();},{passive:true});

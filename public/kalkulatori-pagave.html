@@ -227,7 +227,28 @@ document.addEventListener('DOMContentLoaded',function(){
   // Largest amount a visitor may enter. Results stay exact to the cent up to this limit
   // (see tests/large-amounts.test.mjs).
   var MAX = 999999999.99
-  var api = { parse: parse, format: format, ungroup: ungroup, MAX: MAX }
+  // Money is calculated in whole cents, and half a cent rounds UP. Plain integers are
+  // exact here (far below Number.MAX_SAFE_INTEGER up to the input limit).
+  // Cents are read from the decimal digits, so 100.005 becomes 10001.
+  function cents(x) {
+    var a = Math.abs(x)
+    var s = String(a)
+    if (s.indexOf('e') >= 0) s = a.toFixed(8)
+    var p = s.split('.')
+    var d = (p[1] || '') + '000'
+    var c = Number(p[0]) * 100 + Number(d.slice(0, 2)) + (d.charAt(2) >= '5' ? 1 : 0)
+    return x < 0 ? -c : c
+  }
+  // num / den as a whole number, half up. Both are whole numbers, den > 0.
+  function divUp(num, den) {
+    var a = Math.abs(num)
+    var q = Math.floor(a / den)
+    var r = a - q * den
+    if (r < 0) { q -= 1; r += den }
+    if (2 * r >= den) q += 1
+    return num < 0 ? -q : q
+  }
+  var api = { parse: parse, format: format, ungroup: ungroup, MAX: MAX, cents: cents, divUp: divUp }
   if (typeof module !== 'undefined' && module.exports) module.exports = api
   else root.ZZNum = api
 })(this)
@@ -290,12 +311,13 @@ const fmt=x=>L==='en'?'€'+ZZNum.format(x):ZZNum.format(x)+' €';
 
 function taxOf(base){
   if(!st.tax||base<=0) return {t:0,parts:[]};
-  if(st.emp==='s') return {t:r2(base*0.10),parts:[[t.bS,r2(base*0.10)]]};
-  const parts=[[t.b0,0]];let x=0;
-  const b8=Math.max(0,Math.min(base,450)-250), b10=Math.max(0,base-450);
-  if(b8>0){x+=b8*0.08;parts.push([t.b8,r2(b8*0.08)]);}
-  if(b10>0){x+=b10*0.10;parts.push([t.b10,r2(b10*0.10)]);}
-  return {t:r2(x),parts};
+  const B=ZZNum.cents(base); // whole cents; half a cent rounds up
+  if(st.emp==='s'){const x=ZZNum.divUp(B*10,100)/100;return {t:x,parts:[[t.bS,x]]};}
+  const parts=[[t.b0,0]];
+  const b8=Math.max(0,Math.min(B,45000)-25000), b10=Math.max(0,B-45000);
+  if(b8>0) parts.push([t.b8,ZZNum.divUp(b8*8,100)/100]);
+  if(b10>0) parts.push([t.b10,ZZNum.divUp(b10*10,100)/100]);
+  return {t:ZZNum.divUp(b8*8+b10*10,100)/100,parts};
 }
 // Display only: the bracket rows must add up to the tax total. The total stays as
 // calculated; the last row shows the total minus the rows above it.
@@ -305,10 +327,12 @@ function taxRows(R){
   return rows;
 }
 function fromGross(g){
-  g=r2(g);const pe=st.pen?r2(g*st.ee/100):0, pr=st.pen?r2(g*st.er/100):0, base=r2(g-pe), tx=taxOf(base), net=r2(base-tx.t);
-  return {g,pe,pr,base,tax:tx.t,parts:tx.parts,net,cost:r2(g+pr)};
+  const G=ZZNum.cents(g), PE=st.pen?ZZNum.divUp(G*st.ee,100):0, PR=st.pen?ZZNum.divUp(G*st.er,100):0;
+  const B=G-PE, tx=taxOf(B/100), N=B-ZZNum.cents(tx.t);
+  return {g:G/100,pe:PE/100,pr:PR/100,base:B/100,tax:tx.t,parts:tx.parts,net:N/100,cost:(G+PR)/100};
 }
 function fromNet(n){
+  n=ZZNum.cents(n)/100;
   if(n<=0) return fromGross(0);
   let lo=0,hi=n*2+1000;
   for(let i=0;i<80;i++){const m=(lo+hi)/2;if(fromGross(m).net<n) lo=m; else hi=m;}
@@ -353,7 +377,7 @@ seg('dir','dir');seg('emp','emp');seg('tax','tax',Number);seg('pen','pen',Number
 const amt=$('amt'), mob=()=>window.matchMedia('(max-width:760px)').matches;
 amt.addEventListener('input',calc);
 amt.addEventListener('focus',()=>{const u=ZZNum.ungroup(amt.value);if(u!==amt.value){amt.value=u;amt.select();}if(mob()){document.body.classList.add('typing');sendHeight();}});
-amt.addEventListener('blur',()=>{const n=ZZNum.parse(amt.value);if(n!==null&&amt.value.trim())amt.value=ZZNum.format(r2(n));document.body.classList.remove('typing');sendHeight();});
+amt.addEventListener('blur',()=>{const n=ZZNum.parse(amt.value);if(n!==null&&amt.value.trim())amt.value=ZZNum.format(ZZNum.cents(n)/100);document.body.classList.remove('typing');sendHeight();});
 amt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();amt.blur();}});
 $('done').addEventListener('pointerdown',e=>{e.preventDefault();amt.blur();});
 document.addEventListener('touchstart',e=>{if(document.activeElement===amt&&!e.target.closest('.amount')&&!e.target.closest('#live'))amt.blur();},{passive:true});

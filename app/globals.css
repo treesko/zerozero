@@ -141,3 +141,8 @@ body {
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #2a5080;
 }
+
+/* Very narrow phones: long German words in main headings fit without splitting. */
+@media (max-width: 360px) {
+  h1 { font-size: 1.4rem !important; line-height: 1.3 !important; }
+}

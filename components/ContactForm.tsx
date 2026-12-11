@@ -173,7 +173,7 @@ export function ContactForm({ t }: { t: Dict }) {
     }
   }
 
-  const inputBaseClass = 'w-full rounded-md border px-4 py-3 text-base outline-none transition-colors duration-200 focus:ring-2 focus:ring-accent/20 dark:bg-primary-900 dark:text-white'
+  const inputBaseClass = 'w-full rounded-md border px-4 py-3 text-base outline-none placeholder:text-[#5a7290] dark:placeholder:text-primary-300 transition-colors duration-200 focus:ring-2 focus:ring-accent/20 dark:bg-primary-900 dark:text-white'
   const inputNormalClass = 'border-primary-200 focus:border-accent dark:border-primary-700'
   const inputErrorClass = 'border-red-400 focus:border-red-400 focus:ring-red-200 dark:border-red-500'
 

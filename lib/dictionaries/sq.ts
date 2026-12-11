@@ -296,7 +296,9 @@ export function dictionary() {
         "TVSH 8%",
         "baza pa TVSH",
         "totali me TVSH",
-        "kalkulator TVSH online"
+        "kalkulator TVSH online",
+        "regjistrimi për TVSH",
+        "regjistrimi vullnetar për TVSH"
       ],
       "h1": "Kalkulatori i TVSH në Kosovë: Baza, TVSH dhe Totali",
       "intro": [
@@ -386,6 +388,10 @@ export function dictionary() {
           "answer": "Norma standarde është 18%. Norma e reduktuar 8% vlen vetëm për mallrat dhe shërbimet e përcaktuara me ligj."
         },
         {
+          "question": "Kur duhet të regjistrohem për TVSH?",
+          "answer": "Regjistrimi për TVSH është i detyrueshëm kur qarkullimi i biznesit brenda vitit kalendarik e tejkalon pragun prej 30,000 €. Bizneset me qarkullim nën këtë prag mund të regjistrohen vullnetarisht. Nga regjistrimi, biznesi e llogarit TVSH-në në faturat e veta dhe e deklaron çdo muaj në ATK."
+        },
+        {
           "question": "Si e gjej bazën kur kam vetëm shumën me TVSH?",
           "answer": "Pjesëtoni totalin me 1.18 për normën 18%, ose me 1.08 për normën 8%. TVSH është totali minus baza."
         },
@@ -399,7 +405,7 @@ export function dictionary() {
         },
         {
           "question": "Kur deklarohet dhe paguhet TVSH?",
-          "answer": "Deklarimi dhe pagesa për muajin paraprak bëhen deri më 20 të muajit pasues. Kur afati bie në fundjavë ose në festë zyrtare, kalon në ditën e parë të punës."
+          "answer": "Deklarimi dhe pagesa për muajin paraprak bëhen deri më 20 të muajit pasues. Kur afati bie në fundjavë ose në festë zyrtare, kalon në ditën e parë të punës pasuese."
         },
         {
           "question": "Pse fatura ime mund të ndryshojë me 1 cent nga kalkulatori?",

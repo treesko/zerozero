@@ -4,7 +4,7 @@ export const SITE = {
   legalName: 'ZEROZERO ACCOUNTING L.L.C.',
   // The one address used for canonical, hreflang, Open Graph, sitemap, robots,
   // schema and llms.txt. Change it with NEXT_PUBLIC_SITE_URL (or here), nowhere else.
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com').replace(/\/+$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zerozero-ks.com').replace(/\/+$/, ''),
   // The website address shown to visitors as text.
   website: 'https://www.zerozero-ks.com',
   phoneDisplay: '049 140 450',

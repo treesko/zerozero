@@ -287,7 +287,9 @@ export function dictionary() {
         "VAT 18%",
         "VAT 8%",
         "net amount from total",
-        "TVSH calculator"
+        "TVSH calculator",
+        "VAT registration",
+        "voluntary VAT registration"
       ],
       "h1": "Kosovo VAT Calculator: Net, VAT and Total",
       "intro": [
@@ -375,6 +377,10 @@ export function dictionary() {
         {
           "question": "What is the VAT rate in Kosovo?",
           "answer": "The standard rate is 18%. The reduced 8% rate applies only to goods and services defined by law."
+        },
+        {
+          "question": "When do I have to register for VAT?",
+          "answer": "VAT registration is compulsory when a business’s turnover within the calendar year exceeds the threshold of €30,000. Businesses with turnover below this threshold may register voluntarily. From registration, the business charges VAT on its invoices and declares it to TAK every month."
         },
         {
           "question": "How do I find the net amount from a total that includes VAT?",

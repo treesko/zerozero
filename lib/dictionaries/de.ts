@@ -287,7 +287,9 @@ export function dictionary() {
         "MwSt 18%",
         "MwSt 8%",
         "Netto aus Brutto",
-        "TVSH Rechner"
+        "TVSH Rechner",
+        "MwSt.-Registrierung",
+        "freiwillige MwSt.-Registrierung"
       ],
       "h1": "MwSt.-Rechner Kosovo: Netto, MwSt. und Gesamtbetrag",
       "intro": [
@@ -375,6 +377,10 @@ export function dictionary() {
         {
           "question": "Wie hoch ist die MwSt. im Kosovo?",
           "answer": "Der Normalsatz beträgt 18%. Der ermäßigte Satz von 8% gilt nur für gesetzlich festgelegte Waren und Dienstleistungen."
+        },
+        {
+          "question": "Wann muss ich mich für die MwSt. registrieren?",
+          "answer": "Die MwSt.-Registrierung ist verpflichtend, wenn der Umsatz des Unternehmens innerhalb des Kalenderjahres die Schwelle von 30,000 € überschreitet. Unternehmen mit einem Umsatz unter dieser Schwelle können sich freiwillig registrieren. Ab der Registrierung berechnet das Unternehmen die MwSt. auf seinen Rechnungen und erklärt sie monatlich bei der ATK."
         },
         {
           "question": "Wie finde ich den Nettobetrag aus einem Betrag mit MwSt.?",

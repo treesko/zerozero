@@ -1,3 +1,5 @@
+import { pageAlternates } from '@/lib/alternates'
+import type { Locale } from '@/lib/site'
 import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
@@ -11,7 +13,7 @@ import type { Metadata } from 'next'
 import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
 
-type Props = { params: { locale: 'en' | 'sq' | 'de' } }
+type Props = { params: { locale: Locale } }
 
 const BASE_URL = SITE.url
 
@@ -51,14 +53,6 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
     description: t.tvsh.metaDescription,
     keywords: t.tvsh.metaKeywords,
     ...pageSocial({ locale, path: '/tvsh', title: t.tvsh.metaTitle, description: t.tvsh.metaDescription, page: 'tvsh' }),
-    alternates: {
-      canonical: `${BASE_URL}/${locale}/tvsh`,
-      languages: {
-        'en': `${BASE_URL}/en/tvsh`,
-        'sq': `${BASE_URL}/sq/tvsh`,
-        'de': `${BASE_URL}/de/tvsh`,
-        'x-default': `${BASE_URL}/sq/tvsh`,
-      },
-    },
+    alternates: pageAlternates(locale, '/tvsh', { trFallback: true }),
   }
 }

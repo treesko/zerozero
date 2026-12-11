@@ -1,3 +1,5 @@
+import { pageAlternates } from '@/lib/alternates'
+import type { Locale } from '@/lib/site'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getDictionary } from '@/lib/i18n'
@@ -8,7 +10,7 @@ import { Section } from '@/components/Section'
 import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
 
-type Props = { params: { locale: 'en'|'sq'|'de' } }
+type Props = { params: { locale: Locale } }
 
 const BASE_URL = SITE.url
 
@@ -19,15 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
     title: { absolute: `${t.resources.title} | ${t.brand}` },
     description: t.resources.intro,
     ...pageSocial({ locale, path: '/resources', title: `${t.resources.title} | ${t.brand}`, description: t.resources.intro, page: 'resources' }),
-    alternates: {
-      canonical: `${BASE_URL}/${locale}/resources`,
-      languages: {
-        'en': `${BASE_URL}/en/resources`,
-        'sq': `${BASE_URL}/sq/resources`,
-        'de': `${BASE_URL}/de/resources`,
-        'x-default': `${BASE_URL}/sq/resources`,
-      },
-    },
+    alternates: pageAlternates(locale, '/resources', { trFallback: true }),
   }
 }
 

@@ -2,21 +2,23 @@
 import type { Metadata } from 'next'
 import { getDictionary } from './i18n'
 import { SITE, type Locale } from './site'
+import { BUSINESS_SETUP } from './businessSetup'
 
-export const OG_PAGES = ['home', 'kalkulatori', 'tvsh', 'afatet', 'team', 'resources', 'article', 'privacy'] as const
+export const OG_PAGES = ['home', 'kalkulatori', 'tvsh', 'afatet', 'team', 'resources', 'article', 'privacy', 'business'] as const
 export type OgPage = (typeof OG_PAGES)[number]
 
-const OG_LOCALE: Record<Locale, string> = { sq: 'sq_AL', en: 'en_US', de: 'de_DE' }
+const OG_LOCALE: Record<Locale, string> = { sq: 'sq_AL', en: 'en_US', de: 'de_DE', tr: 'tr_TR' }
 
 const KICKER: Record<OgPage, Record<Locale, string>> = {
-  home: { sq: 'Kontabilitet, Tatime, Ekspertiza Financiare', en: 'Accounting, Tax, Financial Expertise', de: 'Buchhaltung, Steuern, Finanzgutachten' },
-  kalkulatori: { sq: 'Kalkulator falas', en: 'Free calculator', de: 'Kostenloser Rechner' },
-  tvsh: { sq: 'TVSH 18% dhe 8%', en: 'VAT 18% and 8%', de: 'MwSt. 18% und 8%' },
-  afatet: { sq: 'Deklarimet në ATK', en: 'Filings with TAK', de: 'Erklärungen bei der ATK' },
-  team: { sq: 'Rreth nesh', en: 'About us', de: 'Über uns' },
-  resources: { sq: 'Udhëzime praktike', en: 'Practical guidance', de: 'Praktische Hinweise' },
-  article: { sq: 'Artikull', en: 'Article', de: 'Artikel' },
-  privacy: { sq: 'Të dhënat tuaja', en: 'Your data', de: 'Ihre Daten' },
+  home: { sq: 'Kontabilitet, Tatime, Ekspertiza Financiare', en: 'Accounting, Tax, Financial Expertise', de: 'Buchhaltung, Steuern, Finanzgutachten', tr: 'Muhasebe, Vergi, Mali Bilirkişilik' },
+  kalkulatori: { sq: 'Kalkulator falas', en: 'Free calculator', de: 'Kostenloser Rechner', tr: 'Ücretsiz hesaplayıcı' },
+  tvsh: { sq: 'TVSH 18% dhe 8%', en: 'VAT 18% and 8%', de: 'MwSt. 18% und 8%', tr: 'KDV %18 ve %8' },
+  afatet: { sq: 'Deklarimet në ATK', en: 'Filings with TAK', de: 'Erklärungen bei der ATK', tr: 'ATK beyannameleri' },
+  team: { sq: 'Rreth nesh', en: 'About us', de: 'Über uns', tr: 'Hakkımızda' },
+  resources: { sq: 'Udhëzime praktike', en: 'Practical guidance', de: 'Praktische Hinweise', tr: 'Pratik rehberler' },
+  article: { sq: 'Artikull', en: 'Article', de: 'Artikel', tr: 'Makale' },
+  privacy: { sq: 'Të dhënat tuaja', en: 'Your data', de: 'Ihre Daten', tr: 'Verileriniz' },
+  business: { sq: 'Hapje biznesi në Kosovë', en: 'Business setup in Kosovo', de: 'Firmengründung im Kosovo', tr: "Kosova'da şirket kuruluşu" },
 }
 
 // Only fixed keys and existing article slugs are accepted, never free text, so the
@@ -34,6 +36,7 @@ export function ogText(locale: Locale, page: OgPage, slug?: string): { title: st
     resources: t.resources.title,
     article: article?.title ?? '',
     privacy: t.privacy.title,
+    business: BUSINESS_SETUP[locale].h1,
   }
   return { title: title[page], kicker: KICKER[page][locale] }
 }

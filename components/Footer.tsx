@@ -1,10 +1,12 @@
+import { BUSINESS_SETUP } from '@/lib/businessSetup'
+import type { Locale } from '@/lib/site'
 import React from 'react'
 import Image from 'next/image'
 import { SITE, DEADLINES_SLUG } from '@/lib/site'
 
 type Dict = any
 
-export function Footer({ locale, t }: { locale: 'en'|'sq'|'de', t: Dict }) {
+export function Footer({ locale, t }: { locale: Locale, t: Dict }) {
   const year = new Date().getFullYear()
   const base = `/${locale}`
   const linkClass = 'hover:text-primary dark:hover:text-white'
@@ -32,6 +34,7 @@ export function Footer({ locale, t }: { locale: 'en'|'sq'|'de', t: Dict }) {
             <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary dark:text-white">{t.footer.linksTitle}</h2>
             <nav className="flex flex-col gap-2 text-sm text-primary-700 dark:text-primary-200">
               <a href={`${base}#services`} className={linkClass}>{t.nav.services}</a>
+              <a href={`${base}/business-setup`} className={linkClass}>{BUSINESS_SETUP[locale].navLabel}</a>
               <a href={`${base}#about`} className={linkClass}>{t.nav.about}</a>
               <a href={`${base}/resources`} className={linkClass}>{t.nav.resources}</a>
               <a href={`${base}#faq`} className={linkClass}>{t.nav.faq}</a>

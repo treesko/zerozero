@@ -1,3 +1,5 @@
+import { pageAlternates } from '@/lib/alternates'
+import type { Locale } from '@/lib/site'
 import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
@@ -12,7 +14,7 @@ import type { Metadata } from 'next'
 import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
 
-type Props = { params: { locale: 'en' | 'sq' | 'de' } }
+type Props = { params: { locale: Locale } }
 
 const BASE_URL = SITE.url
 
@@ -93,14 +95,6 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
     description: t.team.metaDescription,
     keywords: t.team.metaKeywords,
     ...pageSocial({ locale, path: '/team', title: t.team.metaTitle, description: t.team.metaDescription, page: 'team' }),
-    alternates: {
-      canonical: `${BASE_URL}/${locale}/team`,
-      languages: {
-        'en': `${BASE_URL}/en/team`,
-        'sq': `${BASE_URL}/sq/team`,
-        'de': `${BASE_URL}/de/team`,
-        'x-default': `${BASE_URL}/sq/team`,
-      },
-    },
+    alternates: pageAlternates(locale, '/team'),
   }
 }

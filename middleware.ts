@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-const locales = ['en', 'sq', 'de']
+const locales = ['en', 'sq', 'de', 'tr']
 const DEFAULT_LOCALE = 'sq'
 
 export function middleware(request: NextRequest) {

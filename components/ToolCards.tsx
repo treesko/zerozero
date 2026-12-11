@@ -1,3 +1,4 @@
+import type { Locale } from '@/lib/site'
 import { cn } from '@/lib/cn'
 import { DEADLINES_SLUG } from '@/lib/site'
 
@@ -6,7 +7,7 @@ type Dict = any
 const iconProps = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
 
 // The three free tools: salary calculator, VAT calculator, deadline calendar.
-export function ToolCards({ locale, t, className }: { locale: 'en' | 'sq' | 'de'; t: Dict; className?: string }) {
+export function ToolCards({ locale, t, className }: { locale: Locale; t: Dict; className?: string }) {
   const base = `/${locale}`
   const tools = [
     {

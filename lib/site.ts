@@ -23,13 +23,15 @@ export const SITE = {
   mapsEmbedUrl: 'https://maps.google.com/maps?q=42.6525622,21.1604877&z=17&output=embed',
   facebook: 'https://www.facebook.com/profile.php?id=61561896255149',
   instagram: 'https://www.instagram.com/zerozeroaccounting/',
+  whatsapp: 'https://wa.me/38349140450',
 } as const
 
-export type Locale = 'en' | 'sq' | 'de'
+export type Locale = 'en' | 'sq' | 'de' | 'tr'
 
 // Slug of the tax deadline calendar page in each language.
 export const DEADLINES_SLUG: Record<Locale, string> = {
   sq: 'afatet',
   en: 'deadlines',
   de: 'fristen',
+  tr: 'son-tarihler',
 }

@@ -1,3 +1,4 @@
+import { pageAlternates } from '@/lib/alternates'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { NavBar } from './NavBar'
@@ -23,15 +24,11 @@ export function ensureDeadlinesSlug(locale: Locale, slug: string) {
 
 export function deadlinesMetadata(locale: Locale): Metadata {
   const t = getDictionary(locale)
-  const url = (l: Locale) => `${BASE_URL}/${l}/${DEADLINES_SLUG[l]}`
   return {
     title: { absolute: t.deadlines.metaTitle },
     description: t.deadlines.metaDescription,
     ...pageSocial({ locale, path: `/${DEADLINES_SLUG[locale]}`, title: t.deadlines.metaTitle, description: t.deadlines.metaDescription, page: 'afatet' }),
-    alternates: {
-      canonical: url(locale),
-      languages: { en: url('en'), sq: url('sq'), de: url('de'), 'x-default': url('sq') },
-    },
+    alternates: pageAlternates(locale, (l) => `/${DEADLINES_SLUG[l]}`),
   }
 }
 

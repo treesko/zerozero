@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'ZEROZERO ACCOUNTING',
   legalName: 'ZEROZERO ACCOUNTING L.L.C.',
-  url: 'https://zerozero-ks.com',
+  url: 'https://www.zerozero-ks.com',
   phoneDisplay: '049 140 450',
   phoneIntl: '+383 49 140 450',
   phoneHref: 'tel:+38349140450',

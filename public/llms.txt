@@ -8,7 +8,7 @@
 - Adresa: Rruga Egnatia, Ulpianë, 10000 Prishtinë, Kosovë
 - Orari: e hënë deri e premte, 09:00 deri 17:00
 - Google Maps: https://www.google.com/maps/place/ZEROZERO+ACCOUNTING+LLC/@42.6525622,21.1604877,17z
-- Webfaqja: https://zerozero-ks.com
+- Webfaqja: https://www.zerozero-ks.com
 
 ## Shërbimet
 - Kontabilitet: mbajtja e librave, libri i blerjeve dhe i shitjeve, pasqyrat financiare vjetore
@@ -20,9 +20,9 @@
 - Ekspertiza financiare për gjykata dhe palë
 
 ## Mjete falas
-- Kalkulatori i Pagës për Kosovë: https://zerozero-ks.com/sq/kalkulatori
-- Kalkulatori i TVSH: https://zerozero-ks.com/sq/tvsh
-- Kalendari i Afateve Tatimore: https://zerozero-ks.com/sq/afatet
+- Kalkulatori i Pagës për Kosovë: https://www.zerozero-ks.com/sq/kalkulatori
+- Kalkulatori i TVSH: https://www.zerozero-ks.com/sq/tvsh
+- Kalendari i Afateve Tatimore: https://www.zerozero-ks.com/sq/afatet
 
 ## Gjuhët
 Shqip (kryesore), anglisht, gjermanisht.

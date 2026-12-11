@@ -9,7 +9,7 @@ import { Section } from '@/components/Section'
 
 type Props = { params: { locale: 'en'|'sq'|'de', slug: string } }
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zerozero-ks.com'
 
 export function generateStaticParams() {
   const locales: Array<'en'|'sq'|'de'> = ['en','sq','de']

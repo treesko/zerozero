@@ -2,7 +2,7 @@ import { getDictionary } from '@/lib/i18n'
 import type { Locale } from '@/lib/i18n'
 import { SITE } from '@/lib/site'
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zerozero-ks.com'
 
 const descriptions: Record<Locale, { org: string; site: string }> = {
   sq: {
@@ -119,6 +119,23 @@ export function WebSiteJsonLd({ locale }: { locale: string }) {
         url: SITE.url,
         description: descriptions[l]?.site ?? descriptions.sq.site,
         inLanguage: ['sq', 'en', 'de'],
+      }}
+    />
+  )
+}
+
+export function WebPageJsonLd({ locale, url, name, description }: { locale: string; url: string; name: string; description: string }) {
+  return (
+    <JsonLdScript
+      schema={{
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        url,
+        name,
+        description,
+        inLanguage: locale,
+        isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+        publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
       }}
     />
   )

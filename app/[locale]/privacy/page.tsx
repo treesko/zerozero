@@ -6,7 +6,7 @@ import { getDictionary } from '@/lib/i18n'
 
 type Props = { params: { locale: 'en'|'sq'|'de' } }
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zerozero-ks.com'
 
 export async function generateMetadata({ params }: { params: Promise<Props['params']> }): Promise<Metadata> {
   const { locale } = await params

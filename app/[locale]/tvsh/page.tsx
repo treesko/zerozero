@@ -11,7 +11,7 @@ import type { Metadata } from 'next'
 
 type Props = { params: { locale: 'en' | 'sq' | 'de' } }
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zerozero-ks.com'
 
 export default async function TVSHPage({ params }: { params: Promise<Props['params']> }) {
   const { locale } = await params

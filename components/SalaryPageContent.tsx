@@ -115,7 +115,7 @@ export function SalaryPageContent({ copy, contactHref, children }: { copy: Copy;
             ))}
           </ul>
           <div className="mt-6">
-            <a href={contactHref} className="inline-flex w-full justify-center rounded-md bg-white px-5 py-3 text-center text-sm font-semibold text-[#185b9e] transition-transform hover:-translate-y-0.5 sm:w-auto">{services.button}</a>
+            <a href={contactHref} className="inline-flex w-full justify-center rounded-md bg-[#31aeff] px-5 py-3 text-center text-sm font-semibold text-[#050032] transition-transform hover:-translate-y-0.5 sm:w-auto">{services.button}</a>
           </div>
           <dl className="mt-5 space-y-1 text-sm">
             <div className="flex flex-wrap gap-x-2">

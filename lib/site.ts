@@ -2,7 +2,11 @@
 export const SITE = {
   name: 'ZEROZERO ACCOUNTING',
   legalName: 'ZEROZERO ACCOUNTING L.L.C.',
-  url: 'https://zerozero-ks.com',
+  // The one address used for canonical, hreflang, Open Graph, sitemap, robots,
+  // schema and llms.txt. Fixed on purpose: no environment variable overrides it.
+  url: 'https://www.zerozero-ks.com',
+  // The website address shown to visitors as text.
+  website: 'https://www.zerozero-ks.com',
   phoneDisplay: '049 140 450',
   phoneIntl: '+383 49 140 450',
   phoneHref: 'tel:+38349140450',

@@ -179,32 +179,267 @@ export function dictionary() {
       contactTitle: 'Kontakt',
     },
     calculator: {
-      metaTitle: 'Gehaltsrechner für den Kosovo | ZEROZERO ACCOUNTING',
-      metaDescription: 'Kostenloser Gehaltsrechner für den Kosovo: Netto aus Brutto oder Brutto aus Netto, mit Lohnsteuer und Rentenbeitrag nach den aktuellen Sätzen.',
-      metaKeywords: ['Gehaltsrechner Kosovo', 'Brutto Netto Kosovo', 'ATK Steuersätze', 'Kosovo Lohnrechner'],
-      h1: 'Gehaltsrechner für den Kosovo',
-      intro: 'Berechnen Sie das Nettogehalt aus dem Brutto oder das Brutto aus dem Netto, für Haupt- oder Nebenarbeitgeber, mit oder ohne Rentenbeitrag, nach den aktuellen Steuersätzen im Kosovo.',
-      howTitle: 'Wie wird gerechnet?',
-      how: [
-        'Rentenbeitrag: 5% vom Arbeitnehmer und 5% vom Arbeitgeber. Der Arbeitnehmerbeitrag wird vom Bruttogehalt abgezogen.',
-        'Lohnsteuer beim Hauptarbeitgeber: 0% bis 250 €, 8% von 250 € bis 450 € und 10% über 450 €.',
-        'Beim Nebenarbeitgeber gilt ein fester Satz von 10% auf das gesamte steuerpflichtige Einkommen.',
+      metaTitle: 'Gehaltsrechner Kosovo: Brutto zu Netto | ZEROZERO ACCOUNTING',
+      metaDescription: 'Brutto zu Netto oder Netto zu Brutto im Kosovo berechnen. Kostenloser Rechner für Gehälter, Lohnsteuer und Rentenbeiträge.',
+      metaKeywords: ['Gehaltsrechner Kosovo', 'Lohnrechner Kosovo', 'Bruttogehalt', 'Nettogehalt', 'Brutto Netto', 'Netto Brutto', 'Lohnsteuer Kosovo', 'Rentenbeitrag Kosovo'],
+      h1: 'Gehaltsrechner Kosovo: Brutto zu Netto und Netto zu Brutto',
+      intro: [
+        'Berechnen Sie schnell und einfach Ihr Nettogehalt aus dem Brutto oder das Bruttogehalt aus dem Netto mit dem kostenlosen Rechner von ZEROZERO ACCOUNTING.',
+        'Der Rechner folgt dem Lohnsteuersystem im Kosovo und rechnet für Haupt- oder Nebenarbeitgeber, mit oder ohne Rentenbeitrag.',
+        'Kostenlos und ohne Registrierung.',
       ],
-      cta: 'Fragen? Kontaktieren Sie uns',
+      gross: {
+        title: 'Was sind Brutto- und Nettogehalt?',
+        paragraphs: [
+          'Das Bruttogehalt ist der Betrag vor Abzug des Arbeitnehmer-Rentenbeitrags und der Lohnsteuer.',
+          'Das Nettogehalt ist der Betrag, den der Arbeitnehmer nach diesen Abzügen erhält.',
+          'Der Unterschied zwischen Brutto und Netto hängt von den Rentenbeiträgen und der im Einzelfall geltenden Steuer ab.',
+        ],
+      },
+      how: {
+        title: 'Wie wird das Gehalt im Kosovo berechnet?',
+        intro: 'Die Gehaltsberechnung im Kosovo umfasst Rentenbeiträge und Lohnsteuer.',
+        pensionTitle: 'Rentenbeiträge',
+        pensionIntro: 'Der Rechner verwendet diese Sätze:',
+        pension: ['5% Rentenbeitrag vom Arbeitnehmer.', '5% Rentenbeitrag vom Arbeitgeber.'],
+        pensionNote: 'Der Arbeitnehmerbeitrag wird vom Bruttogehalt abgezogen. Der Arbeitgeberbeitrag ist eine zusätzliche Kostenposition für den Arbeitgeber.',
+        taxTitle: 'Lohnsteuer',
+        taxIntro: 'Für den Hauptarbeitgeber verwendet der Rechner diese Steuerstufen:',
+        tax: ['0% bis 250 €.', '8% auf den Teil von 250 € bis 450 €.', '10% auf den Teil über 450 €.'],
+        taxNote: 'Für den Nebenarbeitgeber gilt ein fester Satz von 10% auf das gesamte steuerpflichtige Einkommen, wie im Rechner umgesetzt.',
+      },
+      employer: {
+        title: 'Unterschied zwischen Haupt- und Nebenarbeitgeber',
+        paragraphs: [
+          'Haupt- und Nebenarbeitgeber werden bei der Berechnung der Lohnsteuer unterschiedlich behandelt.',
+          'Wählen Sie daher bei der Berechnung die Kategorie, die zum Arbeitsverhältnis passt.',
+        ],
+      },
+      can: {
+        title: 'Was können Sie berechnen?',
+        intro: 'Mit dem Gehaltsrechner von ZEROZERO ACCOUNTING können Sie:',
+        items: [
+          'Das Nettogehalt aus dem Brutto berechnen.',
+          'Das Bruttogehalt aus dem Netto berechnen.',
+          'Den Rentenbeitrag des Arbeitnehmers berechnen.',
+          'Den Rentenbeitrag des Arbeitgebers berechnen.',
+          'Die Lohnsteuer berechnen.',
+          'Für Haupt- und Nebenarbeitgeber rechnen.',
+          'Mit oder ohne Rentenbeitrag rechnen.',
+        ],
+      },
+      examples: {
+        title: 'Beispiele für Brutto- und Nettogehalt',
+        note: 'Monatliche Beträge mit 5% + 5% Rentenbeitrag, berechnet mit diesem Rechner.',
+        columns: ['Arbeitgeber', 'Bruttogehalt', 'Nettogehalt', 'Gesamtkosten Arbeitgeber'],
+        rows: [
+          ['Haupt', '500.00 €', '456.50 €', '525.00 €'],
+          ['Haupt', '784.80 €', '700.00 €', '824.04 €'],
+          ['Haupt', '800.00 €', '713.00 €', '840.00 €'],
+          ['Haupt', '1,000.00 €', '884.00 €', '1,050.00 €'],
+          ['Neben', '500.00 €', '427.50 €', '525.00 €'],
+        ],
+      },
+      faqTitle: 'Häufige Fragen',
+      faq: [
+        { question: 'Wie berechne ich im Kosovo das Netto aus dem Brutto?', answer: 'Geben Sie das Bruttogehalt in den Rechner ein und wählen Sie die passenden Einstellungen. Der Rechner zeigt das Nettogehalt nach Abzug von Rentenbeitrag und Lohnsteuer.' },
+        { question: 'Wie berechne ich das Brutto aus dem Netto?', answer: 'Wählen Sie Netto zu Brutto, geben Sie das gewünschte Nettogehalt ein, und der Rechner ermittelt den entsprechenden Bruttobetrag.' },
+        { question: 'Wie hoch ist der Rentenbeitrag im Kosovo?', answer: 'In den Standardeinstellungen des Rechners beträgt der Rentenbeitrag 5% vom Arbeitnehmer und 5% vom Arbeitgeber.' },
+        { question: 'Wie hoch ist die Lohnsteuer im Kosovo?', answer: 'Der Rechner verwendet die Stufen 0%, 8% und 10% für den Hauptarbeitgeber und 10% für den Nebenarbeitgeber, entsprechend seinen Einstellungen.' },
+        { question: 'Was ist der Unterschied zwischen Haupt- und Nebenarbeitgeber?', answer: 'Der Unterschied liegt in der Anwendung der Lohnsteuer. Im Rechner können Sie die passende Kategorie wählen.' },
+        { question: 'Kann ich ohne Rentenbeitrag rechnen?', answer: 'Ja. Der Rechner bietet die Berechnung mit oder ohne Rentenbeitrag. Nutzen Sie diese Option nur, wenn sie im Einzelfall passt.' },
+        { question: 'Ist der Gehaltsrechner kostenlos?', answer: 'Ja. Der Rechner von ZEROZERO ACCOUNTING ist kostenlos und ohne Registrierung nutzbar.' },
+        { question: 'Kann ich den Rechner für die Gehälter meiner Mitarbeitenden nutzen?', answer: 'Ja, für einzelne, unverbindliche Berechnungen. Für monatliche Lohnlisten und Meldungen an die ATK können Sie die Leistungen von ZEROZERO ACCOUNTING anfragen.' },
+      ],
+      services: {
+        title: 'Sie haben ein Unternehmen und brauchen eine professionelle Lohnabrechnung?',
+        intro: 'ZEROZERO ACCOUNTING bietet professionelle Buchhaltung und Finanzverwaltung für Unternehmen im Kosovo.',
+        listIntro: 'Unsere Leistungen umfassen:',
+        items: [
+          'Erstellung und Berechnung der Lohnlisten.',
+          'Berechnung von Lohnsteuer und Rentenbeiträgen.',
+          'Meldung der Steuerpflichten bei der ATK.',
+          'Verwaltung der Finanzunterlagen.',
+          'Finanz- und Steuerberatung.',
+        ],
+        button: 'ZEROZERO ACCOUNTING KONTAKTIEREN',
+        phone: 'Telefon',
+        email: 'E-Mail',
+        website: 'Website',
+      },
+      sources: {
+        title: 'Offizielle Quellen',
+        links: [
+          { label: 'Steuerverwaltung des Kosovo (ATK)', href: 'https://www.atk-ks.org/en/' },
+          { label: 'Steuergesetze auf der Website der ATK (Albanisch)', href: 'https://www.atk-ks.org/legjislacioni/ligjet/' },
+          { label: 'Amtsblatt der Republik Kosovo', href: 'https://gzk.rks-gov.net/' },
+          { label: 'Pensionssparfonds des Kosovo (Trusti)', href: 'https://trusti.org/en/' },
+        ],
+        author: 'Der Inhalt wird von ZEROZERO ACCOUNTING erstellt und geprüft, einem Anbieter professioneller Buchhaltungs- und Finanzberatungsleistungen im Kosovo.',
+      },
     },
     tvsh: {
-      metaTitle: 'MwSt.-Rechner für den Kosovo | ZEROZERO ACCOUNTING',
-      metaDescription: 'Kostenloser MwSt.-Rechner für den Kosovo: Netto, MwSt. und Gesamtbetrag mit dem Normalsatz von 18% oder dem ermäßigten Satz von 8% berechnen.',
-      metaKeywords: ['MwSt Rechner Kosovo', 'Kosovo MwSt 18%', 'Kosovo MwSt 8%', 'Mehrwertsteuer Kosovo', 'TVSH Rechner'],
-      h1: 'MwSt.-Rechner für den Kosovo',
-      intro: 'Berechnen Sie Netto, MwSt. und Gesamtbetrag mit dem Normalsatz von 18% oder dem ermäßigten Satz von 8%.',
-      howTitle: 'Wie wird gerechnet?',
-      how: [
-        'Aus dem Gesamtbetrag: Netto = Gesamt / 1,18 (oder / 1,08), MwSt. = Gesamt minus Netto.',
-        'Aus dem Nettobetrag: MwSt. = Netto × 18% (oder 8%), Gesamt = Netto + MwSt.',
-        'Aus der MwSt.: Netto = MwSt. / 18% (oder 8%), Gesamt = Netto + MwSt.',
+      "metaTitle": "MwSt.-Rechner Kosovo: 18% und 8% | ZEROZERO ACCOUNTING",
+      "metaDescription": "MwSt. 18% oder 8% im Kosovo berechnen: aus dem Nettobetrag, aus dem Gesamtbetrag oder aus dem MwSt.-Betrag. Kostenlos, mit Beispielen und PDF.",
+      "metaKeywords": [
+        "MwSt Rechner Kosovo",
+        "MwSt Kosovo",
+        "MwSt 18%",
+        "MwSt 8%",
+        "Netto aus Brutto",
+        "TVSH Rechner",
+        "MwSt.-Registrierung",
+        "freiwillige MwSt.-Registrierung"
       ],
-      cta: 'Fragen? Kontaktieren Sie uns',
+      "h1": "MwSt.-Rechner Kosovo: Netto, MwSt. und Gesamtbetrag",
+      "intro": [
+        "Geben Sie einen der drei Beträge ein (Netto, MwSt. oder Gesamt), und der Rechner ermittelt die beiden anderen.",
+        "Wählen Sie den Normalsatz 18% oder den ermäßigten Satz 8%. Kostenlos, ohne Registrierung."
+      ],
+      "how": {
+        "title": "Wie wird die MwSt. berechnet?",
+        "intro": "Die Formel hängt davon ab, welchen Betrag Sie haben. Die Beispiele gelten für 18%; für 8% ersetzen Sie 1.18 durch 1.08 und 0.18 durch 0.08.",
+        "ways": [
+          {
+            "title": "Aus dem Nettobetrag",
+            "formula": "MwSt. = Netto × 0.18, Gesamt = Netto + MwSt.",
+            "text": "Wenn Sie den Preis ohne MwSt. kennen und wissen möchten, was der Kunde zahlt."
+          },
+          {
+            "title": "Aus dem Gesamtbetrag",
+            "formula": "Netto = Gesamt / 1.18, MwSt. = Gesamt minus Netto",
+            "text": "Wenn Sie den Endpreis haben. Ziehen Sie nicht 18% vom Gesamtbetrag ab: Die 18% werden auf den Nettobetrag berechnet."
+          },
+          {
+            "title": "Aus dem MwSt.-Betrag",
+            "formula": "Netto = MwSt. / 0.18, Gesamt = Netto + MwSt.",
+            "text": "Wenn Sie nur die MwSt. kennen und Netto und Gesamtbetrag suchen."
+          }
+        ]
+      },
+      "examples": {
+        "title": "Praktische Beispiele mit 18% und 8%",
+        "note": "Mit diesem Rechner berechnet. Die Spalte \"Aus\" zeigt den bekannten Betrag.",
+        "columns": [
+          "Satz",
+          "Aus",
+          "Netto",
+          "MwSt.",
+          "Gesamt"
+        ],
+        "rows": [
+          [
+            "18%",
+            "Netto",
+            "100.00 €",
+            "18.00 €",
+            "118.00 €"
+          ],
+          [
+            "18%",
+            "Gesamt",
+            "84.75 €",
+            "15.25 €",
+            "100.00 €"
+          ],
+          [
+            "18%",
+            "MwSt.",
+            "100.00 €",
+            "18.00 €",
+            "118.00 €"
+          ],
+          [
+            "8%",
+            "Netto",
+            "100.00 €",
+            "8.00 €",
+            "108.00 €"
+          ],
+          [
+            "8%",
+            "Gesamt",
+            "92.59 €",
+            "7.41 €",
+            "100.00 €"
+          ],
+          [
+            "18%",
+            "Gesamt",
+            "847.46 €",
+            "152.54 €",
+            "1,000.00 €"
+          ]
+        ]
+      },
+      "faqTitle": "Häufige Fragen zur MwSt.",
+      "faq": [
+        {
+          "question": "Wie hoch ist die MwSt. im Kosovo?",
+          "answer": "Der Normalsatz beträgt 18%. Der ermäßigte Satz von 8% gilt nur für gesetzlich festgelegte Waren und Dienstleistungen."
+        },
+        {
+          "question": "Wann muss ich mich für die MwSt. registrieren?",
+          "answer": "Die MwSt.-Registrierung ist verpflichtend, wenn der Umsatz des Unternehmens innerhalb des Kalenderjahres die Schwelle von 30.000 € überschreitet. Unternehmen mit einem Umsatz unter dieser Schwelle können sich freiwillig registrieren. Ab der Registrierung berechnet das Unternehmen die MwSt. auf seinen Rechnungen und erklärt sie monatlich bei der ATK."
+        },
+        {
+          "question": "Wie finde ich den Nettobetrag aus einem Betrag mit MwSt.?",
+          "answer": "Teilen Sie den Gesamtbetrag beim Satz 18% durch 1.18, beim Satz 8% durch 1.08. Die MwSt. ist Gesamtbetrag minus Netto."
+        },
+        {
+          "question": "Warum kann ich nicht einfach 18% vom Gesamtbetrag abziehen?",
+          "answer": "Weil die 18% auf den Nettobetrag berechnet werden. Bei 100.00 € inklusive MwSt. beträgt das Netto 84.75 €, nicht 82.00 €."
+        },
+        {
+          "question": "Woher weiß ich, ob für meinen Verkauf 18% oder 8% gelten?",
+          "answer": "Das hängt nach dem MwSt.-Gesetz von der Art der Ware oder Dienstleistung ab. Prüfen Sie es im Zweifel vor der Rechnungsstellung."
+        },
+        {
+          "question": "Wann wird die MwSt. erklärt und gezahlt?",
+          "answer": "Erklärung und Zahlung für den Vormonat sind bis zum 20. des Folgemonats fällig. Fällt der Termin auf ein Wochenende oder einen Feiertag, verschiebt er sich auf den nächsten Werktag."
+        },
+        {
+          "question": "Warum kann meine Rechnung um 1 Cent vom Rechner abweichen?",
+          "answer": "Der Rechner arbeitet mit einem einzelnen Betrag. Auf einer Rechnung mit mehreren Zeilen kann die MwSt. je Zeile gerundet werden, sodass die Summe leicht abweicht."
+        },
+        {
+          "question": "Ersetzt das Ergebnis eine Rechnung oder Meldung an die ATK?",
+          "answer": "Nein. Ergebnis und PDF dienen nur zur Information."
+        }
+      ],
+      "links": {
+        "deadlines": "Steuerfristen-Kalender",
+        "salary": "Gehaltsrechner"
+      },
+      "services": {
+        "title": "Brauchen Sie Hilfe mit der MwSt.?",
+        "intro": "ZEROZERO ACCOUNTING kümmert sich um die MwSt. Ihres Unternehmens:",
+        "items": [
+          "Buchhaltung sowie Einkaufs- und Verkaufsbuch",
+          "MwSt.-Erklärung bei der ATK",
+          "MwSt.-Erstattung",
+          "Steuerberatung"
+        ],
+        "button": "ZEROZERO ACCOUNTING KONTAKTIEREN"
+      },
+      "sources": {
+        "title": "Offizielle Quellen",
+        "author": "Der Inhalt wird von ZEROZERO ACCOUNTING erstellt und geprüft, einem Anbieter professioneller Buchhaltungs- und Finanzberatungsleistungen im Kosovo.",
+        "links": [
+          {
+            "label": "Steuerverwaltung des Kosovo (ATK)",
+            "href": "https://www.atk-ks.org/en/"
+          },
+          {
+            "label": "Steuergesetze auf der Website der ATK (Albanisch)",
+            "href": "https://www.atk-ks.org/legjislacioni/ligjet/"
+          },
+          {
+            "label": "Amtsblatt der Republik Kosovo",
+            "href": "https://gzk.rks-gov.net/"
+          }
+        ]
+      }
     },
     deadlines: {
       metaTitle: 'Steuerfristen-Kalender | ZEROZERO ACCOUNTING',
@@ -233,6 +468,7 @@ export function dictionary() {
       ],
     },
     team: {
+      credentialShort: "Zertifizierter Buchhalter",
       badge: 'Ihr Partner',
       title: 'Lernen Sie Hafiz Bajraktari kennen',
       intro: 'Der Gründer von ZEROZERO ACCOUNTING und Ihr Partner für die Buchhaltung.',

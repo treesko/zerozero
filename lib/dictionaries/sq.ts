@@ -186,32 +186,269 @@ export function dictionary() {
       contactTitle: 'Kontakti',
     },
     calculator: {
-      metaTitle: 'Kalkulatori i Pagës për Kosovë | ZEROZERO ACCOUNTING',
-      metaDescription: 'Kalkulator falas i pagës për Kosovë: llogaritni pagën neto nga bruto ose bruto nga neto, me tatimin dhe kontributin pensional sipas normave aktuale.',
-      metaKeywords: ['kalkulatori i pagës', 'paga bruto neto Kosovë', 'llogaritës i pagës', 'ATK normat tatimore', 'paga neto Kosovë', 'kalkulatori i pagës Prishtinë'],
-      h1: 'Kalkulatori i Pagës për Kosovë',
-      intro: 'Llogaritni pagën neto nga bruto ose bruto nga neto, për punëdhënës primar ose sekondar, me ose pa kontribut pensional, sipas normave aktuale tatimore në Kosovë.',
-      howTitle: 'Si llogaritet?',
-      how: [
-        'Kontributi pensional: 5% nga punëtori dhe 5% nga punëdhënësi. Kontributi i punëtorit zbritet nga paga bruto.',
-        'Tatimi në pagë te punëdhënësi primar: 0% deri në 250 €, 8% nga 250 € deri në 450 € dhe 10% mbi 450 €.',
-        'Te punëdhënësi sekondar aplikohet norma fikse prej 10% në tërë bazën e tatueshme.',
+      metaTitle: 'Kalkulatori i Pagës në Kosovë: Bruto në Neto | ZEROZERO ACCOUNTING',
+      metaDescription: 'Llogaritni pagën bruto në neto ose neto në bruto në Kosovë. Kalkulator falas për pagat, tatimin dhe kontributet pensionale.',
+      metaKeywords: ['kalkulator i pagës', 'kalkulator i pagave', 'paga bruto', 'paga neto', 'bruto në neto', 'neto në bruto', 'llogaritja e pagës në Kosovë', 'tatimi në paga', 'kontributet pensionale', 'paga në Kosovë', 'kalkulator bruto neto'],
+      h1: 'Kalkulatori i Pagës në Kosovë: Bruto në Neto dhe Neto në Bruto',
+      intro: [
+        'Llogaritni pagën tuaj neto nga paga bruto ose pagën bruto nga paga neto, shpejt dhe lehtë me kalkulatorin falas të ZEROZERO ACCOUNTING.',
+        'Kalkulatori është përshtatur për sistemin e tatimit në paga në Kosovë dhe ju mundëson të bëni llogaritje për punëdhënësin primar ose sekondar, me ose pa kontribut pensional.',
+        'Përdoreni falas, pa regjistrim.',
       ],
-      cta: 'Keni pyetje? Na kontaktoni',
+      gross: {
+        title: 'Çfarë është paga bruto dhe paga neto?',
+        paragraphs: [
+          'Paga bruto është shuma e pagës para zbritjes së kontributit pensional të punëtorit dhe tatimit në paga.',
+          'Paga neto është shuma që punëtori përfiton pas zbritjeve përkatëse.',
+          'Dallimi ndërmjet pagës bruto dhe neto varet nga kontributet pensionale dhe tatimi që zbatohet në rastin konkret.',
+        ],
+      },
+      how: {
+        title: 'Si llogaritet paga në Kosovë?',
+        intro: 'Llogaritja e pagës në Kosovë përfshin kontributet pensionale dhe tatimin në paga.',
+        pensionTitle: 'Kontributet pensionale',
+        pensionIntro: 'Në kalkulator përdoren këto norma:',
+        pension: ['5% kontribut pensional nga punëtori.', '5% kontribut pensional nga punëdhënësi.'],
+        pensionNote: 'Kontributi i punëtorit zbritet nga paga bruto. Kontributi i punëdhënësit paraqet kosto shtesë për punëdhënësin.',
+        taxTitle: 'Tatimi në paga',
+        taxIntro: 'Për punëdhënësin primar, kalkulatori përdor këto shkallë tatimore:',
+        tax: ['0% deri në 250 €.', '8% për pjesën nga 250 € deri në 450 €.', '10% për pjesën mbi 450 €.'],
+        taxNote: 'Për punëdhënësin sekondar përdoret norma fikse prej 10% në tërë bazën e tatueshme, sipas logjikës së kalkulatorit.',
+      },
+      employer: {
+        title: 'Dallimi ndërmjet punëdhënësit primar dhe sekondar',
+        paragraphs: [
+          'Punëdhënësi primar dhe ai sekondar kanë trajtim të ndryshëm në kalkulimin e tatimit në paga.',
+          'Për këtë arsye, gjatë llogaritjes duhet të zgjidhet kategoria përkatëse sipas marrëdhënies së punës.',
+        ],
+      },
+      can: {
+        title: 'Çfarë mund të llogaritni me kalkulatorin?',
+        intro: 'Me kalkulatorin e pagave të ZEROZERO ACCOUNTING mund të:',
+        items: [
+          'Llogaritni pagën neto nga paga bruto.',
+          'Llogaritni pagën bruto nga paga neto.',
+          'Llogaritni kontributin pensional të punëtorit.',
+          'Llogaritni kontributin pensional të punëdhënësit.',
+          'Llogaritni tatimin në paga.',
+          'Bëni kalkulime për punëdhënësin primar dhe sekondar.',
+          'Përdorni opsionin me ose pa kontribut pensional.',
+        ],
+      },
+      examples: {
+        title: 'Shembuj të llogaritjes së pagës bruto dhe neto',
+        note: 'Vlera mujore me kontribut pensional 5% + 5%, të llogaritura me këtë kalkulator.',
+        columns: ['Punëdhënësi', 'Paga bruto', 'Paga neto', 'Kosto totale e punëdhënësit'],
+        rows: [
+          ['Primar', '500.00 €', '456.50 €', '525.00 €'],
+          ['Primar', '784.80 €', '700.00 €', '824.04 €'],
+          ['Primar', '800.00 €', '713.00 €', '840.00 €'],
+          ['Primar', '1,000.00 €', '884.00 €', '1,050.00 €'],
+          ['Sekondar', '500.00 €', '427.50 €', '525.00 €'],
+        ],
+      },
+      faqTitle: 'Pyetjet më të shpeshta',
+      faq: [
+        { question: 'Si ta llogaris pagën neto nga paga bruto në Kosovë?', answer: 'Vendosni shumën e pagës bruto në kalkulator, zgjidhni parametrat përkatës dhe kalkulatori do t\'ju paraqesë pagën neto pas zbritjes së kontributit pensional dhe tatimit në paga.' },
+        { question: 'Si ta llogaris pagën bruto nga paga neto?', answer: 'Zgjidhni opsionin neto në bruto, vendosni shumën e pagës neto që dëshironi të përfitoni dhe kalkulatori do të llogarisë shumën përkatëse bruto.' },
+        { question: 'Sa është kontributi pensional në Kosovë?', answer: 'Në parametrat standardë të kalkulatorit, kontributi pensional është 5% nga punëtori dhe 5% nga punëdhënësi.' },
+        { question: 'Sa është tatimi në paga në Kosovë?', answer: 'Kalkulatori përdor shkallët 0%, 8% dhe 10% për punëdhënësin primar dhe normën 10% për punëdhënësin sekondar, sipas parametrave të tij.' },
+        { question: 'Cili është dallimi ndërmjet punëdhënësit primar dhe sekondar?', answer: 'Dallimi lidhet me mënyrën e aplikimit të tatimit në paga. Kalkulatori ofron mundësinë e zgjedhjes së kategorisë përkatëse.' },
+        { question: 'A mund ta llogaris pagën pa kontribut pensional?', answer: 'Po. Kalkulatori ka opsionin për llogaritje me ose pa kontribut pensional. Ky opsion duhet të përdoret vetëm për rastet kur është i përshtatshëm.' },
+        { question: 'A është falas kalkulatori i pagës?', answer: 'Po. Kalkulatori i ZEROZERO ACCOUNTING është falas dhe mund të përdoret pa regjistrim.' },
+        { question: 'A mund ta përdor kalkulatorin për pagat e punëtorëve të biznesit tim?', answer: 'Po. Mund ta përdorni për llogaritje individuale dhe orientuese. Për përgatitjen e listave mujore të pagave dhe deklarimin në ATK, mund të kërkoni shërbime profesionale të ZEROZERO ACCOUNTING.' },
+      ],
+      services: {
+        title: 'Keni biznes dhe ju nevojitet menaxhimi profesional i pagave?',
+        intro: 'ZEROZERO ACCOUNTING ofron shërbime profesionale të kontabilitetit dhe administrimit financiar për biznese në Kosovë.',
+        listIntro: 'Shërbimet tona përfshijnë:',
+        items: [
+          'Përgatitjen dhe llogaritjen e listave të pagave.',
+          'Llogaritjen e tatimit në paga dhe kontributeve pensionale.',
+          'Deklarimin e obligimeve tatimore në ATK.',
+          'Administrimin e dokumentacionit financiar.',
+          'Konsulencë financiare dhe tatimore.',
+        ],
+        button: 'KONTAKTONI ZEROZERO ACCOUNTING',
+        phone: 'Telefoni',
+        email: 'Email',
+        website: 'Website',
+      },
+      sources: {
+        title: 'Burimet zyrtare',
+        links: [
+          { label: 'Administrata Tatimore e Kosovës (ATK)', href: 'https://www.atk-ks.org/' },
+          { label: 'Legjislacioni tatimor në faqen e ATK', href: 'https://www.atk-ks.org/legjislacioni/ligjet/' },
+          { label: 'Gazeta Zyrtare e Republikës së Kosovës', href: 'https://gzk.rks-gov.net/' },
+          { label: 'Fondi i Kursimeve Pensionale i Kosovës (Trusti)', href: 'https://trusti.org/sq/' },
+        ],
+        author: 'Përmbajtja përgatitet dhe kontrollohet nga ZEROZERO ACCOUNTING, ofrues i shërbimeve profesionale të kontabilitetit dhe këshillimit financiar në Kosovë.',
+      },
     },
     tvsh: {
-      metaTitle: 'Kalkulatori i TVSH për Kosovë | ZEROZERO ACCOUNTING',
-      metaDescription: 'Kalkulator falas i TVSH për Kosovë: llogaritni bazën, TVSH dhe totalin me normën standarde 18% ose me normën e reduktuar 8%.',
-      metaKeywords: ['TVSH Kosovë', 'kalkulatori i TVSH', 'tatimi mbi vlerën e shtuar', '18% TVSH', '8% TVSH', 'TVSH kalkulatori Kosovë'],
-      h1: 'Kalkulatori i TVSH për Kosovë',
-      intro: 'Llogaritni bazën, TVSH dhe totalin me normën standarde 18% ose me normën e reduktuar 8%.',
-      howTitle: 'Si llogaritet?',
-      how: [
-        'Nga totali: Baza = Totali / 1,18 (ose / 1,08), TVSH = Totali minus Baza.',
-        'Nga baza: TVSH = Baza × 18% (ose 8%), Totali = Baza + TVSH.',
-        'Nga TVSH: Baza = TVSH / 18% (ose 8%), Totali = Baza + TVSH.',
+      "metaTitle": "Kalkulatori i TVSH në Kosovë: 18% dhe 8% | ZEROZERO ACCOUNTING",
+      "metaDescription": "Llogaritni TVSH 18% ose 8% në Kosovë: nga shuma pa TVSH, nga totali me TVSH ose nga vetë shuma e TVSH. Falas, me shembuj dhe PDF.",
+      "metaKeywords": [
+        "kalkulatori i TVSH",
+        "TVSH Kosovë",
+        "llogaritja e TVSH",
+        "TVSH 18%",
+        "TVSH 8%",
+        "baza pa TVSH",
+        "totali me TVSH",
+        "kalkulator TVSH online",
+        "regjistrimi për TVSH",
+        "regjistrimi vullnetar për TVSH"
       ],
-      cta: 'Keni pyetje? Na kontaktoni',
+      "h1": "Kalkulatori i TVSH në Kosovë: Baza, TVSH dhe Totali",
+      "intro": [
+        "Shkruani njërën nga tri shumat (bazën, TVSH ose totalin) dhe kalkulatori i gjen dy të tjerat.",
+        "Zgjidhni normën standarde 18% ose normën e reduktuar 8%. Falas, pa regjistrim."
+      ],
+      "how": {
+        "title": "Si llogaritet TVSH?",
+        "intro": "Formula varet nga shuma që keni në dorë. Shembujt janë me normën 18%; për 8% zëvendësoni 1.18 me 1.08 dhe 0.18 me 0.08.",
+        "ways": [
+          {
+            "title": "Nga baza (shuma pa TVSH)",
+            "formula": "TVSH = Baza × 0.18, Totali = Baza + TVSH",
+            "text": "Përdoret kur e dini çmimin pa TVSH dhe doni të dini sa do të paguajë klienti."
+          },
+          {
+            "title": "Nga totali (shuma me TVSH)",
+            "formula": "Baza = Totali / 1.18, TVSH = Totali minus Baza",
+            "text": "Përdoret kur keni çmimin përfundimtar. Mos zbritni 18% nga totali: 18% llogaritet mbi bazën, jo mbi totalin."
+          },
+          {
+            "title": "Nga shuma e TVSH",
+            "formula": "Baza = TVSH / 0.18, Totali = Baza + TVSH",
+            "text": "Përdoret kur e dini vetëm TVSH-në dhe doni të gjeni bazën dhe totalin."
+          }
+        ]
+      },
+      "examples": {
+        "title": "Shembuj praktikë me 18% dhe 8%",
+        "note": "Vlerat janë llogaritur me këtë kalkulator. Kolona \"Nga\" tregon shumën që dihet.",
+        "columns": [
+          "Norma",
+          "Nga",
+          "Baza",
+          "TVSH",
+          "Totali"
+        ],
+        "rows": [
+          [
+            "18%",
+            "Baza",
+            "100.00 €",
+            "18.00 €",
+            "118.00 €"
+          ],
+          [
+            "18%",
+            "Totali",
+            "84.75 €",
+            "15.25 €",
+            "100.00 €"
+          ],
+          [
+            "18%",
+            "TVSH",
+            "100.00 €",
+            "18.00 €",
+            "118.00 €"
+          ],
+          [
+            "8%",
+            "Baza",
+            "100.00 €",
+            "8.00 €",
+            "108.00 €"
+          ],
+          [
+            "8%",
+            "Totali",
+            "92.59 €",
+            "7.41 €",
+            "100.00 €"
+          ],
+          [
+            "18%",
+            "Totali",
+            "847.46 €",
+            "152.54 €",
+            "1,000.00 €"
+          ]
+        ]
+      },
+      "faqTitle": "Pyetjet e shpeshta për TVSH",
+      "faq": [
+        {
+          "question": "Sa është norma e TVSH në Kosovë?",
+          "answer": "Norma standarde është 18%. Norma e reduktuar 8% vlen vetëm për mallrat dhe shërbimet e përcaktuara me ligj."
+        },
+        {
+          "question": "Kur duhet të regjistrohem për TVSH?",
+          "answer": "Regjistrimi për TVSH është i detyrueshëm kur qarkullimi i biznesit brenda vitit kalendarik e tejkalon pragun prej 30,000 €. Bizneset me qarkullim nën këtë prag mund të regjistrohen vullnetarisht. Nga regjistrimi, biznesi e llogarit TVSH-në në faturat e veta dhe e deklaron çdo muaj në ATK."
+        },
+        {
+          "question": "Si e gjej bazën kur kam vetëm shumën me TVSH?",
+          "answer": "Pjesëtoni totalin me 1.18 për normën 18%, ose me 1.08 për normën 8%. TVSH është totali minus baza."
+        },
+        {
+          "question": "Pse nuk mund ta gjej bazën duke zbritur 18% nga totali?",
+          "answer": "Sepse 18% llogaritet mbi bazën. Për 100.00 € me TVSH baza është 84.75 €, jo 82.00 €."
+        },
+        {
+          "question": "Si ta di nëse për shitjen time vlen 18% apo 8%?",
+          "answer": "Varet nga lloji i mallit ose i shërbimit sipas ligjit për TVSH. Nëse nuk jeni të sigurt, verifikojeni para faturimit."
+        },
+        {
+          "question": "Kur deklarohet dhe paguhet TVSH?",
+          "answer": "Deklarimi dhe pagesa për muajin paraprak bëhen deri më 20 të muajit pasues. Kur afati bie në fundjavë ose në festë zyrtare, kalon në ditën e parë të punës pasuese."
+        },
+        {
+          "question": "Pse fatura ime mund të ndryshojë me 1 cent nga kalkulatori?",
+          "answer": "Kalkulatori llogarit një shumë të vetme. Në një faturë me disa rreshta TVSH mund të rrumbullakohet për çdo rresht, prandaj totali mund të ndryshojë pak."
+        },
+        {
+          "question": "A e zëvendëson ky rezultat faturën ose deklarimin në ATK?",
+          "answer": "Jo. Rezultati dhe PDF janë vetëm informues."
+        }
+      ],
+      "links": {
+        "deadlines": "Kalendari i Afateve Tatimore",
+        "salary": "Kalkulatori i Pagës"
+      },
+      "services": {
+        "title": "Keni nevojë për ndihmë me TVSH?",
+        "intro": "ZEROZERO ACCOUNTING kujdeset për TVSH-në e biznesit tuaj:",
+        "items": [
+          "Kontabiliteti dhe libri i blerjeve e i shitjeve",
+          "Deklarimi i TVSH në ATK",
+          "Rimbursimi i TVSH",
+          "Këshillim tatimor"
+        ],
+        "button": "KONTAKTONI ZEROZERO ACCOUNTING"
+      },
+      "sources": {
+        "title": "Burimet zyrtare",
+        "author": "Përmbajtja përgatitet dhe kontrollohet nga ZEROZERO ACCOUNTING, ofrues i shërbimeve profesionale të kontabilitetit dhe këshillimit financiar në Kosovë.",
+        "links": [
+          {
+            "label": "Administrata Tatimore e Kosovës (ATK)",
+            "href": "https://www.atk-ks.org/"
+          },
+          {
+            "label": "Legjislacioni tatimor në faqen e ATK",
+            "href": "https://www.atk-ks.org/legjislacioni/ligjet/"
+          },
+          {
+            "label": "Gazeta Zyrtare e Republikës së Kosovës",
+            "href": "https://gzk.rks-gov.net/"
+          }
+        ]
+      }
     },
     deadlines: {
       metaTitle: 'Kalendari i Afateve Tatimore | ZEROZERO ACCOUNTING',
@@ -240,6 +477,7 @@ export function dictionary() {
       ],
     },
     team: {
+      credentialShort: "Kontabilist i Certifikuar",
       badge: 'Partneri Juaj',
       title: 'Njihuni me Hafiz Bajraktarin',
       intro: 'Themeluesi i ZEROZERO ACCOUNTING dhe partneri juaj për kontabilitet.',

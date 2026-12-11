@@ -5,10 +5,12 @@ import { BreadcrumbJsonLd } from '@/components/JsonLd'
 import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
+import { SITE } from '@/lib/site'
+import { pageSocial } from '@/lib/social'
 
 type Props = { params: { locale: 'en'|'sq'|'de' } }
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
+const BASE_URL = SITE.url
 
 export async function generateMetadata({ params }: { params: Promise<Props['params']> }): Promise<Metadata> {
   const { locale } = await params
@@ -16,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
   return {
     title: { absolute: `${t.resources.title} | ${t.brand}` },
     description: t.resources.intro,
+    ...pageSocial({ locale, path: '/resources', title: `${t.resources.title} | ${t.brand}`, description: t.resources.intro, page: 'resources' }),
     alternates: {
       canonical: `${BASE_URL}/${locale}/resources`,
       languages: {
@@ -51,7 +54,7 @@ export default async function ResourcesPage({ params }: { params: Promise<Props[
                 <Link href={`/${locale}/resources/${a.slug}`} className="hover:underline">{a.title}</Link>
               </h2>
               <p className="mb-3 text-sm text-primary-600 dark:text-primary-300">{a.excerpt}</p>
-              <Link href={`/${locale}/resources/${a.slug}`} className="text-sm font-semibold text-accent hover:underline">{t.resources.readMore}</Link>
+              <Link href={`/${locale}/resources/${a.slug}`} className="text-sm font-semibold text-primary dark:text-accent hover:underline">{t.resources.readMore}</Link>
             </article>
           ))}
         </div>

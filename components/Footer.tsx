@@ -56,7 +56,7 @@ export function Footer({ locale, t }: { locale: 'en'|'sq'|'de', t: Dict }) {
               <li>{SITE.address}</li>
               <li>{t.contact.info.hoursValue}</li>
               <li>
-                <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent hover:underline">
+                <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary dark:text-accent hover:underline">
                   {t.contact.info.openMaps}
                 </a>
               </li>

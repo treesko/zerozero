@@ -8,11 +8,12 @@ import { CallButton } from './CallButton'
 import { BackToTop } from './BackToTop'
 import { BreadcrumbJsonLd } from './JsonLd'
 import { getDictionary } from '@/lib/i18n'
-import { DEADLINES_SLUG, type Locale } from '@/lib/site'
+import { SITE, DEADLINES_SLUG, type Locale } from '@/lib/site'
 import { buildCalendar, todayInKosovo, monthTitle, dayMonth, weekdayName, moveNote } from '@/lib/deadlinesCalendar'
 import { cn } from '@/lib/cn'
+import { pageSocial } from '@/lib/social'
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
+const BASE_URL = SITE.url
 
 // Each language has its own slug (/sq/afatet, /en/deadlines, /de/fristen).
 // A route reached with the wrong language is redirected to the right slug.
@@ -26,6 +27,7 @@ export function deadlinesMetadata(locale: Locale): Metadata {
   return {
     title: { absolute: t.deadlines.metaTitle },
     description: t.deadlines.metaDescription,
+    ...pageSocial({ locale, path: `/${DEADLINES_SLUG[locale]}`, title: t.deadlines.metaTitle, description: t.deadlines.metaDescription, page: 'afatet' }),
     alternates: {
       canonical: url(locale),
       languages: { en: url('en'), sq: url('sq'), de: url('de'), 'x-default': url('sq') },
@@ -75,19 +77,19 @@ export function DeadlinesPage({ locale }: { locale: Locale }) {
                         )}
                       >
                         <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-                          <span className={cn('text-base font-bold', isNext ? 'text-[#31aeff]' : 'text-primary dark:text-white')}>
+                          <span className={cn('text-base font-bold', isNext ? 'text-primary dark:text-accent' : 'text-primary dark:text-white')}>
                             {dayMonth(item.actual, locale)}
                           </span>
-                          <span className="text-xs text-primary-500 dark:text-primary-400">{weekdayName(item.actual, locale)}</span>
+                          <span className="text-xs text-primary-600 dark:text-primary-300">{weekdayName(item.actual, locale)}</span>
                         </div>
                         {isNext && (
-                          <span className="mt-1 inline-block rounded-full bg-[#31aeff] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">{t.deadlines.next}</span>
+                          <span className="mt-1 inline-block rounded-full bg-[#31aeff] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#050032]">{t.deadlines.next}</span>
                         )}
                         {isPast && (
                           <span className="mt-1 inline-block rounded-full bg-primary-100 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary-600 dark:bg-primary-800 dark:text-primary-300">{t.deadlines.passed}</span>
                         )}
                         <p className="mt-1 text-sm text-primary-700 dark:text-primary-200">{item.label[locale]}</p>
-                        {note && <p className="mt-1 text-xs italic text-primary-500 dark:text-primary-400">{note}</p>}
+                        {note && <p className="mt-1 text-xs italic text-primary-600 dark:text-primary-300">{note}</p>}
                       </li>
                     )
                   })}

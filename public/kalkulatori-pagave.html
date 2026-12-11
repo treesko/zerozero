@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#0c3156;--text:#1a3a5c;--blue:#185b9e;--blue2:#144d86;--sky:#31aeff;--bg:#cce0f5;--soft:#e8f2fb;--line:#cce0f5;--muted:#5a7290;--red:#dc2626}
+  :root{--navy:#0c3156;--text:#1a3a5c;--blue:#185b9e;--blue2:#144d86;--sky:#31aeff;--bg:#cce0f5;--soft:#e8f2fb;--line:#cce0f5;--muted:#465f7e;--red:#dc2626}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:transparent}
   body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);padding:4px}
@@ -18,7 +18,7 @@
   label.lbl{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:14px 0 6px}
   .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:999px;padding:4px;gap:4px}
   .seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--blue2);padding:10px 6px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
-  .seg button.on{background:var(--sky);color:#fff;box-shadow:0 3px 10px rgba(49,174,255,.35)}
+  .seg button.on{background:var(--sky);color:#050032;box-shadow:0 3px 10px rgba(49,174,255,.35)}
   .amount{position:relative}
   .amount input{width:100%;font:inherit;font-size:30px;font-weight:700;color:var(--blue);border:2px solid #99c2eb;border-radius:12px;padding:12px 50px 12px 16px;outline:none;transition:.15s;background:rgba(232,242,251,.5)}
   .amount input:focus{border-color:var(--sky)}
@@ -37,7 +37,7 @@
   .big small{display:block;font-size:14px;color:var(--blue)}
   .big b{display:block;font-size:26px;font-weight:700;line-height:1.25;margin-top:2px}
   .bxG{background:var(--bg)} .bxG b{color:var(--navy)}
-  .bxN{background:rgba(49,174,255,.1)} .bxN b{color:var(--sky)}
+  .bxN{background:#d6efff} .bxN b{color:var(--navy)}
   .big .main{outline:2px solid var(--sky);outline-offset:-2px}
   .tw{border:1px solid var(--line);border-radius:12px;overflow:hidden}
   .tw table td{padding:9px 14px}
@@ -60,8 +60,8 @@
   .actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
   .actions #pdf{flex-basis:100%}
   .actions button{flex:1;border:0;font:inherit;font-size:14px;font-weight:600;padding:11px;border-radius:999px;cursor:pointer}
-  .btn1{background:var(--sky);color:var(--navy)}
-  .btn1{color:#fff}
+  .btn1{background:var(--sky);color:#050032}
+  .btn1{color:#050032}
   .btn2{background:var(--soft);color:var(--blue)}
   .note{grid-column:1/-1;font-size:12.5px;color:var(--muted);line-height:1.7}
   .note b{color:var(--navy)}
@@ -90,14 +90,46 @@
     td{padding:7px 2px}
     .year b{font-size:12.5px}
     body.typing .live{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;
-      background:var(--sky);color:#fff;border-radius:12px;padding:9px 12px}
-    .live small{display:block;font-size:11px;color:#e6f5ff}
+      background:var(--sky);color:#050032;border-radius:12px;padding:9px 12px}
+    .live small{display:block;font-size:11px;color:#050032}
     .live b{font-size:22px;font-weight:700}
     .live button{border:0;background:#fff;color:var(--blue);font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:10px}
+  }
+  .err{color:var(--red);font-size:12.5px;font-weight:600;margin-top:6px}
+  /* Draw the calculator only when it is filled in, so nothing jumps while loading. */
+  html:not(.ready) .grid,html:not(.ready) .toast{visibility:hidden}
+  .boot-err{max-width:980px;margin:8px auto;padding:16px;border:2px solid var(--red);border-radius:12px;background:#fff;color:var(--navy);font-weight:600;text-align:center}
+  /* long amounts: columns may shrink, and the summary boxes stack */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid>*{min-width:0}
+  @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+  .big.long,.year.long{grid-template-columns:minmax(0,1fr)}
+  .tw td:last-child{white-space:nowrap}
+  /* very narrow phones */
+  @media(max-width:360px){
+    .big,.year{grid-template-columns:minmax(0,1fr)}.card{padding:10px}
+    .tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+    .tw tr{border-bottom:1px solid var(--line)}
+    .tw table td{padding:7px 10px;border-bottom:0}
+    .tw table td:first-child:not([colspan]){padding-bottom:0}
+    .tw table td:last-child:not([colspan]){padding-top:2px;text-align:right}
+    .tw tr.total td{background:var(--soft)}
   }
 </style>
 </head>
 <body>
+<p class="boot-err" id="bootErr" role="alert" hidden></p>
+<noscript><p class="boot-err">Kalkulatori kërkon JavaScript. Telefoni: 049 140 450</p></noscript>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.zzOk) return;
+  var l=(location.search.match(/lang=(en|de)/)||[])[1]||'sq';
+  var el=document.getElementById('bootErr');
+  el.textContent={sq:'Kalkulatori nuk u ngarkua. Rifreskoni faqen ose na kontaktoni: 049 140 450.',en:'The calculator did not load. Refresh the page or contact us: 049 140 450.',de:'Der Rechner wurde nicht geladen. Laden Sie die Seite neu oder kontaktieren Sie uns: 049 140 450.'}[l];
+  el.hidden=false;
+  try{parent.postMessage({type:'zz-calc-height',height:160},'*');}catch(e){}
+});
+</script>
 <div class="grid">
   <section class="card">
     <h2 data-t="inputs"></h2>
@@ -107,11 +139,12 @@
       </div>
       <div class="full">
         <label class="lbl" id="amtLbl"></label>
-        <div class="amount"><input id="amt" type="text" inputmode="decimal" enterkeyhint="done" value="800" autocomplete="off"><span>€</span></div>
+        <div class="amount"><input id="amt" type="text" inputmode="decimal" enterkeyhint="done" value="800.00" autocomplete="off" aria-labelledby="amtLbl" aria-describedby="amtErr"><span>€</span></div>
+        <p class="err" id="amtErr" role="alert" data-t="badNum" hidden></p>
         <div class="live" id="live"><div><small id="lLbl"></small><b id="lV"></b></div><button type="button" id="done" data-t="done"></button></div>
         <div class="chips" id="chips">
           <button data-a="500">500 €</button><button data-a="600">600 €</button><button data-a="800">800 €</button>
-          <button data-a="1000">1 000 €</button><button data-a="1500">1 500 €</button><button data-a="2000">2 000 €</button>
+          <button data-a="1000">1,000 €</button><button data-a="1500">1,500 €</button><button data-a="2000">2,000 €</button>
         </div>
         <label class="lbl" data-t="emp"></label>
         <div class="seg" id="emp"><button data-v="p" class="on" data-t="primary"></button><button data-v="s" data-t="secondary"></button></div>
@@ -164,8 +197,66 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* zz-number-format: begin (copy of /zz-number-format.js, kept identical by tests) */
+/* ZEROZERO ACCOUNTING: shared number format for all calculators.
+   American format: comma = thousands, dot = decimals, e.g. 1,500.50 */
+(function (root) {
+  function parse(input) {
+    var s = String(input == null ? '' : input).replace(/[\s €]/g, '')
+    if (s === '') return 0
+    if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, '') // 1,500.00
+    else if (/^(\d+(\.\d*)?|\.\d+)$/.test(s)) { /* 1500 or 1500.50 */ }
+    // A comma followed by 1 or 2 digits cannot be a thousands separator. Many phone
+    // keypads in Kosovo only offer a comma, so "800,50" means 800.50.
+    else if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(',', '.')
+    else if (/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.') // 1.500,00
+    // While typing, e.g. "1,5000" on the way to 15,000, or "1,"
+    else if (/^\d+(,\d*)*(,\d{3,}|,)(\.\d*)?$/.test(s)) s = s.replace(/,/g, '')
+    else if (/^\d{1,3}(,\d{3})+,\d{1,2}$/.test(s)) s = s.replace(/,/g, '') // typing 1,234,567
+    else return null // not a number we can read safely
+    var x = parseFloat(s)
+    return isFinite(x) ? x : null
+  }
+  function format(x) {
+    return Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  }
+  // Used when a field gets focus: remove thousands commas so editing is unambiguous.
+  function ungroup(s) {
+    return /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(String(s)) ? String(s).replace(/,/g, '') : s
+  }
+  // Largest amount a visitor may enter. Results stay exact to the cent up to this limit
+  // (see tests/large-amounts.test.mjs).
+  var MAX = 999999999.99
+  // Money is calculated in whole cents, and half a cent rounds UP. Plain integers are
+  // exact here (far below Number.MAX_SAFE_INTEGER up to the input limit).
+  // Cents are read from the decimal digits, so 100.005 becomes 10001.
+  function cents(x) {
+    var a = Math.abs(x)
+    var s = String(a)
+    if (s.indexOf('e') >= 0) s = a.toFixed(8)
+    var p = s.split('.')
+    var d = (p[1] || '') + '000'
+    var c = Number(p[0]) * 100 + Number(d.slice(0, 2)) + (d.charAt(2) >= '5' ? 1 : 0)
+    return x < 0 ? -c : c
+  }
+  // num / den as a whole number, half up. Both are whole numbers, den > 0.
+  function divUp(num, den) {
+    var a = Math.abs(num)
+    var q = Math.floor(a / den)
+    var r = a - q * den
+    if (r < 0) { q -= 1; r += den }
+    if (2 * r >= den) q += 1
+    return num < 0 ? -q : q
+  }
+  var api = { parse: parse, format: format, ungroup: ungroup, MAX: MAX, cents: cents, divUp: divUp }
+  if (typeof module !== 'undefined' && module.exports) module.exports = api
+  else root.ZZNum = api
+})(this)
+/* zz-number-format: end */
+</script>
+<script>
 const T={
- sq:{inputs:'Të dhënat',what:'Çfarë doni të llogaritni?',g2n:'Bruto në Neto',n2g:'Neto në Bruto',amtG:'Paga bruto mujore',amtN:'Paga neto mujore që dëshironi',
+ sq:{tooBig:'Shuma më e madhe e lejuar është 999,999,999.99 €',badNum:'Shumë e palexueshme. Shkruajeni p.sh. 1,500.50',inputs:'Të dhënat',what:'Çfarë doni të llogaritni?',g2n:'Bruto në Neto',n2g:'Neto në Bruto',amtG:'Paga bruto mujore',amtN:'Paga neto mujore që dëshironi',
   done:'Gati',emp:'Lloji i punëdhënësit',primary:'Primar',secondary:'Sekondar',tax:'Tatimi në pagë',withTax:'Me tatim',noTax:'Pa tatim',
   pen:'Kontributi pensional',withPen:'Me<span class="lg"> kontribut</span>',noPen:'Pa<span class="lg"> kontribut</span>',adv:'Opsione të avancuara',
   eeRate:'Kontributi i punëtorit',erRate:'Kontributi i punëdhënësit',advHint:'Norma e detyrueshme është 5% + 5%. Kontributet vullnetare mund të rriten deri në 15% për secilën palë.',
@@ -174,9 +265,9 @@ const T={
   costSec:'Kosto për punëdhënësin',erPen:'Kontributi pensional i punëdhënësit',trust:'Kontributi total në Trust',cost:'Kosto totale e punëdhënësit',
   yGross:'Bruto vjetore',yNet:'Neto vjetore',yCost:'Kosto vjetore',deduct:'Zbritjet e punonjësit',lNet:'Neto',lEe:'Kontributi i punëtorit',lTax:'Tatimi',lEr:'Kontributi i punëdhënësit',
   copy:'Kopjo',reset:'Rifillo',pdf:'Shkarko ose ndaj PDF',pdfTitle:'Llogaritja e pagës',date:'Data',dirL:'Llogaritja',pdfNote:'Normat sipas legjislacionit në fuqi në Kosovë (2026): kontributi pensional 5% + 5%; tatimi te punëdhënësi primar 0% deri në 250 €, 8% nga 250 € deri në 450 €, 10% mbi 450 €; te punëdhënësi sekondar 10%. Ky dokument është informues dhe nuk zëvendëson deklarimin zyrtar në ATK dhe Trust.',pdfMade:'Përgatitur me Kalkulatorin e Pagave të ZEROZERO ACCOUNTING',pdfErr:'PDF nuk mund të krijohej në këtë shfletues',copied:'Rezultati u kopjua',noCopy:'Kopjimi nuk u lejua në këtë shfletues',
-  note:'<b>Si llogaritet?</b><br>Kontributi pensional i punëtorit zbritet nga paga bruto dhe pjesa që mbetet është baza e tatueshme. Te punëdhënësi <b>primar</b> tatimi llogaritet në mënyrë progresive në baza mujore: <b>0%</b> deri në 250 €, <b>8%</b> nga 250,01 € deri në 450 € dhe <b>10%</b> mbi 450 €. Te punëdhënësi <b>sekondar</b> aplikohet norma fikse prej <b>10%</b> në tërë bazën e tatueshme. Kontributi i punëdhënësit nuk zbritet nga paga e punëtorit, por i shtohet kostos së punëdhënësit.<br><span class="brk">Normat sipas legjislacionit në fuqi në Kosovë (2026). Kalkulatori është informues; për llogaritje zyrtare dhe deklarime në ATK dhe Trust, kontaktoni ZEROZERO ACCOUNTING.</span>',
+  note:'<span class="brk">Normat sipas legjislacionit në fuqi në Kosovë (2026). Kalkulatori është informues; për llogaritje zyrtare dhe deklarime në ATK dhe Trust, kontaktoni ZEROZERO ACCOUNTING.</span>',
   emp1:'Primar',emp2:'Sekondar',hdr:'Llogaritja e pagës (ZEROZERO ACCOUNTING)'},
- en:{inputs:'Inputs',what:'What do you want to calculate?',g2n:'Gross to Net',n2g:'Net to Gross',amtG:'Monthly gross salary',amtN:'Desired monthly net salary',
+ en:{tooBig:'The largest amount allowed is €999,999,999.99',badNum:'This amount cannot be read. Write it like 1,500.50',inputs:'Inputs',what:'What do you want to calculate?',g2n:'Gross to Net',n2g:'Net to Gross',amtG:'Monthly gross salary',amtN:'Desired monthly net salary',
   done:'Done',emp:'Employer type',primary:'Primary',secondary:'Secondary',tax:'Income tax',withTax:'With tax',noTax:'No tax',
   pen:'Pension contribution',withPen:'With<span class="lg"> pension</span>',noPen:'No<span class="lg"> pension</span>',adv:'Advanced options',
   eeRate:'Employee contribution',erRate:'Employer contribution',advHint:'The mandatory rate is 5% + 5%. Voluntary contributions can go up to 15% for each side.',
@@ -187,7 +278,7 @@ const T={
   copy:'Copy',reset:'Reset',pdf:'Download or share PDF',pdfTitle:'Salary calculation',date:'Date',dirL:'Calculation',pdfNote:'Rates according to the legislation in force in Kosovo (2026): pension contribution 5% + 5%; tax with the primary employer 0% up to €250, 8% from €250 to €450, 10% above €450; with a secondary employer 10%. This document is for information only and does not replace official filings with TAK and Trust.',pdfMade:'Prepared with the ZEROZERO ACCOUNTING Salary Calculator',pdfErr:'The PDF could not be created in this browser',copied:'Result copied',noCopy:'Copying is not allowed in this browser',
   note:'<b>How is it calculated?</b><br>The employee pension contribution is deducted from the gross salary; the remainder is the taxable income. For the <b>primary</b> employer, tax is progressive on a monthly basis: <b>0%</b> up to €250, <b>8%</b> from €250.01 to €450 and <b>10%</b> above €450. For a <b>secondary</b> employer a flat <b>10%</b> applies to the full taxable income. The employer contribution is not deducted from the employee\'s salary; it is added to the employer\'s cost.<br><span class="brk">Rates according to the legislation in force in Kosovo (2026). This calculator is for information only; for official calculations and filings with TAK and Trust, contact ZEROZERO ACCOUNTING.</span>',
   emp1:'Primary',emp2:'Secondary',hdr:'Salary calculation (ZEROZERO ACCOUNTING)'},
- de:{inputs:'Eingaben',what:'Was möchten Sie berechnen?',g2n:'Brutto zu Netto',n2g:'Netto zu Brutto',amtG:'Monatliches Bruttogehalt',amtN:'Gewünschtes monatliches Nettogehalt',
+ de:{tooBig:'Der höchste zulässige Betrag ist 999,999,999.99 €',badNum:'Betrag nicht lesbar. Schreiben Sie z. B. 1,500.50',inputs:'Eingaben',what:'Was möchten Sie berechnen?',g2n:'Brutto zu Netto',n2g:'Netto zu Brutto',amtG:'Monatliches Bruttogehalt',amtN:'Gewünschtes monatliches Nettogehalt',
   done:'Fertig',emp:'Art des Arbeitgebers',primary:'Haupt',secondary:'Neben',tax:'Lohnsteuer',withTax:'Mit Steuer',noTax:'Ohne Steuer',
   pen:'Rentenbeitrag',withPen:'Mit<span class="lg"> Beitrag</span>',noPen:'Ohne<span class="lg"> Beitrag</span>',adv:'Erweiterte Optionen',
   eeRate:'Arbeitnehmerbeitrag',erRate:'Arbeitgeberbeitrag',advHint:'Der Pflichtsatz beträgt 5% + 5%. Freiwillige Beiträge sind bis zu 15% je Seite möglich.',
@@ -196,7 +287,7 @@ const T={
   costSec:'Kosten für den Arbeitgeber',erPen:'Rentenbeitrag Arbeitgeber',trust:'Gesamtbeitrag an Trust',cost:'Gesamtkosten Arbeitgeber',
   yGross:'Brutto jährlich',yNet:'Netto jährlich',yCost:'Kosten jährlich',deduct:'Abzüge Arbeitnehmer',lNet:'Netto',lEe:'Arbeitnehmerbeitrag',lTax:'Steuer',lEr:'Arbeitgeberbeitrag',
   copy:'Kopieren',reset:'Zurücksetzen',pdf:'PDF herunterladen oder teilen',pdfTitle:'Gehaltsberechnung',date:'Datum',dirL:'Berechnung',pdfNote:'Sätze nach geltendem Recht im Kosovo (2026): Rentenbeitrag 5% + 5%; Steuer beim Hauptarbeitgeber 0% bis 250 €, 8% von 250 € bis 450 €, 10% über 450 €; beim Nebenarbeitgeber 10%. Dieses Dokument dient nur zur Information und ersetzt keine offiziellen Meldungen an ATK und Trust.',pdfMade:'Erstellt mit dem Gehaltsrechner von ZEROZERO ACCOUNTING',pdfErr:'Das PDF konnte in diesem Browser nicht erstellt werden',copied:'Ergebnis kopiert',noCopy:'Kopieren ist in diesem Browser nicht erlaubt',
-  note:'<b>Wie wird gerechnet?</b><br>Der Rentenbeitrag des Arbeitnehmers wird vom Bruttogehalt abgezogen; der Rest ist das steuerpflichtige Einkommen. Beim <b>Hauptarbeitgeber</b> ist die Steuer monatlich progressiv: <b>0%</b> bis 250 €, <b>8%</b> von 250,01 € bis 450 € und <b>10%</b> über 450 €. Beim <b>Nebenarbeitgeber</b> gilt ein fester Satz von <b>10%</b> auf das gesamte steuerpflichtige Einkommen. Der Arbeitgeberbeitrag wird nicht vom Gehalt abgezogen, sondern erhöht die Kosten des Arbeitgebers.<br><span class="brk">Sätze nach geltendem Recht im Kosovo (2026). Der Rechner dient nur zur Information; für offizielle Berechnungen und Meldungen an ATK und Trust kontaktieren Sie ZEROZERO ACCOUNTING.</span>',
+  note:'<span class="brk">Sätze nach geltendem Recht im Kosovo (2026). Der Rechner dient nur zur Information; für offizielle Berechnungen und Meldungen an ATK und Trust kontaktieren Sie ZEROZERO ACCOUNTING.</span>',
   emp1:'Hauptarbeitgeber',emp2:'Nebenarbeitgeber',hdr:'Gehaltsberechnung (ZEROZERO ACCOUNTING)'}
 };
 let L='sq';
@@ -213,26 +304,35 @@ document.getElementById('note').innerHTML=t.note;
 const st={dir:'g2n',emp:'p',tax:1,pen:1,ee:5,er:5};
 const $=id=>document.getElementById(id);
 const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
-const fmt=x=>L==='en'?'€'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
-  :x.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const fmt=x=>L==='en'?'€'+ZZNum.format(x):ZZNum.format(x)+' €';
 
 ['eeRate','erRate'].forEach(id=>{const s=$(id);for(let i=5;i<=15;i++){const o=document.createElement('option');o.value=i;o.textContent=i+'%';s.appendChild(o);}
   s.onchange=()=>{st[id==='eeRate'?'ee':'er']=+s.value;calc();};});
 
 function taxOf(base){
   if(!st.tax||base<=0) return {t:0,parts:[]};
-  if(st.emp==='s') return {t:r2(base*0.10),parts:[[t.bS,r2(base*0.10)]]};
-  const parts=[[t.b0,0]];let x=0;
-  const b8=Math.max(0,Math.min(base,450)-250), b10=Math.max(0,base-450);
-  if(b8>0){x+=b8*0.08;parts.push([t.b8,r2(b8*0.08)]);}
-  if(b10>0){x+=b10*0.10;parts.push([t.b10,r2(b10*0.10)]);}
-  return {t:r2(x),parts};
+  const B=ZZNum.cents(base); // whole cents; half a cent rounds up
+  if(st.emp==='s'){const x=ZZNum.divUp(B*10,100)/100;return {t:x,parts:[[t.bS,x]]};}
+  const parts=[[t.b0,0]];
+  const b8=Math.max(0,Math.min(B,45000)-25000), b10=Math.max(0,B-45000);
+  if(b8>0) parts.push([t.b8,ZZNum.divUp(b8*8,100)/100]);
+  if(b10>0) parts.push([t.b10,ZZNum.divUp(b10*10,100)/100]);
+  return {t:ZZNum.divUp(b8*8+b10*10,100)/100,parts};
+}
+// Display only: the bracket rows must add up to the tax total. The total stays as
+// calculated; the last row shows the total minus the rows above it.
+function taxRows(R){
+  const rows=R.parts.map(p=>[p[0],p[1]]);
+  if(rows.length>1) rows[rows.length-1][1]=r2(R.tax-rows.slice(0,-1).reduce((a,p)=>a+p[1],0));
+  return rows;
 }
 function fromGross(g){
-  g=r2(g);const pe=st.pen?r2(g*st.ee/100):0, pr=st.pen?r2(g*st.er/100):0, base=r2(g-pe), tx=taxOf(base), net=r2(base-tx.t);
-  return {g,pe,pr,base,tax:tx.t,parts:tx.parts,net,cost:r2(g+pr)};
+  const G=ZZNum.cents(g), PE=st.pen?ZZNum.divUp(G*st.ee,100):0, PR=st.pen?ZZNum.divUp(G*st.er,100):0;
+  const B=G-PE, tx=taxOf(B/100), N=B-ZZNum.cents(tx.t);
+  return {g:G/100,pe:PE/100,pr:PR/100,base:B/100,tax:tx.t,parts:tx.parts,net:N/100,cost:(G+PR)/100};
 }
 function fromNet(n){
+  n=ZZNum.cents(n)/100;
   if(n<=0) return fromGross(0);
   let lo=0,hi=n*2+1000;
   for(let i=0;i<80;i++){const m=(lo+hi)/2;if(fromGross(m).net<n) lo=m; else hi=m;}
@@ -240,13 +340,12 @@ function fromNet(n){
   for(let d=-0.05;d<=0.05;d=r2(d+0.01)){const x=fromGross(g+d);if(x.net===r2(n)) return x;}
   return fromGross(g);
 }
-function parseAmt(){let v=$('amt').value.replace(/\s/g,'');
-  if(v.includes(',')) v=v.replace(/\./g,'').replace(',','.');
-  const x=parseFloat(v);return isNaN(x)||x<0?0:x;}
+function parseAmt(){const x=ZZNum.parse($('amt').value);return x===null||x>ZZNum.MAX?0:x;}
 
 let last=null;
 function calc(){
-  const R=st.dir==='g2n'?fromGross(parseAmt()):fromNet(parseAmt());last=R;const g2n=st.dir==='g2n';
+  const n=ZZNum.parse($('amt').value),bad=n===null||n>ZZNum.MAX;$('amtErr').hidden=!bad;$('amtErr').textContent=n===null?t.badNum:t.tooBig;
+  const R=st.dir==='g2n'?fromGross(parseAmt()):fromNet(parseAmt());last=bad?null:R;const g2n=st.dir==='g2n';
   $('amtLbl').textContent=g2n?t.amtG:t.amtN;
   $('vG').textContent=fmt(R.g); $('vN').textContent=fmt(R.net);
   $('bxG').classList.toggle('main',!g2n); $('bxN').classList.toggle('main',g2n);
@@ -255,13 +354,14 @@ function calc(){
   h+=`<tr class="minus"><td>${t.eePen}${st.pen?' ('+st.ee+'%)':''}</td><td>${st.pen?'− '+fmt(R.pe):fmt(0)}</td></tr>`;
   h+=`<tr><td>${t.base}</td><td>${fmt(R.base)}</td></tr>`;
   h+=`<tr class="minus"><td>${t.incTax} (${st.tax?(st.emp==='s'?t.tS:t.tP):t.tNo})</td><td>${st.tax?'− '+fmt(R.tax):fmt(0)}</td></tr>`;
-  if(st.tax&&R.parts.length>1) R.parts.forEach(p=>{h+=`<tr><td class="brk" style="padding-left:14px">${p[0]}</td><td class="brk">${fmt(p[1])}</td></tr>`;});
+  if(st.tax&&R.parts.length>1) taxRows(R).forEach(p=>{h+=`<tr><td class="brk" style="padding-left:14px">${p[0]}</td><td class="brk">${fmt(p[1])}</td></tr>`;});
   h+=`<tr class="total"><td>${t.net}</td><td>${fmt(R.net)}</td></tr>`;
   h+=`<tr class="sec"><td colspan="2">${t.costSec}</td></tr>`;
   h+=`<tr><td>${t.erPen}${st.pen?' ('+st.er+'%)':''}</td><td>${fmt(R.pr)}</td></tr>`;
   h+=`<tr><td>${t.trust}</td><td>${fmt(r2(R.pe+R.pr))}</td></tr>`;
   h+=`<tr class="total" style="border-bottom:0"><td style="border-bottom:0">${t.cost}</td><td style="border-bottom:0">${fmt(R.cost)}</td></tr>`;
   $('tbl').innerHTML=h;
+  const long=fmt(R.cost*12).length>13;document.querySelector('.big').classList.toggle('long',fmt(R.g).length>13);document.querySelector('.year').classList.toggle('long',long);
   $('yG').textContent=fmt(r2(R.g*12)); $('yN').textContent=fmt(r2(R.net*12)); $('yC').textContent=fmt(r2(R.cost*12));
   const tot=R.cost||1;
   $('bar').innerHTML=[[R.net,'var(--sky)'],[R.pe,'var(--blue)'],[R.tax,'#f2a541'],[R.pr,'#99c2eb']].map(([v,c])=>`<div style="width:${v/tot*100}%;background:${c}"></div>`).join('');
@@ -276,15 +376,15 @@ seg('dir','dir');seg('emp','emp');seg('tax','tax',Number);seg('pen','pen',Number
 
 const amt=$('amt'), mob=()=>window.matchMedia('(max-width:760px)').matches;
 amt.addEventListener('input',calc);
-amt.addEventListener('focus',()=>{if(mob()){document.body.classList.add('typing');sendHeight();}});
-amt.addEventListener('blur',()=>{document.body.classList.remove('typing');sendHeight();});
+amt.addEventListener('focus',()=>{const u=ZZNum.ungroup(amt.value);if(u!==amt.value){amt.value=u;amt.select();}if(mob()){document.body.classList.add('typing');sendHeight();}});
+amt.addEventListener('blur',()=>{const n=ZZNum.parse(amt.value);if(n!==null&&amt.value.trim())amt.value=ZZNum.format(ZZNum.cents(n)/100);document.body.classList.remove('typing');sendHeight();});
 amt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();amt.blur();}});
 $('done').addEventListener('pointerdown',e=>{e.preventDefault();amt.blur();});
 document.addEventListener('touchstart',e=>{if(document.activeElement===amt&&!e.target.closest('.amount')&&!e.target.closest('#live'))amt.blur();},{passive:true});
-$('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{amt.value=b.dataset.a;amt.blur();calc();});
+$('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{amt.blur();amt.value=ZZNum.format(+b.dataset.a);calc();});
 document.querySelector('details').addEventListener('toggle',sendHeight);
 
-$('reset').onclick=()=>{amt.value='800';st.ee=st.er=5;$('eeRate').value=5;$('erRate').value=5;
+$('reset').onclick=()=>{amt.value='800.00';st.ee=st.er=5;$('eeRate').value=5;$('erRate').value=5;
   [['dir','g2n'],['emp','p'],['tax','1'],['pen','1']].forEach(([id,v])=>$(id).querySelector(`[data-v="${v}"]`).click());};
 $('copy').onclick=async()=>{if(!last) return;const R=last;
   const txt=`${t.hdr}
@@ -341,19 +441,19 @@ async function makePdf(R){
   const params=[[t.dirL,st.dir==='g2n'?t.g2n:t.n2g],[t.emp,st.emp==='p'?t.emp1:t.emp2],
     [t.tax,st.tax?t.withTax:t.noTax],[t.pen,st.pen?(st.ee+'% + '+st.er+'%'):t.noPen.replace(/<[^>]+>/g,'')]];
   params.forEach((p,i)=>{const x=M+(i%2)*((W-2*M)/2), yy=y+Math.floor(i/2)*20;
-    txt(p[0]+':',x,yy,9.5,false,'#5a7290'); txt(p[1],x+tw(p[0]+':',9.5,false)+5,yy,9.5,true,'#0c3156');});
+    txt(p[0]+':',x,yy,9.5,false,'#465f7e'); txt(p[1],x+tw(p[0]+':',9.5,false)+5,yy,9.5,true,'#0c3156');});
   // boxes
   y=172; const bw=(W-2*M-12)/2, bh=62;
   rect(M,y,bw,bh,'#cce0f5'); rect(M+bw+12,y,bw,bh,'#eaf7ff');
   if(st.dir==='g2n') rect(M+bw+12,y,bw,3,'#31aeff'); else rect(M,y,bw,3,'#185b9e');
   txt(t.gross,M+bw/2,y+22,10.5,false,'#185b9e','c'); txt(fmt(R.g),M+bw/2,y+47,20,true,'#0c3156','c');
-  txt(t.net,M+bw+12+bw/2,y+22,10.5,false,'#185b9e','c'); txt(fmt(R.net),M+bw+12+bw/2,y+47,20,true,'#31aeff','c');
+  txt(t.net,M+bw+12+bw/2,y+22,10.5,false,'#185b9e','c'); txt(fmt(R.net),M+bw+12+bw/2,y+47,20,true,'#0c3156','c');
   // table
   y=258; const X2=W-M-10, rh=22;
   const sec=s=>{rect(M,y,W-2*M,rh,'#e8f2fb');txt(s,M+10,y+15,10,true,'#334155');y+=rh;};
   const row=(l,v,o={})=>{if(o.total) rect(M,y,W-2*M,rh,'#e8f2fb');
-    txt(l,M+(o.ind?22:10),y+15,o.small?8.5:10,!!o.total,o.small?'#5a7290':(o.total?'#185b9e':'#1a3a5c'));
-    txt(v,X2,y+15,o.small?8.5:10,true,o.red?'#dc2626':(o.total?'#185b9e':(o.small?'#5a7290':'#0c3156')),'r');
+    txt(l,M+(o.ind?22:10),y+15,o.small?8.5:10,!!o.total,o.small?'#465f7e':(o.total?'#185b9e':'#1a3a5c'));
+    txt(v,X2,y+15,o.small?8.5:10,true,o.red?'#dc2626':(o.total?'#185b9e':(o.small?'#465f7e':'#0c3156')),'r');
     hl(M,y+rh,W-M); y+=rh;};
   const top=y;
   sec(t.deduct);
@@ -361,7 +461,7 @@ async function makePdf(R){
   row(t.eePen+(st.pen?' ('+st.ee+'%)':''),st.pen?'- '+fmt(R.pe):fmt(0),{red:st.pen});
   row(t.base,fmt(R.base));
   row(t.incTax+' ('+(st.tax?(st.emp==='s'?t.tS:t.tP):t.tNo)+')',st.tax?'- '+fmt(R.tax):fmt(0),{red:st.tax});
-  if(st.tax&&R.parts.length>1) R.parts.forEach(p=>row(p[0],fmt(p[1]),{small:1,ind:1}));
+  if(st.tax&&R.parts.length>1) taxRows(R).forEach(p=>row(p[0],fmt(p[1]),{small:1,ind:1}));
   row(t.net,fmt(R.net),{total:1});
   sec(t.costSec);
   row(t.erPen+(st.pen?' ('+st.er+'%)':''),fmt(R.pr));
@@ -371,10 +471,10 @@ async function makePdf(R){
   // annual
   y+=16; const aw=(W-2*M-16)/3;
   [[t.yGross,fmt(r2(R.g*12))],[t.yNet,fmt(r2(R.net*12))],[t.yCost,fmt(r2(R.cost*12))]].forEach((a,i)=>{
-    const x=M+i*(aw+8); rect(x,y,aw,46,'#e8f2fb'); txt(a[0],x+aw/2,y+18,9,false,'#5a7290','c'); txt(a[1],x+aw/2,y+35,12,true,'#0c3156','c');});
+    const x=M+i*(aw+8); rect(x,y,aw,46,'#e8f2fb'); txt(a[0],x+aw/2,y+18,9,false,'#465f7e','c'); txt(a[1],x+aw/2,y+35,12,true,'#0c3156','c');});
   y+=68;
   // note
-  wrap(t.pdfNote,W-2*M,8.5,false).forEach(l=>{txt(l,M,y,8.5,false,'#5a7290');y+=12;});
+  wrap(t.pdfNote,W-2*M,8.5,false).forEach(l=>{txt(l,M,y,8.5,false,'#465f7e');y+=12;});
   // footer
   rect(0,H-58,W,58,'#050032'); rect(0,H-58,W,3,'#31aeff');
   txt('ZEROZERO ACCOUNTING',M,H-32,10,true,'#ffffff');
@@ -418,10 +518,14 @@ $('pdf').onclick=async()=>{
 };
 
 /* Auto height for the parent page iframe */
-function sendHeight(){try{parent.postMessage({type:'zz-calc-height',height:document.documentElement.scrollHeight},'*');}catch(e){}}
+function sendHeight(){try{parent.postMessage({type:'zz-calc-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*');}catch(e){}}
 window.addEventListener('load',sendHeight);
 try{new ResizeObserver(sendHeight).observe(document.body);}catch(e){}
 calc();
+window.zzOk=true;
+function reveal(){document.documentElement.classList.add('ready');sendHeight();}
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,700))]).then(reveal,reveal);
+[600,1600,3200].forEach(ms=>setTimeout(sendHeight,ms));
 </script>
 </body>
 </html>

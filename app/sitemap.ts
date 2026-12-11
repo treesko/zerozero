@@ -1,8 +1,8 @@
 import { MetadataRoute } from 'next'
 import { locales, getDictionary } from '@/lib/i18n'
-import { DEADLINES_SLUG } from '@/lib/site'
+import { SITE, DEADLINES_SLUG } from '@/lib/site'
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
+const BASE_URL = SITE.url
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: MetadataRoute.Sitemap = []

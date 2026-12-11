@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#0c3156;--text:#1a3a5c;--blue:#185b9e;--blue2:#144d86;--sky:#31aeff;--bg:#cce0f5;--soft:#e8f2fb;--line:#cce0f5;--muted:#5a7290;--red:#dc2626}
+  :root{--navy:#0c3156;--text:#1a3a5c;--blue:#185b9e;--blue2:#144d86;--sky:#31aeff;--bg:#cce0f5;--soft:#e8f2fb;--line:#cce0f5;--muted:#465f7e;--red:#dc2626}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:transparent}
   body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);padding:4px}
@@ -18,26 +18,26 @@
   label.lbl{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:14px 0 6px}
   .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:999px;padding:4px;gap:4px}
   .seg button{border:0;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--blue2);padding:10px 6px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
-  .seg button.on{background:var(--sky);color:#fff;box-shadow:0 3px 10px rgba(49,174,255,.35)}
-  .seg button small{font-weight:400;font-size:11px;opacity:.85;margin-left:4px}
+  .seg button.on{background:var(--sky);color:#050032;box-shadow:0 3px 10px rgba(49,174,255,.35)}
+  .seg button small{font-weight:400;font-size:11px;opacity:1;margin-left:4px}
   .fld{margin-top:12px}
   .fld .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
   .fld .top span{font-size:13px;font-weight:500;color:var(--muted)}
-  .fld .top em{font-style:normal;font-size:11px;font-weight:600;color:var(--sky);opacity:0;transition:.15s}
+  .fld .top em{font-style:normal;font-size:11px;font-weight:600;color:var(--blue);opacity:0;transition:.15s}
   .fld.src .top em{opacity:1}
   .amount{position:relative}
   .amount input{width:100%;font:inherit;font-size:26px;font-weight:700;color:var(--blue);border:2px solid #99c2eb;border-radius:12px;padding:10px 48px 10px 16px;outline:none;transition:.15s;background:rgba(232,242,251,.5)}
   .fld.src input{border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px rgba(49,174,255,.12)}
   .amount input:focus{border-color:var(--sky)}
   .amount span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--blue);font-weight:600}
-  .fld.vat input{color:var(--sky)}
+  .fld.vat input{color:var(--blue)}
   .hint{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.55}
   .big{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
   .big>div{border-radius:12px;padding:14px 6px;text-align:center}
   .big small{display:block;font-size:12.5px;color:var(--blue)}
   .big b{display:block;font-size:19px;font-weight:700;line-height:1.3;margin-top:2px;white-space:nowrap}
   .bx1{background:var(--bg)} .bx1 b{color:var(--navy)}
-  .bx2{background:rgba(49,174,255,.1)} .bx2 b{color:var(--sky)}
+  .bx2{background:#d6efff} .bx2 b{color:var(--navy)}
   .bx3{background:var(--blue)} .bx3 small{color:#cfe3f7} .bx3 b{color:#fff}
   .tw{border:1px solid var(--line);border-radius:12px;overflow:hidden}
   table{width:100%;border-collapse:collapse;font-size:14px}
@@ -45,7 +45,7 @@
   td:last-child{text-align:right;font-weight:600;white-space:nowrap}
   tr.sec td{background:var(--soft);color:#334155;font-size:13px;font-weight:600;text-align:left!important}
   tr.total td{font-weight:700;font-size:15px;color:var(--blue);background:var(--soft);border-bottom:0}
-  tr.vat td:last-child{color:var(--sky)}
+  tr.vat td:last-child{color:var(--blue)}
   .brk{font-size:12px;color:var(--muted)}
   .bar{display:flex;height:12px;border-radius:8px;overflow:hidden;margin:16px 0 8px;background:var(--soft)}
   .bar div{height:100%;transition:width .3s}
@@ -54,7 +54,7 @@
   .actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
   .actions #pdf{flex-basis:100%}
   .actions button{flex:1;border:0;font:inherit;font-size:14px;font-weight:600;padding:11px;border-radius:999px;cursor:pointer}
-  .btn1{background:var(--sky);color:#fff}
+  .btn1{background:var(--sky);color:#050032}
   .btn2{background:var(--soft);color:var(--blue)}
   .note{grid-column:1/-1;font-size:12.5px;color:var(--muted);line-height:1.7}
   .note b{color:var(--navy)}
@@ -74,9 +74,41 @@
     table{font-size:13px}
     td{padding:8px 10px}
   }
+  .err{color:var(--red);font-size:12.5px;font-weight:600;margin-top:6px}
+  /* Draw the calculator only when it is filled in, so nothing jumps while loading. */
+  html:not(.ready) .grid,html:not(.ready) .toast{visibility:hidden}
+  .boot-err{max-width:980px;margin:8px auto;padding:16px;border:2px solid var(--red);border-radius:12px;background:#fff;color:var(--navy);font-weight:600;text-align:center}
+  /* long amounts: columns may shrink, and the summary boxes stack */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid>*{min-width:0}
+  @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+  .big.long,.year.long{grid-template-columns:minmax(0,1fr)}
+  .tw td:last-child{white-space:nowrap}
+  /* very narrow phones */
+  @media(max-width:360px){
+    .big,.year{grid-template-columns:minmax(0,1fr)}.card{padding:10px}
+    .tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+    .tw tr{border-bottom:1px solid var(--line)}
+    .tw table td{padding:7px 10px;border-bottom:0}
+    .tw table td:first-child:not([colspan]){padding-bottom:0}
+    .tw table td:last-child:not([colspan]){padding-top:2px;text-align:right}
+    .tw tr.total td{background:var(--soft)}
+  }
 </style>
 </head>
 <body>
+<p class="boot-err" id="bootErr" role="alert" hidden></p>
+<noscript><p class="boot-err">Kalkulatori kërkon JavaScript. Telefoni: 049 140 450</p></noscript>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.zzOk) return;
+  var l=(location.search.match(/lang=(en|de)/)||[])[1]||'sq';
+  var el=document.getElementById('bootErr');
+  el.textContent={sq:'Kalkulatori nuk u ngarkua. Rifreskoni faqen ose na kontaktoni: 049 140 450.',en:'The calculator did not load. Refresh the page or contact us: 049 140 450.',de:'Der Rechner wurde nicht geladen. Laden Sie die Seite neu oder kontaktieren Sie uns: 049 140 450.'}[l];
+  el.hidden=false;
+  try{parent.postMessage({type:'zz-calc-height',height:160},'*');}catch(e){}
+});
+</script>
 <div class="grid">
   <section class="card">
     <h2 data-t="inputs"></h2>
@@ -91,6 +123,7 @@
       <div class="amount"><input id="vat" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off"><span>€</span></div></div>
     <div class="fld" id="f-total"><div class="top"><span data-t="total"></span><em data-t="src"></em></div>
       <div class="amount"><input id="total" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off"><span>€</span></div></div>
+    <p class="err" id="numErr" role="alert" data-t="badNum" hidden></p>
     <p class="hint" data-t="hint"></p>
   </section>
 
@@ -119,8 +152,66 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* zz-number-format: begin (copy of /zz-number-format.js, kept identical by tests) */
+/* ZEROZERO ACCOUNTING: shared number format for all calculators.
+   American format: comma = thousands, dot = decimals, e.g. 1,500.50 */
+(function (root) {
+  function parse(input) {
+    var s = String(input == null ? '' : input).replace(/[\s €]/g, '')
+    if (s === '') return 0
+    if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, '') // 1,500.00
+    else if (/^(\d+(\.\d*)?|\.\d+)$/.test(s)) { /* 1500 or 1500.50 */ }
+    // A comma followed by 1 or 2 digits cannot be a thousands separator. Many phone
+    // keypads in Kosovo only offer a comma, so "800,50" means 800.50.
+    else if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(',', '.')
+    else if (/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.') // 1.500,00
+    // While typing, e.g. "1,5000" on the way to 15,000, or "1,"
+    else if (/^\d+(,\d*)*(,\d{3,}|,)(\.\d*)?$/.test(s)) s = s.replace(/,/g, '')
+    else if (/^\d{1,3}(,\d{3})+,\d{1,2}$/.test(s)) s = s.replace(/,/g, '') // typing 1,234,567
+    else return null // not a number we can read safely
+    var x = parseFloat(s)
+    return isFinite(x) ? x : null
+  }
+  function format(x) {
+    return Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  }
+  // Used when a field gets focus: remove thousands commas so editing is unambiguous.
+  function ungroup(s) {
+    return /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(String(s)) ? String(s).replace(/,/g, '') : s
+  }
+  // Largest amount a visitor may enter. Results stay exact to the cent up to this limit
+  // (see tests/large-amounts.test.mjs).
+  var MAX = 999999999.99
+  // Money is calculated in whole cents, and half a cent rounds UP. Plain integers are
+  // exact here (far below Number.MAX_SAFE_INTEGER up to the input limit).
+  // Cents are read from the decimal digits, so 100.005 becomes 10001.
+  function cents(x) {
+    var a = Math.abs(x)
+    var s = String(a)
+    if (s.indexOf('e') >= 0) s = a.toFixed(8)
+    var p = s.split('.')
+    var d = (p[1] || '') + '000'
+    var c = Number(p[0]) * 100 + Number(d.slice(0, 2)) + (d.charAt(2) >= '5' ? 1 : 0)
+    return x < 0 ? -c : c
+  }
+  // num / den as a whole number, half up. Both are whole numbers, den > 0.
+  function divUp(num, den) {
+    var a = Math.abs(num)
+    var q = Math.floor(a / den)
+    var r = a - q * den
+    if (r < 0) { q -= 1; r += den }
+    if (2 * r >= den) q += 1
+    return num < 0 ? -q : q
+  }
+  var api = { parse: parse, format: format, ungroup: ungroup, MAX: MAX, cents: cents, divUp: divUp }
+  if (typeof module !== 'undefined' && module.exports) module.exports = api
+  else root.ZZNum = api
+})(this)
+/* zz-number-format: end */
+</script>
+<script>
 const T={
- sq:{inputs:'Të dhënat',rate:'Norma e TVSH',std:'standarde',red:'e reduktuar',total:'Totali me TVSH',base:'Baza pa TVSH',vat:'TVSH',vatShort:'TVSH',
+ sq:{tooBig:'Shuma më e madhe e lejuar është 999,999,999.99 €',badNum:'Shumë e palexueshme. Shkruajeni p.sh. 1,500.50',inputs:'Të dhënat',rate:'Norma e TVSH',std:'standarde',red:'e reduktuar',total:'Totali me TVSH',base:'Baza pa TVSH',vat:'TVSH',vatShort:'TVSH',
   src:'po llogaritet nga kjo',hint:'Shkruani shumën në cilindo rresht: nga baza gjeni TVSH dhe totalin, nga TVSH gjeni bazën dhe totalin, ose nga totali gjeni bazën dhe TVSH.',
   result:'Rezultati',baseS:'Baza',totalS:'Totali',calc:'Llogaritja',from:'Nga',fromT:'totali me TVSH',fromB:'baza pa TVSH',fromV:'shuma e TVSH',
   formula:'Formula',fT:'Baza = Totali / (1 + {r}%)',fB:'TVSH = Baza × {r}%',fV:'Baza = TVSH / {r}%',
@@ -128,8 +219,8 @@ const T={
   pdfTitle:'Llogaritja e TVSH-së',date:'Data',pdfErr:'PDF nuk mund të krijohej në këtë shfletues',
   pdfMade:'Përgatitur me Kalkulatorin e TVSH-së të ZEROZERO ACCOUNTING',hdr:'Llogaritja e TVSH-së (ZEROZERO ACCOUNTING)',
   pdfNote:'Normat e TVSH në Kosovë: 18% norma standarde dhe 8% norma e reduktuar për mallrat dhe shërbimet e përcaktuara me ligj. Ky dokument është informues dhe nuk zëvendëson faturën apo deklarimin zyrtar në ATK.',
-  note:'<b>Si llogaritet?</b><br><b>Nga totali:</b> Baza = Totali / 1,18 (ose / 1,08), TVSH = Totali minus Baza.<br><b>Nga baza:</b> TVSH = Baza × 18% (ose 8%), Totali = Baza + TVSH.<br><b>Nga TVSH:</b> Baza = TVSH / 18% (ose 8%), Totali = Baza + TVSH.<br><span class="brk">Norma standarde e TVSH në Kosovë është 18%, ndërsa norma e reduktuar 8% vlen për mallrat dhe shërbimet e përcaktuara me ligj. Kalkulatori është informues; për pyetje rreth TVSH dhe deklarimeve në ATK, kontaktoni ZEROZERO ACCOUNTING.</span>'},
- en:{inputs:'Inputs',rate:'VAT rate',std:'standard',red:'reduced',total:'Total incl. VAT',base:'Net amount (excl. VAT)',vat:'VAT',vatShort:'VAT',
+  note:'<span class="brk">Norma standarde e TVSH në Kosovë është 18%, ndërsa norma e reduktuar 8% vlen për mallrat dhe shërbimet e përcaktuara me ligj. Kalkulatori është informues; për pyetje rreth TVSH dhe deklarimeve në ATK, kontaktoni ZEROZERO ACCOUNTING.</span>'},
+ en:{tooBig:'The largest amount allowed is €999,999,999.99',badNum:'This amount cannot be read. Write it like 1,500.50',inputs:'Inputs',rate:'VAT rate',std:'standard',red:'reduced',total:'Total incl. VAT',base:'Net amount (excl. VAT)',vat:'VAT',vatShort:'VAT',
   src:'calculating from this',hint:'Enter an amount in any row: from the net amount get VAT and the total, from VAT get the net amount and the total, or from the total get the net amount and VAT.',
   result:'Result',baseS:'Net',totalS:'Total',calc:'Calculation',from:'From',fromT:'total incl. VAT',fromB:'net amount',fromV:'VAT amount',
   formula:'Formula',fT:'Net = Total / (1 + {r}%)',fB:'VAT = Net × {r}%',fV:'Net = VAT / {r}%',
@@ -137,8 +228,8 @@ const T={
   pdfTitle:'VAT calculation',date:'Date',pdfErr:'The PDF could not be created in this browser',
   pdfMade:'Prepared with the ZEROZERO ACCOUNTING VAT Calculator',hdr:'VAT calculation (ZEROZERO ACCOUNTING)',
   pdfNote:'VAT rates in Kosovo: 18% standard rate and 8% reduced rate for goods and services defined by law. This document is for information only and does not replace an invoice or an official filing with TAK.',
-  note:'<b>How is it calculated?</b><br><b>From the total:</b> Net = Total / 1.18 (or / 1.08), VAT = Total minus Net.<br><b>From the net amount:</b> VAT = Net × 18% (or 8%), Total = Net + VAT.<br><b>From VAT:</b> Net = VAT / 18% (or 8%), Total = Net + VAT.<br><span class="brk">The standard VAT rate in Kosovo is 18%; the reduced 8% rate applies to goods and services defined by law. This calculator is for information only; for VAT questions and filings with TAK, contact ZEROZERO ACCOUNTING.</span>'},
- de:{inputs:'Eingaben',rate:'MwSt.-Satz',std:'Normalsatz',red:'ermäßigt',total:'Gesamt inkl. MwSt.',base:'Netto (ohne MwSt.)',vat:'MwSt.',vatShort:'MwSt.',
+  note:'<span class="brk">The standard VAT rate in Kosovo is 18%; the reduced 8% rate applies to goods and services defined by law. This calculator is for information only; for VAT questions and filings with TAK, contact ZEROZERO ACCOUNTING.</span>'},
+ de:{tooBig:'Der höchste zulässige Betrag ist 999,999,999.99 €',badNum:'Betrag nicht lesbar. Schreiben Sie z. B. 1,500.50',inputs:'Eingaben',rate:'MwSt.-Satz',std:'Normalsatz',red:'ermäßigt',total:'Gesamt inkl. MwSt.',base:'Netto (ohne MwSt.)',vat:'MwSt.',vatShort:'MwSt.',
   src:'wird daraus berechnet',hint:'Geben Sie einen Betrag in eine beliebige Zeile ein: aus dem Nettobetrag MwSt. und Gesamt, aus der MwSt. Netto und Gesamt, oder aus dem Gesamtbetrag Netto und MwSt.',
   result:'Ergebnis',baseS:'Netto',totalS:'Gesamt',calc:'Berechnung',from:'Aus',fromT:'Gesamt inkl. MwSt.',fromB:'Nettobetrag',fromV:'MwSt.-Betrag',
   formula:'Formel',fT:'Netto = Gesamt / (1 + {r}%)',fB:'MwSt. = Netto × {r}%',fV:'Netto = MwSt. / {r}%',
@@ -146,7 +237,7 @@ const T={
   pdfTitle:'MwSt.-Berechnung',date:'Datum',pdfErr:'Das PDF konnte in diesem Browser nicht erstellt werden',
   pdfMade:'Erstellt mit dem MwSt.-Rechner von ZEROZERO ACCOUNTING',hdr:'MwSt.-Berechnung (ZEROZERO ACCOUNTING)',
   pdfNote:'MwSt.-Sätze im Kosovo: 18% Normalsatz und 8% ermäßigter Satz für gesetzlich festgelegte Waren und Dienstleistungen. Dieses Dokument dient nur zur Information und ersetzt keine Rechnung oder offizielle Meldung an die ATK.',
-  note:'<b>Wie wird gerechnet?</b><br><b>Aus dem Gesamtbetrag:</b> Netto = Gesamt / 1,18 (oder / 1,08), MwSt. = Gesamt minus Netto.<br><b>Aus dem Nettobetrag:</b> MwSt. = Netto × 18% (oder 8%), Gesamt = Netto + MwSt.<br><b>Aus der MwSt.:</b> Netto = MwSt. / 18% (oder 8%), Gesamt = Netto + MwSt.<br><span class="brk">Der Normalsatz der MwSt. im Kosovo beträgt 18%, der ermäßigte Satz von 8% gilt für gesetzlich festgelegte Waren und Dienstleistungen. Der Rechner dient nur zur Information; für Fragen zur MwSt. und Meldungen an die ATK kontaktieren Sie ZEROZERO ACCOUNTING.</span>'}
+  note:'<span class="brk">Der Normalsatz der MwSt. im Kosovo beträgt 18%, der ermäßigte Satz von 8% gilt für gesetzlich festgelegte Waren und Dienstleistungen. Der Rechner dient nur zur Information; für Fragen zur MwSt. und Meldungen an die ATK kontaktieren Sie ZEROZERO ACCOUNTING.</span>'}
 };
 let L='sq';
 try{const q=new URLSearchParams(location.search).get('lang');const path=(document.referrer||'')+' '+location.pathname;
@@ -158,27 +249,27 @@ document.getElementById('note').innerHTML=t.note;
 const st={rate:18,src:'base'};
 const $=id=>document.getElementById(id);
 const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
-const fmt=x=>L==='en'?'€'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
-  :x.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
-const fin=x=>L==='en'?x.toFixed(2):x.toFixed(2).replace('.',',');
-function parse(v){v=String(v).replace(/\s/g,'').replace(/€/g,'');
-  if(v.includes(',')) v=v.replace(/\./g,'').replace(',','.');
-  const x=parseFloat(v);return isNaN(x)||x<0?0:x;}
+const fmt=x=>L==='en'?'€'+ZZNum.format(x):ZZNum.format(x)+' €';
+const fin=x=>ZZNum.format(x);
+function parse(v){const x=ZZNum.parse(v);return x===null||x>ZZNum.MAX?0:x;}
 
 let last=null;
 function compute(){
-  const r=st.rate/100, a=parse($(st.src).value);let b,v,tot;
-  if(st.src==='total'){tot=r2(a);b=r2(tot/(1+r));v=r2(tot-b);}
-  else if(st.src==='base'){b=r2(a);v=r2(b*r);tot=r2(b+v);}
-  else {v=r2(a);b=r2(v/r);tot=r2(b+v);}
-  return {b,v,tot};
+  // whole cents; half a cent rounds up
+  const R=st.rate, a=ZZNum.cents(parse($(st.src).value));let b,v,tot;
+  if(st.src==='total'){tot=a;b=ZZNum.divUp(tot*100,100+R);v=tot-b;}
+  else if(st.src==='base'){b=a;v=ZZNum.divUp(b*R,100);tot=b+v;}
+  else {v=a;b=ZZNum.divUp(v*100,R);tot=b+v;}
+  return {b:b/100,v:v/100,tot:tot/100};
 }
 function render(){
-  const R=compute();last=R;
+  const n=ZZNum.parse($(st.src).value),bad=n===null||n>ZZNum.MAX;$('numErr').hidden=!bad;$('numErr').textContent=n===null?t.badNum:t.tooBig;
+  const R=compute();last=bad?null:R;
   ['total','base','vat'].forEach(id=>{$('f-'+id).classList.toggle('src',id===st.src);
     if(id!==st.src) $(id).value=fin(id==='total'?R.tot:id==='base'?R.b:R.v);});
   const vl=t.vat+' ('+st.rate+'%)';
   $('vatLbl').textContent=vl; $('vatS').textContent=vl;
+  document.querySelector('.big').classList.toggle('long',fmt(R.tot).length>11);
   $('vB').textContent=fmt(R.b); $('vV').textContent=fmt(R.v); $('vT').textContent=fmt(R.tot);
   const fr={total:t.fromT,base:t.fromB,vat:t.fromV}[st.src];
   const fo={total:t.fT,base:t.fB,vat:t.fV}[st.src].replace('{r}',st.rate);
@@ -194,9 +285,10 @@ function render(){
 $('rate').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   $('rate').querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.rate=+b.dataset.v;render();});
 ['total','base','vat'].forEach(id=>{const el=$(id);
-  el.addEventListener('focus',()=>{st.src=id;render();setTimeout(()=>{try{el.select();}catch(e){}},0);});
+  // Only typing changes the source field. Focus alone never recalculates.
+  el.addEventListener('focus',()=>{const u=ZZNum.ungroup(el.value);if(u!==el.value){el.value=u;el.select();}setTimeout(()=>{try{if(document.activeElement===el) el.select();}catch(e){}},0);});
   el.addEventListener('input',()=>{st.src=id;render();});
-  el.addEventListener('blur',()=>{if(id===st.src) el.value=fin(parse(el.value));});
+  el.addEventListener('blur',()=>{const n=ZZNum.parse(el.value);if(n!==null) el.value=fin(ZZNum.cents(n)/100);});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}});
 });
 document.addEventListener('touchstart',e=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&!e.target.closest('.amount'))a.blur();},{passive:true});
@@ -248,20 +340,20 @@ async function makePdf(R){
   let y=128;
   const fr={total:t.fromT,base:t.fromB,vat:t.fromV}[st.src];
   const params=[[t.rate,st.rate+'% ('+(st.rate===18?t.std:t.red)+')'],[t.calc,(L==='sq'?'nga ':t.from+' ')+fr]];
-  params.forEach((p,i)=>{const x=M+i*((W-2*M)/2);txt(p[0]+':',x,y,9.5,false,'#5a7290');txt(p[1],x+tw(p[0]+':',9.5,false)+5,y,9.5,true,'#0c3156');});
+  params.forEach((p,i)=>{const x=M+i*((W-2*M)/2);txt(p[0]+':',x,y,9.5,false,'#465f7e');txt(p[1],x+tw(p[0]+':',9.5,false)+5,y,9.5,true,'#0c3156');});
   y=152; const bw=(W-2*M-16)/3, bh=62, vl=t.vat+' ('+st.rate+'%)';
-  [[t.baseS,R.b,'#cce0f5','#185b9e','#0c3156'],[vl,R.v,'#eaf7ff','#185b9e','#31aeff'],[t.totalS,R.tot,'#185b9e','#cfe3f7','#ffffff']].forEach((b,i)=>{
+  [[t.baseS,R.b,'#cce0f5','#185b9e','#0c3156'],[vl,R.v,'#eaf7ff','#185b9e','#0c3156'],[t.totalS,R.tot,'#185b9e','#cfe3f7','#ffffff']].forEach((b,i)=>{
     const x=M+i*(bw+8);rect(x,y,bw,bh,b[2]);txt(b[0],x+bw/2,y+22,10.5,false,b[3],'c');txt(fmt(b[1]),x+bw/2,y+47,17,true,b[4],'c');});
   y=238; const X2=W-M-10, rh=24, top=y;
   rect(M,y,W-2*M,rh,'#e8f2fb');txt(t.calc+': '+(L==='sq'?'nga ':t.from+' ')+fr,M+10,y+16,10,true,'#334155');y+=rh;
   const row=(l,v,o={})=>{if(o.total) rect(M,y,W-2*M,rh,'#e8f2fb');
     txt(l,M+10,y+16,10.5,!!o.total,o.total?'#185b9e':'#1a3a5c');txt(v,X2,y+16,10.5,true,o.c||(o.total?'#185b9e':'#0c3156'),'r');
     if(!o.total) hl(M,y+rh,W-M); y+=rh;};
-  row(t.base,fmt(R.b)); row(vl,fmt(R.v),{c:'#31aeff'}); row(t.total,fmt(R.tot),{total:1});
+  row(t.base,fmt(R.b)); row(vl,fmt(R.v),{c:'#185b9e'}); row(t.total,fmt(R.tot),{total:1});
   ops.push(`${hexc('#cce0f5')} RG 0.8 w ${M} ${(H-y).toFixed(2)} ${W-2*M} ${(y-top).toFixed(2)} re S`);
   y+=20; const fo={total:t.fT,base:t.fB,vat:t.fV}[st.src].replace('{r}',st.rate);
-  txt(t.formula+': '+fo.replace('×','x'),M,y,9.5,false,'#5a7290'); y+=26;
-  wrap(t.pdfNote,W-2*M,8.5,false).forEach(l=>{txt(l,M,y,8.5,false,'#5a7290');y+=12;});
+  txt(t.formula+': '+fo.replace('×','x'),M,y,9.5,false,'#465f7e'); y+=26;
+  wrap(t.pdfNote,W-2*M,8.5,false).forEach(l=>{txt(l,M,y,8.5,false,'#465f7e');y+=12;});
   rect(0,H-58,W,58,'#050032'); rect(0,H-58,W,3,'#31aeff');
   txt('ZEROZERO ACCOUNTING',M,H-32,10,true,'#ffffff'); txt(t.pdfMade,M,H-18,8,false,'#9fb3d1');
   txt('www.zerozero-ks.com  |  049-140-450  |  info@zerozero-ks.com',W-M,H-25,9,false,'#ffffff','r');
@@ -292,12 +384,17 @@ $('pdf').onclick=async()=>{if(!last) return;
     setTimeout(()=>URL.revokeObjectURL(url),4000);
   }catch(e){toast(t.pdfErr);}};
 /* Auto height for the parent page iframe */
-function sendHeight(){try{parent.postMessage({type:'zz-calc-height',height:document.documentElement.scrollHeight},'*');}catch(e){}}
+function sendHeight(){try{parent.postMessage({type:'zz-calc-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*');}catch(e){}}
 window.addEventListener('load',sendHeight);
 try{new ResizeObserver(sendHeight).observe(document.body);}catch(e){}
 
+['total','base','vat'].forEach(id=>$(id).setAttribute('aria-label',id==='total'?t.total:id==='base'?t.base:t.vat));
 $('base').value=fin(100);
 render();
+window.zzOk=true;
+function reveal(){document.documentElement.classList.add('ready');sendHeight();}
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,700))]).then(reveal,reveal);
+[600,1600,3200].forEach(ms=>setTimeout(sendHeight,ms));
 </script>
 </body>
 </html>

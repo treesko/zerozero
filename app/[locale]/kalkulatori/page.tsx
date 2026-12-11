@@ -2,16 +2,18 @@ import { NavBar } from '@/components/NavBar'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
 import SalaryCalculator from '@/components/SalaryCalculator'
-import { ToolPage } from '@/components/ToolPage'
+import { SalaryPageContent } from '@/components/SalaryPageContent'
 import { CallButton } from '@/components/CallButton'
 import { BackToTop } from '@/components/BackToTop'
-import { BreadcrumbJsonLd } from '@/components/JsonLd'
+import { BreadcrumbJsonLd, FAQPageJsonLd, WebPageJsonLd } from '@/components/JsonLd'
 import { getDictionary } from '@/lib/i18n'
 import type { Metadata } from 'next'
+import { SITE } from '@/lib/site'
+import { pageSocial } from '@/lib/social'
 
 type Props = { params: { locale: 'en' | 'sq' | 'de' } }
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
+const BASE_URL = SITE.url
 
 export default async function CalculatorPage({ params }: { params: Promise<Props['params']> }) {
   const { locale } = await params
@@ -21,14 +23,21 @@ export default async function CalculatorPage({ params }: { params: Promise<Props
     <main>
       <BreadcrumbJsonLd items={[
         { name: t.nav.home, url: `${BASE_URL}/${locale}` },
-        { name: t.calculator.h1, url: `${BASE_URL}/${locale}/kalkulatori` },
+        { name: t.nav.salaryCalc, url: `${BASE_URL}/${locale}/kalkulatori` },
       ]} />
+      <WebPageJsonLd
+        locale={locale}
+        url={`${BASE_URL}/${locale}/kalkulatori`}
+        name={t.calculator.h1}
+        description={t.calculator.metaDescription}
+      />
+      <FAQPageJsonLd items={t.calculator.faq} />
       <NavBar locale={locale} t={t} />
 
       <Section container className="pt-12">
-        <ToolPage copy={t.calculator} contactHref={`/${locale}#contact`}>
+        <SalaryPageContent copy={t.calculator} contactHref={`/${locale}#contact`}>
           <SalaryCalculator lang={locale} />
-        </ToolPage>
+        </SalaryPageContent>
       </Section>
 
       <Footer locale={locale} t={t} />
@@ -46,6 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
     title: { absolute: t.calculator.metaTitle },
     description: t.calculator.metaDescription,
     keywords: t.calculator.metaKeywords,
+    ...pageSocial({ locale, path: '/kalkulatori', title: t.calculator.metaTitle, description: t.calculator.metaDescription, page: 'kalkulatori' }),
     alternates: {
       canonical: `${BASE_URL}/${locale}/kalkulatori`,
       languages: {

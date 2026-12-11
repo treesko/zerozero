@@ -33,10 +33,10 @@ export function ToolCards({ locale, t, className }: { locale: 'en' | 'sq' | 'de'
           href={tool.href}
           className="reveal group flex flex-col rounded-xl border border-accent/30 bg-white p-6 shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-subtle dark:border-accent/30 dark:bg-primary-900"
         >
-          <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-accent/10 text-accent">{tool.icon}</span>
+          <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-accent/10 text-primary dark:text-accent">{tool.icon}</span>
           <h3 className="mb-2 text-base font-semibold text-primary dark:text-white">{tool.title}</h3>
           <p className="mb-4 text-sm text-primary-600 dark:text-primary-300">{tool.desc}</p>
-          <span className="mt-auto text-sm font-semibold text-accent group-hover:underline">{t.resources.openTool}</span>
+          <span className="mt-auto text-sm font-semibold text-primary dark:text-accent group-hover:underline">{t.resources.openTool}</span>
         </a>
       ))}
     </div>

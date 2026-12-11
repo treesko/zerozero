@@ -2,7 +2,7 @@ import { getDictionary } from '@/lib/i18n'
 import type { Locale } from '@/lib/i18n'
 import { SITE } from '@/lib/site'
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zerozero-ks.com'
+const BASE_URL = SITE.url
 
 const descriptions: Record<Locale, { org: string; site: string }> = {
   sq: {
@@ -124,6 +124,23 @@ export function WebSiteJsonLd({ locale }: { locale: string }) {
   )
 }
 
+export function WebPageJsonLd({ locale, url, name, description }: { locale: string; url: string; name: string; description: string }) {
+  return (
+    <JsonLdScript
+      schema={{
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        url,
+        name,
+        description,
+        inLanguage: locale,
+        isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+        publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+      }}
+    />
+  )
+}
+
 type FAQItem = { question: string; answer: string }
 
 export function FAQPageJsonLd({ items }: { items: FAQItem[] }) {
@@ -165,8 +182,8 @@ type ArticleJsonLdProps = {
   title: string
   description: string
   url: string
-  datePublished?: string
-  dateModified?: string
+  datePublished: string
+  dateModified: string
 }
 
 export function ArticleJsonLd({ title, description, url, datePublished, dateModified }: ArticleJsonLdProps) {
@@ -178,8 +195,8 @@ export function ArticleJsonLd({ title, description, url, datePublished, dateModi
         headline: title,
         description,
         url,
-        datePublished: datePublished || new Date().toISOString(),
-        dateModified: dateModified || new Date().toISOString(),
+        datePublished,
+        dateModified,
         author: { '@type': 'Organization', name: SITE.name },
         publisher: {
           '@type': 'Organization',

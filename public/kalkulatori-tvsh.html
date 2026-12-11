@@ -244,7 +244,7 @@ $('rate').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   $('rate').querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.rate=+b.dataset.v;render();});
 ['total','base','vat'].forEach(id=>{const el=$(id);
   // Only typing changes the source field. Focus alone never recalculates.
-  el.addEventListener('focus',()=>{el.value=ZZNum.ungroup(el.value);setTimeout(()=>{try{el.select();}catch(e){}},0);});
+  el.addEventListener('focus',()=>{el.value=ZZNum.ungroup(el.value);setTimeout(()=>{try{if(document.activeElement===el) el.select();}catch(e){}},0);});
   el.addEventListener('input',()=>{st.src=id;render();});
   el.addEventListener('blur',()=>{const n=ZZNum.parse(el.value);if(n!==null) el.value=fin(r2(n));});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}});

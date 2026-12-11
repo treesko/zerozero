@@ -35,3 +35,17 @@ test('format and round trip', () => {
   assert.equal(ungroup('10,000.00'), '10000.00')
   assert.equal(ungroup('800,50'), '800,50')
 })
+
+test('the copy built into each calculator is identical to the shared file', async () => {
+  const { readFileSync } = await import('node:fs')
+  const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8').replace(/\r\n/g, '\n')
+  const source = read('../public/zz-number-format.js').trimEnd()
+  for (const file of ['../public/kalkulatori-pagave.html', '../public/kalkulatori-tvsh.html']) {
+    const html = read(file)
+    const start = html.indexOf('/* zz-number-format: begin')
+    const end = html.indexOf('/* zz-number-format: end */')
+    assert.ok(start > 0 && end > start, file + ': markers missing')
+    assert.equal(html.slice(html.indexOf('\n', start) + 1, end).trimEnd(), source, file)
+    assert.ok(!html.includes('src="/zz-number-format.js"'), file + ': must not depend on a separate request')
+  }
+})

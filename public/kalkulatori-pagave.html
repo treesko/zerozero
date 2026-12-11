@@ -98,9 +98,22 @@
   .err{color:var(--red);font-size:12.5px;font-weight:600;margin-top:6px}
   /* Draw the calculator only when it is filled in, so nothing jumps while loading. */
   html:not(.ready) .grid,html:not(.ready) .toast{visibility:hidden}
+  .boot-err{max-width:980px;margin:8px auto;padding:16px;border:2px solid var(--red);border-radius:12px;background:#fff;color:var(--navy);font-weight:600;text-align:center}
 </style>
 </head>
 <body>
+<p class="boot-err" id="bootErr" role="alert" hidden></p>
+<noscript><p class="boot-err">Kalkulatori kërkon JavaScript. Telefoni: 049 140 450</p></noscript>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.zzOk) return;
+  var l=(location.search.match(/lang=(en|de)/)||[])[1]||'sq';
+  var el=document.getElementById('bootErr');
+  el.textContent={sq:'Kalkulatori nuk u ngarkua. Rifreskoni faqen ose na kontaktoni: 049 140 450.',en:'The calculator did not load. Refresh the page or contact us: 049 140 450.',de:'Der Rechner wurde nicht geladen. Laden Sie die Seite neu oder kontaktieren Sie uns: 049 140 450.'}[l];
+  el.hidden=false;
+  try{parent.postMessage({type:'zz-calc-height',height:160},'*');}catch(e){}
+});
+</script>
 <div class="grid">
   <section class="card">
     <h2 data-t="inputs"></h2>
@@ -167,7 +180,40 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="/zz-number-format.js"></script>
+<script>
+/* zz-number-format: begin (copy of /zz-number-format.js, kept identical by tests) */
+/* ZEROZERO ACCOUNTING: shared number format for all calculators.
+   American format: comma = thousands, dot = decimals, e.g. 1,500.50 */
+(function (root) {
+  function parse(input) {
+    var s = String(input == null ? '' : input).replace(/[\s €]/g, '')
+    if (s === '') return 0
+    if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, '') // 1,500.00
+    else if (/^(\d+(\.\d*)?|\.\d+)$/.test(s)) { /* 1500 or 1500.50 */ }
+    // A comma followed by 1 or 2 digits cannot be a thousands separator. Many phone
+    // keypads in Kosovo only offer a comma, so "800,50" means 800.50.
+    else if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(',', '.')
+    else if (/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.') // 1.500,00
+    // While typing, e.g. "1,5000" on the way to 15,000, or "1,"
+    else if (/^\d+(,\d*)*(,\d{3,}|,)(\.\d*)?$/.test(s)) s = s.replace(/,/g, '')
+    else if (/^\d{1,3}(,\d{3})+,\d{1,2}$/.test(s)) s = s.replace(/,/g, '') // typing 1,234,567
+    else return null // not a number we can read safely
+    var x = parseFloat(s)
+    return isFinite(x) ? x : null
+  }
+  function format(x) {
+    return Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  }
+  // Used when a field gets focus: remove thousands commas so editing is unambiguous.
+  function ungroup(s) {
+    return /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(String(s)) ? String(s).replace(/,/g, '') : s
+  }
+  var api = { parse: parse, format: format, ungroup: ungroup }
+  if (typeof module !== 'undefined' && module.exports) module.exports = api
+  else root.ZZNum = api
+})(this)
+/* zz-number-format: end */
+</script>
 <script>
 const T={
  sq:{badNum:'Shumë e palexueshme. Shkruajeni p.sh. 1,500.50',inputs:'Të dhënat',what:'Çfarë doni të llogaritni?',g2n:'Bruto në Neto',n2g:'Neto në Bruto',amtG:'Paga bruto mujore',amtN:'Paga neto mujore që dëshironi',
@@ -425,6 +471,7 @@ function sendHeight(){try{parent.postMessage({type:'zz-calc-height',height:Math.
 window.addEventListener('load',sendHeight);
 try{new ResizeObserver(sendHeight).observe(document.body);}catch(e){}
 calc();
+window.zzOk=true;
 function reveal(){document.documentElement.classList.add('ready');sendHeight();}
 Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,700))]).then(reveal,reveal);
 [600,1600,3200].forEach(ms=>setTimeout(sendHeight,ms));

@@ -33,7 +33,7 @@ export function HeroDeadlineCard({ locale, t }: { locale: Locale; t: Dict }) {
           </div>
           <p className="relative mt-3 text-3xl font-extrabold leading-tight">
             {dayMonth(next.date, locale)}
-            <span className="ml-2 text-base font-medium text-white/70">{weekdayName(next.date, locale)}</span>
+            <span className="ml-2 text-base font-medium text-white/90">{weekdayName(next.date, locale)}</span>
           </p>
           <ul className="relative mt-3 space-y-1.5">
             {next.items.map((item) => (

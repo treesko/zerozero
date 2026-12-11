@@ -106,7 +106,15 @@
   .big.long,.year.long{grid-template-columns:minmax(0,1fr)}
   .tw td:last-child{white-space:nowrap}
   /* very narrow phones */
-  @media(max-width:360px){.big,.year{grid-template-columns:minmax(0,1fr)}.card{padding:10px}.tw table{font-size:11.5px}.tw table td{padding:7px 6px}.tw table td:first-child{overflow-wrap:anywhere;hyphens:auto}}
+  @media(max-width:360px){
+    .big,.year{grid-template-columns:minmax(0,1fr)}.card{padding:10px}
+    .tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+    .tw tr{border-bottom:1px solid var(--line)}
+    .tw table td{padding:7px 10px;border-bottom:0}
+    .tw table td:first-child:not([colspan]){padding-bottom:0}
+    .tw table td:last-child:not([colspan]){padding-top:2px;text-align:right}
+    .tw tr.total td{background:var(--soft)}
+  }
 </style>
 </head>
 <body>
@@ -409,19 +417,19 @@ async function makePdf(R){
   const params=[[t.dirL,st.dir==='g2n'?t.g2n:t.n2g],[t.emp,st.emp==='p'?t.emp1:t.emp2],
     [t.tax,st.tax?t.withTax:t.noTax],[t.pen,st.pen?(st.ee+'% + '+st.er+'%'):t.noPen.replace(/<[^>]+>/g,'')]];
   params.forEach((p,i)=>{const x=M+(i%2)*((W-2*M)/2), yy=y+Math.floor(i/2)*20;
-    txt(p[0]+':',x,yy,9.5,false,'#5a7290'); txt(p[1],x+tw(p[0]+':',9.5,false)+5,yy,9.5,true,'#0c3156');});
+    txt(p[0]+':',x,yy,9.5,false,'#465f7e'); txt(p[1],x+tw(p[0]+':',9.5,false)+5,yy,9.5,true,'#0c3156');});
   // boxes
   y=172; const bw=(W-2*M-12)/2, bh=62;
   rect(M,y,bw,bh,'#cce0f5'); rect(M+bw+12,y,bw,bh,'#eaf7ff');
   if(st.dir==='g2n') rect(M+bw+12,y,bw,3,'#31aeff'); else rect(M,y,bw,3,'#185b9e');
   txt(t.gross,M+bw/2,y+22,10.5,false,'#185b9e','c'); txt(fmt(R.g),M+bw/2,y+47,20,true,'#0c3156','c');
-  txt(t.net,M+bw+12+bw/2,y+22,10.5,false,'#185b9e','c'); txt(fmt(R.net),M+bw+12+bw/2,y+47,20,true,'#31aeff','c');
+  txt(t.net,M+bw+12+bw/2,y+22,10.5,false,'#185b9e','c'); txt(fmt(R.net),M+bw+12+bw/2,y+47,20,true,'#0c3156','c');
   // table
   y=258; const X2=W-M-10, rh=22;
   const sec=s=>{rect(M,y,W-2*M,rh,'#e8f2fb');txt(s,M+10,y+15,10,true,'#334155');y+=rh;};
   const row=(l,v,o={})=>{if(o.total) rect(M,y,W-2*M,rh,'#e8f2fb');
-    txt(l,M+(o.ind?22:10),y+15,o.small?8.5:10,!!o.total,o.small?'#5a7290':(o.total?'#185b9e':'#1a3a5c'));
-    txt(v,X2,y+15,o.small?8.5:10,true,o.red?'#dc2626':(o.total?'#185b9e':(o.small?'#5a7290':'#0c3156')),'r');
+    txt(l,M+(o.ind?22:10),y+15,o.small?8.5:10,!!o.total,o.small?'#465f7e':(o.total?'#185b9e':'#1a3a5c'));
+    txt(v,X2,y+15,o.small?8.5:10,true,o.red?'#dc2626':(o.total?'#185b9e':(o.small?'#465f7e':'#0c3156')),'r');
     hl(M,y+rh,W-M); y+=rh;};
   const top=y;
   sec(t.deduct);
@@ -439,10 +447,10 @@ async function makePdf(R){
   // annual
   y+=16; const aw=(W-2*M-16)/3;
   [[t.yGross,fmt(r2(R.g*12))],[t.yNet,fmt(r2(R.net*12))],[t.yCost,fmt(r2(R.cost*12))]].forEach((a,i)=>{
-    const x=M+i*(aw+8); rect(x,y,aw,46,'#e8f2fb'); txt(a[0],x+aw/2,y+18,9,false,'#5a7290','c'); txt(a[1],x+aw/2,y+35,12,true,'#0c3156','c');});
+    const x=M+i*(aw+8); rect(x,y,aw,46,'#e8f2fb'); txt(a[0],x+aw/2,y+18,9,false,'#465f7e','c'); txt(a[1],x+aw/2,y+35,12,true,'#0c3156','c');});
   y+=68;
   // note
-  wrap(t.pdfNote,W-2*M,8.5,false).forEach(l=>{txt(l,M,y,8.5,false,'#5a7290');y+=12;});
+  wrap(t.pdfNote,W-2*M,8.5,false).forEach(l=>{txt(l,M,y,8.5,false,'#465f7e');y+=12;});
   // footer
   rect(0,H-58,W,58,'#050032'); rect(0,H-58,W,3,'#31aeff');
   txt('ZEROZERO ACCOUNTING',M,H-32,10,true,'#ffffff');

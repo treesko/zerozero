@@ -71,8 +71,8 @@ export function SalaryPageContent({ copy, contactHref, children }: { copy: Copy;
         <section className={card}>
           <h2 className={h2}>{examples.title}</h2>
           <p className={`text-sm ${text}`}>{examples.note}</p>
-          <div className="mt-3 overflow-x-auto">
-            <table className={`w-full text-left text-xs sm:text-sm ${text}`}>
+          <div className="mt-3">
+            <table className={`zz-stack w-full text-left text-sm ${text}`}>
               <thead>
                 <tr className="border-b border-primary-200 dark:border-primary-700">
                   {examples.columns.map((col) => (
@@ -84,7 +84,7 @@ export function SalaryPageContent({ copy, contactHref, children }: { copy: Copy;
                 {examples.rows.map((row) => (
                   <tr key={row.join('|')} className="border-b border-primary-100 dark:border-primary-800">
                     {row.map((cell, i) => (
-                      <td key={i} className="py-2 pr-2">{cell}</td>
+                      <td key={i} data-label={examples.columns[i]} className="py-2 pr-2">{cell}</td>
                     ))}
                   </tr>
                 ))}

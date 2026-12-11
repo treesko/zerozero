@@ -53,6 +53,15 @@ body {
   scroll-margin-top: 88px; /* header height + spacing */
 }
 
+/* Tables turn into label/value lists on small phones, without splitting words. */
+@media (max-width: 480px) {
+  .zz-stack thead { display: none; }
+  .zz-stack, .zz-stack tbody, .zz-stack tr, .zz-stack td { display: block; width: 100%; }
+  .zz-stack tr { padding: 6px 0; }
+  .zz-stack td { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; text-align: right; }
+  .zz-stack td::before { content: attr(data-label); font-weight: 600; text-align: left; }
+}
+
 /* Subtle focus styles */
 *:focus-visible {
   outline: 2px solid var(--color-accent);

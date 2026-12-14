@@ -94,7 +94,7 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
     <div
       id="mobile-menu"
       className={cn(
-        'lg:hidden fixed inset-0 z-[9999] w-full max-w-full overflow-x-hidden bg-white dark:bg-primary-950 transition-all duration-300',
+        'xl:hidden fixed inset-0 z-[9999] w-full max-w-full overflow-x-hidden bg-white dark:bg-primary-950 transition-all duration-300',
         // invisible also removes the closed menu from the keyboard and screen readers
         open ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
       )}
@@ -156,11 +156,11 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
         className={cn('sticky top-0 z-50 w-full transition-colors', scrolled ? 'bg-white/80 backdrop-blur-10 border-b border-primary-100 dark:bg-primary-950/90 dark:border-primary-800' : 'bg-transparent')}
         aria-label="Main Navigation"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 md:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 md:px-8 2xl:max-w-[1440px]">
           <a href={base} aria-label={`${t.brand}, ${t.nav.home}`} className="flex-shrink-0">{logo('lg')}</a>
 
           {/* Desktop nav */}
-          <nav className="hidden min-w-0 items-center gap-5 lg:flex xl:gap-6" aria-label="Primary">
+          <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary">
             {links.map((l) =>
               l.key === 'tools' ? (
                 <div
@@ -217,7 +217,7 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
             )}
           </nav>
 
-          <div className="hidden flex-shrink-0 items-center gap-3 lg:flex">
+          <div className="hidden flex-shrink-0 items-center gap-3 xl:flex">
             <LangSwitcher locale={locale} />
             <ThemeToggle />
             <a
@@ -232,7 +232,7 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
 
           {/* Mobile menu button */}
           <button
-            className="lg:hidden inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-md border border-primary-200 text-primary-700 hover:bg-primary-50 active:bg-primary-100 dark:border-primary-700 dark:text-primary-200 dark:hover:bg-primary-800"
+            className="xl:hidden inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-md border border-primary-200 text-primary-700 hover:bg-primary-50 active:bg-primary-100 dark:border-primary-700 dark:text-primary-200 dark:hover:bg-primary-800"
             aria-label={open ? t.nav.menuClose : t.nav.menuOpen}
             aria-expanded={open}
             aria-controls="mobile-menu"

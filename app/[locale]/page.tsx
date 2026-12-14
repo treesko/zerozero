@@ -1,6 +1,7 @@
 import { pageAlternates } from '@/lib/alternates'
 import type { Locale } from '@/lib/site'
 import { NavBar } from '@/components/NavBar'
+import { OfferBanner } from '@/components/OfferBanner'
 import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
 import { Button } from '@/components/Button'
@@ -44,6 +45,7 @@ export default async function Page({ params }: { params: Promise<Props['params']
   const t = getDictionary(locale)
   return (
     <main id="home">
+      <OfferBanner locale={locale} now={Date.now()} />
       <NavBar locale={locale} t={t} />
 
       {/* Hero */}

@@ -1,12 +1,13 @@
 import { dictionary as en } from './en'
+import { YEAR_END_SLUG, YEAR_END_ARTICLE } from '../seoTexts'
 
 export function dictionary(): ReturnType<typeof en> {
   const base = en()
   return {
     ...base,
     slogan: 'Hassasiyet. Netlik. Güven.',
-    metaTitle: 'ZEROZERO ACCOUNTING | Priştine’de Muhasebe, Vergi ve Mali Bilirkişilik',
-    metaDescription: 'Priştine’de ZEROZERO ACCOUNTING: muhasebe, ATK ile vergi beyannameleri, bordro, şirket kaydı, denetim ve mali bilirkişilik. Sertifikalı muhasebeci.',
+    metaTitle: "Kosova'da Muhasebe Hizmetleri | ZEROZERO ACCOUNTING",
+    metaDescription: "Priştine'de sertifikalı muhasebeci: Kosova'daki şirketler için muhasebe, vergi beyannameleri, bordro ve mali tablolar. Bize ulaşın.",
     metaKeywords: [
       'Kosova muhasebe', 'Priştine muhasebeci', 'defter tutma Kosova',
       'vergi beyannameleri Kosova', 'ATK', 'KDV Kosova', 'bordro Kosova',
@@ -136,6 +137,13 @@ export function dictionary(): ReturnType<typeof en> {
         deadlines: { title: 'Vergi Takvimi', desc: 'Her ay için beyanname son tarihleri.' },
       },
     },
+    // The year-end article has Turkish text; the other two articles are still English.
+    resourcesData: base.resourcesData.map((r) => r.slug !== YEAR_END_SLUG ? r : {
+      ...r,
+      title: YEAR_END_ARTICLE.tr.h1,
+      excerpt: YEAR_END_ARTICLE.tr.description,
+      content: [YEAR_END_ARTICLE.tr.intro, ...YEAR_END_ARTICLE.tr.steps.map((s) => `${s.title}. ${s.text}`), YEAR_END_ARTICLE.tr.outro].join(' '),
+    }),
     contact: {
       title: 'Rakamlarınızı Konuşalım',
       intro: 'İşletmenizden kısaca bahsedin, ücretsiz danışmanlık için sizinle iletişime geçelim.',

@@ -3,8 +3,8 @@ export function dictionary() {
     brand: 'ZEROZERO ACCOUNTING',
     legalName: 'ZEROZERO ACCOUNTING L.L.C.',
     slogan: 'Saktësi. Qartësi. Besim.',
-    metaTitle: 'ZEROZERO ACCOUNTING | Kontabilitet, Tatime dhe Ekspertiza Financiare në Prishtinë',
-    metaDescription: 'ZEROZERO ACCOUNTING në Prishtinë: kontabilitet, deklarime në ATK, paga, hapje biznesi, auditim dhe ekspertiza financiare. Kontabilist i certifikuar.',
+    metaTitle: 'Kontabilist në Kosovë | ZEROZERO ACCOUNTING',
+    metaDescription: 'Kontabilist i certifikuar në Prishtinë për biznese në Kosovë: kontabilitet, deklarime tatimore, paga dhe pasqyra financiare. Na kontaktoni.',
     metaKeywords: [
       'kontabilitet', 'kontabilist Prishtinë', 'kontabilist Kosovë',
       'mbajtje e librave', 'deklarime tatimore', 'ATK', 'TVSH Kosovë',

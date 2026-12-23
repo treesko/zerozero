@@ -3,8 +3,8 @@ export function dictionary() {
     brand: 'ZEROZERO ACCOUNTING',
     legalName: 'ZEROZERO ACCOUNTING L.L.C.',
     slogan: 'Präzision. Klarheit. Vertrauen.',
-    metaTitle: 'ZEROZERO ACCOUNTING | Buchhaltung, Steuern und Finanzgutachten in Prishtina',
-    metaDescription: 'ZEROZERO ACCOUNTING in Prishtina: Buchhaltung, Steuererklärungen, Lohnabrechnung, Firmengründung, Prüfung und Finanzgutachten. Zertifizierter Buchhalter.',
+    metaTitle: 'Buchhalter im Kosovo | ZEROZERO ACCOUNTING',
+    metaDescription: 'Zertifizierter Buchhalter in Prishtina für Unternehmen im Kosovo: Buchhaltung, Steuererklärungen, Lohnabrechnung und Jahresabschluss.',
     metaKeywords: [
       'Buchhaltung Kosovo', 'Buchhalter Prishtina', 'Steuererklärung Kosovo',
       'ATK', 'MwSt Kosovo', 'Lohnabrechnung Kosovo', 'Firmengründung Kosovo',

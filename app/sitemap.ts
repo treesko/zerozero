@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: Page[] = [
     { path: () => '', changeFrequency: 'weekly', priority: 1 },
     { path: () => '/business-setup', changeFrequency: 'monthly', priority: 0.9 },
+    { path: () => '/faq', changeFrequency: 'monthly', priority: 0.8 },
     { path: () => '/team', changeFrequency: 'monthly', priority: 0.7 },
     { path: () => '/kalkulatori', changeFrequency: 'monthly', priority: 0.8, noTurkish: true },
     { path: () => '/tvsh', changeFrequency: 'monthly', priority: 0.8, noTurkish: true },

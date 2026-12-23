@@ -1,4 +1,5 @@
 import { BUSINESS_SETUP } from '@/lib/businessSetup'
+import { FAQ_PAGE } from '@/lib/faqPage'
 import type { Locale } from '@/lib/site'
 import React from 'react'
 import Image from 'next/image'
@@ -38,6 +39,7 @@ export function Footer({ locale, t, logoAlt }: { locale: Locale, t: Dict, logoAl
               <a href={`${base}#about`} className={linkClass}>{t.nav.about}</a>
               <a href={`${base}/resources`} className={linkClass}>{t.nav.resources}</a>
               <a href={`${base}#faq`} className={linkClass}>{t.nav.faq}</a>
+              <a href={`${base}/faq`} className={linkClass}>{FAQ_PAGE[locale].navLabel}</a>
               <a href={`${base}#contact`} className={linkClass}>{t.nav.contact}</a>
             </nav>
           </div>

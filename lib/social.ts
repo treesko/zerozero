@@ -3,8 +3,9 @@ import type { Metadata } from 'next'
 import { getDictionary } from './i18n'
 import { SITE, type Locale } from './site'
 import { BUSINESS_SETUP } from './businessSetup'
+import { FAQ_PAGE } from './faqPage'
 
-export const OG_PAGES = ['home', 'kalkulatori', 'tvsh', 'afatet', 'team', 'resources', 'article', 'privacy', 'business'] as const
+export const OG_PAGES = ['home', 'kalkulatori', 'tvsh', 'afatet', 'team', 'resources', 'article', 'privacy', 'business', 'faq'] as const
 export type OgPage = (typeof OG_PAGES)[number]
 
 const OG_LOCALE: Record<Locale, string> = { sq: 'sq_AL', en: 'en_US', de: 'de_DE', tr: 'tr_TR' }
@@ -18,6 +19,7 @@ const KICKER: Record<OgPage, Record<Locale, string>> = {
   resources: { sq: 'Udhëzime praktike', en: 'Practical guidance', de: 'Praktische Hinweise', tr: 'Pratik rehberler' },
   article: { sq: 'Artikull', en: 'Article', de: 'Artikel', tr: 'Makale' },
   privacy: { sq: 'Të dhënat tuaja', en: 'Your data', de: 'Ihre Daten', tr: 'Verileriniz' },
+  faq: { sq: 'Pyetje e përgjigje', en: 'Questions and answers', de: 'Fragen und Antworten', tr: 'Sorular ve cevaplar' },
   business: { sq: 'Hapje biznesi në Kosovë', en: 'Business setup in Kosovo', de: 'Firmengründung im Kosovo', tr: "Kosova'da şirket kuruluşu" },
 }
 
@@ -37,6 +39,7 @@ export function ogText(locale: Locale, page: OgPage, slug?: string): { title: st
     article: article?.title ?? '',
     privacy: t.privacy.title,
     business: BUSINESS_SETUP[locale].h1,
+    faq: FAQ_PAGE[locale].h1,
   }
   return { title: title[page], kicker: KICKER[page][locale] }
 }

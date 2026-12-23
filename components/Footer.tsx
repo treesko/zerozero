@@ -6,7 +6,7 @@ import { SITE, DEADLINES_SLUG } from '@/lib/site'
 
 type Dict = any
 
-export function Footer({ locale, t }: { locale: Locale, t: Dict }) {
+export function Footer({ locale, t, logoAlt }: { locale: Locale, t: Dict, logoAlt?: string }) {
   const year = new Date().getFullYear()
   const base = `/${locale}`
   const linkClass = 'hover:text-primary dark:hover:text-white'
@@ -16,8 +16,8 @@ export function Footer({ locale, t }: { locale: Locale, t: Dict }) {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <a href={base} className="inline-block">
-              <Image src="/images/logo.svg" alt={t.brand} width={140} height={30} className="h-7 w-auto dark:hidden" />
-              <Image src="/images/logo-white.svg" alt={t.brand} width={140} height={30} className="hidden h-7 w-auto dark:block" />
+              <Image src="/images/logo.svg" alt={logoAlt ?? t.brand} width={140} height={30} className="h-7 w-auto dark:hidden" />
+              <Image src="/images/logo-white.svg" alt={logoAlt ?? t.brand} width={140} height={30} className="hidden h-7 w-auto dark:block" />
             </a>
             <p className="text-sm text-primary-600 dark:text-primary-300">{t.slogan}</p>
             <div className="flex gap-3">

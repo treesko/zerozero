@@ -20,6 +20,7 @@ import { getDictionary } from '@/lib/i18n'
 import type { Metadata } from 'next'
 import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
+import { LOGO_ALT } from '@/lib/seoTexts'
 
 type Props = { params: { locale: Locale } }
 
@@ -46,7 +47,7 @@ export default async function Page({ params }: { params: Promise<Props['params']
   return (
     <main id="home">
       <OfferBanner locale={locale} now={Date.now()} />
-      <NavBar locale={locale} t={t} />
+      <NavBar locale={locale} t={t} logoAlt={LOGO_ALT[locale]} />
 
       {/* Hero */}
       <Section container className="pt-16">
@@ -190,7 +191,7 @@ export default async function Page({ params }: { params: Promise<Props['params']
         </div>
       </Section>
 
-      <Footer locale={locale} t={t} />
+      <Footer locale={locale} t={t} logoAlt={LOGO_ALT[locale]} />
       <CallButton label={t.nav.call} />
       <BackToTop />
       <RevealController />

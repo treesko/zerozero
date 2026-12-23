@@ -15,7 +15,7 @@ type Locale = 'en' | 'sq' | 'de' | 'tr'
 
 const SECTION_IDS = ['services', 'about', 'faq', 'contact']
 
-export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
+export function NavBar({ locale, t, logoAlt }: { locale: Locale, t: Dict, logoAlt?: string }) {
   const [open, setOpen] = useState(false)
   const [toolsOpen, setToolsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -85,8 +85,8 @@ export function NavBar({ locale, t }: { locale: Locale, t: Dict }) {
 
   const logo = (size: 'lg' | 'sm') => (
     <>
-      <Image src="/images/logo.svg" alt={t.brand} width={size === 'lg' ? 160 : 140} height={size === 'lg' ? 35 : 30} priority={size === 'lg'} className={cn(size === 'lg' ? 'h-8' : 'h-7', 'w-auto dark:hidden')} />
-      <Image src="/images/logo-white.svg" alt={t.brand} width={size === 'lg' ? 160 : 140} height={size === 'lg' ? 35 : 30} priority={size === 'lg'} className={cn(size === 'lg' ? 'h-8' : 'h-7', 'hidden w-auto dark:block')} />
+      <Image src="/images/logo.svg" alt={logoAlt ?? t.brand} width={size === 'lg' ? 160 : 140} height={size === 'lg' ? 35 : 30} priority={size === 'lg'} className={cn(size === 'lg' ? 'h-8' : 'h-7', 'w-auto dark:hidden')} />
+      <Image src="/images/logo-white.svg" alt={logoAlt ?? t.brand} width={size === 'lg' ? 160 : 140} height={size === 'lg' ? 35 : 30} priority={size === 'lg'} className={cn(size === 'lg' ? 'h-8' : 'h-7', 'hidden w-auto dark:block')} />
     </>
   )
 

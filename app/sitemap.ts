@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { locales, getDictionary } from '@/lib/i18n'
 import { SITE, DEADLINES_SLUG, type Locale } from '@/lib/site'
+import { ARTICLE_HAS_TR } from '@/lib/seoTexts'
 
 const BASE_URL = SITE.url
 
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: () => '/tvsh', changeFrequency: 'monthly', priority: 0.8, noTurkish: true },
     { path: (l) => `/${DEADLINES_SLUG[l]}`, changeFrequency: 'weekly', priority: 0.8 },
     { path: () => '/resources', changeFrequency: 'weekly', priority: 0.8, noTurkish: true },
-    ...resourceSlugs.map((slug): Page => ({ path: () => `/resources/${slug}`, changeFrequency: 'monthly', priority: 0.6, noTurkish: true })),
+    ...resourceSlugs.map((slug): Page => ({ path: () => `/resources/${slug}`, changeFrequency: 'monthly', priority: 0.6, noTurkish: !ARTICLE_HAS_TR.has(slug) })),
     { path: () => '/privacy', changeFrequency: 'yearly', priority: 0.3 },
   ]
 

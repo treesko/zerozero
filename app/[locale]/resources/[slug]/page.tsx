@@ -11,6 +11,7 @@ import { Section } from '@/components/Section'
 import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
 import { ARTICLE_DATES } from '@/lib/articleDates'
+import { YEAR_END_SLUG, YEAR_END_ARTICLE, ARTICLE_HAS_TR } from '@/lib/seoTexts'
 
 type Props = { params: { locale: Locale, slug: string } }
 
@@ -29,11 +30,14 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
   const t = getDictionary(locale)
   const article = t.resourcesData.find((r: any) => r.slug === slug)
   if (!article) return { title: { absolute: `${t.resources.title} | ${t.brand}` } }
+  const seo = slug === YEAR_END_SLUG ? YEAR_END_ARTICLE[locale] : undefined
+  const title = seo?.title ?? `${article.title} | ${t.brand}`
+  const description = seo?.description ?? article.excerpt
   return {
-    title: { absolute: `${article.title} | ${t.brand}` },
-    description: article.excerpt,
-    ...pageSocial({ locale, path: `/resources/${slug}`, title: `${article.title} | ${t.brand}`, description: article.excerpt, page: 'article', slug }),
-    alternates: pageAlternates(locale, `/resources/${slug}`, { trFallback: true }),
+    title: { absolute: title },
+    description,
+    ...pageSocial({ locale, path: `/resources/${slug}`, title, description, page: 'article', slug }),
+    alternates: pageAlternates(locale, `/resources/${slug}`, { trFallback: !ARTICLE_HAS_TR.has(slug) }),
   }
 }
 
@@ -42,6 +46,7 @@ export default async function ResourcePage({ params }: { params: Promise<Props['
   const t = getDictionary(locale)
   const article = t.resourcesData.find((r: any) => r.slug === slug)
   if (!article) notFound()
+  const seo = slug === YEAR_END_SLUG ? YEAR_END_ARTICLE[locale] : undefined
   return (
     <main>
       <BreadcrumbJsonLd items={[
@@ -50,8 +55,8 @@ export default async function ResourcePage({ params }: { params: Promise<Props['
         { name: article.title, url: `${BASE_URL}/${locale}/resources/${slug}` },
       ]} />
       <ArticleJsonLd
-        title={article.title}
-        description={article.excerpt}
+        title={seo?.h1 ?? article.title}
+        description={seo?.description ?? article.excerpt}
         url={`${BASE_URL}/${locale}/resources/${slug}`}
         datePublished={ARTICLE_DATES[slug].published}
         dateModified={ARTICLE_DATES[slug].modified}
@@ -60,9 +65,22 @@ export default async function ResourcePage({ params }: { params: Promise<Props['
       <Section>
         <div className="mx-auto max-w-3xl">
           <Link href={`/${locale}/resources`} className="text-sm font-medium text-primary dark:text-accent hover:underline">&larr; {t.resources.title}</Link>
-          <h1 className="mt-4 text-4xl font-extrabold text-primary dark:text-white">{article.title}</h1>
+          <h1 className="mt-4 text-4xl font-extrabold text-primary dark:text-white">{seo?.h1 ?? article.title}</h1>
           <div className="prose prose-slate mt-6 max-w-none dark:prose-invert">
-            <p>{article.content}</p>
+            {seo ? (
+              <>
+                <p>{seo.intro}</p>
+                {seo.steps.map((s, i) => (
+                  <section key={s.title}>
+                    <h2>{i + 1}. {s.title}</h2>
+                    <p>{s.text}</p>
+                  </section>
+                ))}
+                <p>{seo.outro}</p>
+              </>
+            ) : (
+              <p>{article.content}</p>
+            )}
           </div>
         </div>
       </Section>

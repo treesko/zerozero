@@ -3,8 +3,8 @@ export function dictionary() {
     brand: 'ZEROZERO ACCOUNTING',
     legalName: 'ZEROZERO ACCOUNTING L.L.C.',
     slogan: 'Precision. Clarity. Confidence.',
-    metaTitle: 'ZEROZERO ACCOUNTING | Accounting, Tax and Financial Expertise in Prishtina',
-    metaDescription: 'ZEROZERO ACCOUNTING in Prishtina: accounting, tax filings with TAK, payroll, business registration, audit and financial expertise. Certified accountant.',
+    metaTitle: 'Accountant in Kosovo | ZEROZERO ACCOUNTING',
+    metaDescription: 'Certified accountant in Prishtina for businesses in Kosovo: bookkeeping, tax returns, payroll and financial statements. Contact us today.',
     metaKeywords: [
       'accounting Kosovo', 'accountant Prishtina', 'bookkeeping Kosovo',
       'tax filings Kosovo', 'TAK', 'VAT Kosovo', 'payroll Kosovo',

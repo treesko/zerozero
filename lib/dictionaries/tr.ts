@@ -34,7 +34,7 @@ export function dictionary(): ReturnType<typeof en> {
     hero: {
       badge: 'Hassasiyet. Netlik. Güven.',
       title: 'Rakamları net kararlara dönüştüren muhasebe.',
-      subtitle: "Priştine'de Kosova'daki yabancı sermayeli şirketler için muhasebe: KDV (TVSH), bordro, vergi beyannameleri, şirket kaydı ve mali bilirkişilik. Size Türkçe, İngilizce ve Arnavutça hizmet veriyoruz.",
+      subtitle: "Priştine merkezli olarak Kosova'daki yabancı sermayeli şirketler için muhasebe: KDV (TVSH), bordro, vergi beyannameleri, şirket kaydı ve mali bilirkişilik. Size Türkçe, İngilizce ve Arnavutça hizmet veriyoruz.",
       primaryCta: 'Ücretsiz Danışmanlık Randevusu Al',
       servicesCta: 'Hizmetlerimizi Görün',
       secondaryCta: 'Benim Hakkımda Daha Fazla Bilgi',

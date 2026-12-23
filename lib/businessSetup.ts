@@ -78,7 +78,7 @@ export const BUSINESS_SETUP: Record<Locale, BusinessSetupCopy> = {
   },
   en: {
     navLabel: 'Business Setup',
-    metaTitle: 'Foreign-Owned Company Setup in Kosovo | ZEROZERO ACCOUNTING',
+    metaTitle: 'Foreign-Owned Company Setup in Kosovo | ZEROZERO',
     metaDescription:
       'Register and run a company with foreign owners in Kosovo: business registration, accounting, VAT, payroll and tax declarations in English, Turkish and Albanian.',
     keywords: ['company registration Kosovo', 'start a business in Kosovo', 'KBRA registration', 'foreign investors Kosovo', 'accounting Prishtina'],
@@ -127,7 +127,7 @@ export const BUSINESS_SETUP: Record<Locale, BusinessSetupCopy> = {
   },
   tr: {
     navLabel: 'Şirket Kuruluşu',
-    metaTitle: "Kosova'da Yabancı Sermayeli Şirket Kuruluşu | ZEROZERO ACCOUNTING",
+    metaTitle: "Kosova'da Yabancı Sermayeli Şirket Kuruluşu | ZEROZERO",
     metaDescription:
       "Kosova'da yabancı sermayeli şirketinizi kurun ve yönetin: şirket kaydı, muhasebe, KDV (TVSH), bordro ve vergi beyannameleri. Türkçe, İngilizce ve Arnavutça.",
     keywords: ["Kosova'da şirket kuruluşu", "Kosova'da şirket kurmak", 'ARBK şirket kaydı', "Kosova'da yabancı yatırımcı", 'Priştine muhasebe'],

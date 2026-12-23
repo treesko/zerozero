@@ -3,8 +3,8 @@ export function dictionary() {
     brand: 'ZEROZERO ACCOUNTING',
     legalName: 'ZEROZERO ACCOUNTING L.L.C.',
     slogan: 'Precision. Clarity. Confidence.',
-    metaTitle: 'Accounting for Foreign Owners in Kosovo | ZEROZERO ACCOUNTING',
-    metaDescription: 'Accounting for companies with foreign owners in Kosovo: VAT, payroll, tax declarations and business registration. We work in English, Turkish and Albanian.',
+    metaTitle: 'Accountant in Pristina for Foreign Companies | ZEROZERO',
+    metaDescription: 'Accountant in Pristina for foreign-owned companies in Kosovo: VAT, payroll, tax declarations and business registration. English, Turkish and Albanian.',
     metaKeywords: [
       'accounting Kosovo', 'accountant Prishtina', 'bookkeeping Kosovo',
       'tax filings Kosovo', 'TAK', 'VAT Kosovo', 'payroll Kosovo',
@@ -31,7 +31,7 @@ export function dictionary() {
     hero: {
       badge: 'Precision. Clarity. Confidence.',
       title: 'Accounting that turns numbers into clear decisions.',
-      subtitle: 'Accounting for companies with foreign owners in Kosovo: VAT, payroll, tax declarations and business registration. We work with you in English, Turkish and Albanian.',
+      subtitle: 'Accountant in Pristina for companies with foreign owners in Kosovo: accounting, VAT, payroll, tax declarations, business registration and financial expertise. We work with you in English, Turkish and Albanian.',
       primaryCta: 'Book a Free Consultation',
       servicesCta: 'See Our Services',
       secondaryCta: 'Learn More About Me',

@@ -78,13 +78,13 @@ export const BUSINESS_SETUP: Record<Locale, BusinessSetupCopy> = {
   },
   en: {
     navLabel: 'Business Setup',
-    metaTitle: 'Company Registration in Kosovo | ZEROZERO ACCOUNTING',
+    metaTitle: 'Foreign-Owned Company Setup in Kosovo | ZEROZERO ACCOUNTING',
     metaDescription:
-      'Open and run your business in Kosovo with one partner. Company registration, accounting, tax and payroll in English, Turkish and Albanian.',
+      'Register and run a company with foreign owners in Kosovo: business registration, accounting, VAT, payroll and tax declarations in English, Turkish and Albanian.',
     keywords: ['company registration Kosovo', 'start a business in Kosovo', 'KBRA registration', 'foreign investors Kosovo', 'accounting Prishtina'],
     h1: 'Start Your Business in Kosovo with Confidence',
     subtitle:
-      'Company registration, accounting, tax and payroll in one place. We manage the process, so you can focus on your business.',
+      'Business registration, accounting, VAT, payroll and tax declarations for companies with foreign owners in Kosovo. We work in English, Turkish and Albanian and manage the process, so you can focus on your business.',
     doTitle: 'What we do',
     doItems: [
       'Company registration with the Kosovo Business Registration Agency (KBRA)',
@@ -127,13 +127,13 @@ export const BUSINESS_SETUP: Record<Locale, BusinessSetupCopy> = {
   },
   tr: {
     navLabel: 'Şirket Kuruluşu',
-    metaTitle: "Kosova'da Şirket Kuruluşu | ZEROZERO ACCOUNTING",
+    metaTitle: "Kosova'da Yabancı Sermayeli Şirket Kuruluşu | ZEROZERO ACCOUNTING",
     metaDescription:
-      "Kosova'da işinizi tek bir ortakla kurun ve yönetin. Şirket kuruluşu, muhasebe, vergi ve bordro hizmetleri Türkçe, İngilizce ve Arnavutça.",
+      "Kosova'da yabancı sermayeli şirketinizi kurun ve yönetin: şirket kaydı, muhasebe, KDV (TVSH), bordro ve vergi beyannameleri. Türkçe, İngilizce ve Arnavutça.",
     keywords: ["Kosova'da şirket kuruluşu", "Kosova'da şirket kurmak", 'ARBK şirket kaydı', "Kosova'da yabancı yatırımcı", 'Priştine muhasebe'],
     h1: "Kosova'da İşinizi Güvenle Kurun",
     subtitle:
-      'Şirket kuruluşu, muhasebe, vergi ve bordro hizmetleri tek noktada. Süreci biz yönetiyoruz, siz işinize odaklanın.',
+      "Kosova'da yabancı sermayeli şirketler için şirket kaydı, muhasebe, KDV (TVSH), bordro ve vergi beyannameleri. Türkçe, İngilizce ve Arnavutça çalışıyor, süreci biz yönetiyoruz, siz işinize odaklanın.",
     doTitle: 'Hizmetlerimiz',
     doItems: [
       'Kosova İşletme Kayıt Ajansı (ARBK) nezdinde şirket kuruluşu',

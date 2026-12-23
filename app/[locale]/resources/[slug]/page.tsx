@@ -76,7 +76,13 @@ export default async function ResourcePage({ params }: { params: Promise<Props['
                     <p>{s.text}</p>
                   </section>
                 ))}
-                <p>{seo.outro}</p>
+                <p>
+                  {seo.outro.split(/(\+383 49 140 450|info@zerozero-ks\.com)/).map((part, i) =>
+                    part === '+383 49 140 450' ? <a key={i} href="tel:+38349140450">{part}</a>
+                    : part === 'info@zerozero-ks.com' ? <a key={i} href="mailto:info@zerozero-ks.com">{part}</a>
+                    : part
+                  )}
+                </p>
               </>
             ) : (
               <p>{article.content}</p>

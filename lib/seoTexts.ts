@@ -34,7 +34,7 @@ export const YEAR_END_ARTICLE: Record<Locale, YearEndArticle> = {
       { title: 'Shikoni mjetet themelore', text: 'Mblidhni faturat e blerjeve gjatë vitit dhe kontrolloni llogaritjen e zhvlerësimit.' },
       { title: 'Planifikoni afatet', text: 'Deklarata vjetore tatimore dorëzohet deri më 31 mars të vitit pasues. Mos e lini përgatitjen për javën e fundit.' },
     ],
-    outro: 'Keni nevojë për ndihmë me mbylljen e vitit? Na kontaktoni: 049 140 450, info@zerozero-ks.com.',
+    outro: 'Keni nevojë për ndihmë me mbylljen e vitit? Na kontaktoni: +383 49 140 450, info@zerozero-ks.com.',
   },
   en: {
     title: 'How to Prepare for Year-End Taxes in Kosovo | ZEROZERO ACCOUNTING',

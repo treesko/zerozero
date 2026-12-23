@@ -34,6 +34,8 @@ export const metadata: Metadata = {
     'pagat Kosovë', 'hapje biznesi', 'auditim', 'ekspertiza financiare',
     'ZEROZERO ACCOUNTING',
   ],
+  // Bing Webmaster Tools site verification
+  other: { 'msvalidate.01': '89F577E49CD1839751CE2C0B661CA1D7' },
   authors: [{ name: 'ZEROZERO ACCOUNTING' }],
   creator: 'ZEROZERO ACCOUNTING',
   publisher: 'ZEROZERO ACCOUNTING L.L.C.',

@@ -6,8 +6,8 @@ export function dictionary(): ReturnType<typeof en> {
   return {
     ...base,
     slogan: 'Hassasiyet. Netlik. Güven.',
-    metaTitle: "Kosova'da Muhasebe Hizmetleri | ZEROZERO ACCOUNTING",
-    metaDescription: "Priştine'de sertifikalı muhasebeci: Kosova'daki şirketler için muhasebe, vergi beyannameleri, bordro ve mali tablolar. Bize ulaşın.",
+    metaTitle: "Priştine'de Yabancı Şirketlere Muhasebe | ZEROZERO",
+    metaDescription: "Priştine'de yabancı sermayeli şirketler için muhasebeci: KDV (TVSH), bordro, vergi beyannameleri ve şirket kaydı. Türkçe, İngilizce ve Arnavutça hizmet.",
     metaKeywords: [
       'Kosova muhasebe', 'Priştine muhasebeci', 'defter tutma Kosova',
       'vergi beyannameleri Kosova', 'ATK', 'KDV Kosova', 'bordro Kosova',
@@ -34,7 +34,7 @@ export function dictionary(): ReturnType<typeof en> {
     hero: {
       badge: 'Hassasiyet. Netlik. Güven.',
       title: 'Rakamları net kararlara dönüştüren muhasebe.',
-      subtitle: 'Muhasebe, vergi beyannameleri ve mali bilirkişilik. Düzenli defterler, zamanında verilen beyannameler ve anlayacağınız rakamlar.',
+      subtitle: "Priştine merkezli olarak Kosova'daki yabancı sermayeli şirketler için muhasebe: KDV (TVSH), bordro, vergi beyannameleri, şirket kaydı ve mali bilirkişilik. Size Türkçe, İngilizce ve Arnavutça hizmet veriyoruz.",
       primaryCta: 'Ücretsiz Danışmanlık Randevusu Al',
       servicesCta: 'Hizmetlerimizi Görün',
       secondaryCta: 'Benim Hakkımda Daha Fazla Bilgi',

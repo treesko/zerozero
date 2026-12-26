@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg">
+<title>Hafiz Bajraktari, ZEROZERO ACCOUNTING</title>
+<style>
+@import url(https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap);
+body{margin:0;background:#eef1f7;color:#050032;font-family:Poppins,Arial,sans-serif}
+main{max-width:460px;margin:0 auto;padding:20px 16px 32px}
+img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 8px 24px rgba(5,0,50,.14)}
+ul{list-style:none;margin:20px 0 0;padding:0 16px;background:#fff;border-radius:12px}
+li{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e3e7f0}
+li:last-child{border:0}
+.k{grid-column:1/-1;font-size:12px;color:#185b9e;font-weight:700}
+a,li span{color:#050032;text-decoration:none;font-weight:500;font-size:15px;overflow-wrap:anywhere}
+li .k{font-size:12px;color:#185b9e}
+button{font:500 13px Poppins,Arial,sans-serif;background:#185b9e;color:#fff;border:0;border-radius:8px;min-height:36px;padding:0 12px}
+</style>
+</head>
+<body>
+<main>
+<img src="/images/hafiz-vizitkarta.png" alt="Vizitkarta: Hafiz Bajraktari, CEO, Kontabilist i Certifikuar, Ekspert Gjyqësor Financiar, ZEROZERO ACCOUNTING">
+<a href="/hafiz.vcf" style="display:block;margin-top:16px;padding:14px;border-radius:10px;background:#050032;color:#fff;text-align:center;font-weight:700">Ruaj kontaktin</a>
+<ul><li><span class="k">Telefoni</span><a href="tel:+38349140450">+383 49 140 450</a><button type="button" data-c="+383 49 140 450">Kopjo</button></li><li><span class="k">Emaili</span><a href="mailto:info@zerozero-ks.com">info@zerozero-ks.com</a><button type="button" data-c="info@zerozero-ks.com">Kopjo</button></li><li><span class="k">Web</span><a href="https://www.zerozero-ks.com">www.zerozero-ks.com</a><button type="button" data-c="www.zerozero-ks.com">Kopjo</button></li><li><span class="k">Adresa</span><span>Rruga Egnatia, Ulpianë, Prishtinë</span><button type="button" data-c="Rruga Egnatia, Ulpianë, Prishtinë">Kopjo</button></li></ul>
+</main>
+<script>
+document.querySelectorAll('button[data-c]').forEach(e=>e.addEventListener('click',()=>{
+  navigator.clipboard.writeText(e.dataset.c).then(()=>{e.textContent='U kopjua';setTimeout(()=>e.textContent='Kopjo',1500)}).catch(()=>{e.textContent='Mbaje shtypur';});
+}));
+</script>
+</body>
+</html>

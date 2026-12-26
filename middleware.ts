@@ -18,6 +18,11 @@ export function middleware(request: NextRequest) {
     return
   }
 
+  // Digital business card (QR code): serve public/hafiz.html without a locale prefix
+  if (pathname === '/hafiz') {
+    return NextResponse.rewrite(new URL('/hafiz.html', request.url))
+  }
+
   // If path already has a locale, continue
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))
   if (hasLocale) {

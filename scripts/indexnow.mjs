@@ -1,7 +1,7 @@
 // Tells IndexNow (Bing, Yandex and others; not Google) which pages changed.
 // It reads the live sitemap, compares each page's title, description and visible text with the
 // previous run (state file) and sends only new, changed or removed pages.
-// Runs from .github/workflows/indexnow.yml after a production deployment.
+// Runs from .github/workflows/indexnow.yml after main is published.
 //   node scripts/indexnow.mjs --dry-run   shows what would be sent and sends nothing
 //   node scripts/indexnow.mjs --all       sends every page in the sitemap
 import { createHash } from 'node:crypto'

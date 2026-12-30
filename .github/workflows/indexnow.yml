@@ -1,9 +1,11 @@
 name: IndexNow
 
-# Vercel reports every deployment to GitHub. Only a finished Production deployment
-# notifies the search engines; previews are skipped.
+# Runs when main changes, waits until Vercel has finished that Production deployment and then
+# notifies the search engines. Previews are skipped. (The deployment_status event cannot be
+# used: GitHub does not let it save the page fingerprints in the cache.)
 on:
-  deployment_status:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -14,19 +16,34 @@ on:
 
 permissions:
   contents: read
+  deployments: read
 
 concurrency:
   group: indexnow
 
 jobs:
   submit:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.deployment_status.state == 'success' &&
-       github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
+      - name: Wait for the Production deployment
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/deployments?sha=$GITHUB_SHA&environment=Production" --jq '.[0].id // empty')
+            state=""
+            if [ -n "$id" ]; then state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state // empty'); fi
+            echo "deployment ${id:-none}: ${state:-waiting}"
+            case "$state" in
+              success) exit 0 ;;
+              failure|error) exit 1 ;;
+            esac
+            sleep 15
+          done
+          exit 1
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4

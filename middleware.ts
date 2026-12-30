@@ -23,6 +23,11 @@ export function middleware(request: NextRequest) {
     return NextResponse.rewrite(new URL('/hafiz.html', request.url))
   }
 
+  // ZEROZERO Libri presentation for clients: serve public/libriprezentim.html without a locale prefix
+  if (pathname === '/libriprezentim') {
+    return NextResponse.rewrite(new URL('/libriprezentim.html', request.url))
+  }
+
   // If path already has a locale, continue
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))
   if (hasLocale) {

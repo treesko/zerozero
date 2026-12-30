@@ -1,0 +1,51 @@
+name: IndexNow
+
+# Vercel reports every deployment to GitHub. Only a finished Production deployment
+# notifies the search engines; previews are skipped.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'What to do'
+        type: choice
+        default: dry-run
+        options: [dry-run, changed, all]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Page fingerprints from the previous run. If they are missing, all pages are sent once.
+      - uses: actions/cache@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-
+
+      - name: Notify IndexNow
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          case "$MODE" in
+            dry-run) node scripts/indexnow.mjs --dry-run ;;
+            all) node scripts/indexnow.mjs --all ;;
+            *) node scripts/indexnow.mjs ;;
+          esac

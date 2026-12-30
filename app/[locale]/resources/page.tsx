@@ -9,6 +9,7 @@ import { Footer } from '@/components/Footer'
 import { Section } from '@/components/Section'
 import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
+import { RESOURCES_DESCRIPTION } from '@/lib/seoTexts'
 
 type Props = { params: { locale: Locale } }
 
@@ -17,10 +18,11 @@ const BASE_URL = SITE.url
 export async function generateMetadata({ params }: { params: Promise<Props['params']> }): Promise<Metadata> {
   const { locale } = await params
   const t = getDictionary(locale)
+  const description = RESOURCES_DESCRIPTION[locale] ?? t.resources.intro
   return {
     title: { absolute: `${t.resources.title} | ${t.brand}` },
-    description: t.resources.intro,
-    ...pageSocial({ locale, path: '/resources', title: `${t.resources.title} | ${t.brand}`, description: t.resources.intro, page: 'resources' }),
+    description,
+    ...pageSocial({ locale, path: '/resources', title: `${t.resources.title} | ${t.brand}`, description, page: 'resources' }),
     alternates: pageAlternates(locale, '/resources', { trFallback: true }),
   }
 }

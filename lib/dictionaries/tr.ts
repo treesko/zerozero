@@ -141,7 +141,7 @@ export function dictionary(): ReturnType<typeof en> {
     resourcesData: base.resourcesData.map((r) => r.slug !== YEAR_END_SLUG ? r : {
       ...r,
       title: YEAR_END_ARTICLE.tr.h1,
-      excerpt: YEAR_END_ARTICLE.tr.description,
+      excerpt: "Kosova'daki işletmeler için kontrol listesi: hesap mutabakatı, stok sayımı, bordro, sabit kıymetler ve vergi yılı kapanış tarihleri.",
       content: [YEAR_END_ARTICLE.tr.intro, ...YEAR_END_ARTICLE.tr.steps.map((s) => `${s.title}. ${s.text}`), YEAR_END_ARTICLE.tr.outro].join(' '),
     }),
     contact: {

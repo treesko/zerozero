@@ -4,7 +4,7 @@ export function dictionary() {
     legalName: 'ZEROZERO ACCOUNTING L.L.C.',
     slogan: 'Präzision. Klarheit. Vertrauen.',
     metaTitle: 'Buchhalter im Kosovo | ZEROZERO ACCOUNTING',
-    metaDescription: 'Zertifizierter Buchhalter in Prishtina für Unternehmen im Kosovo: Buchhaltung, Steuererklärungen, Lohnabrechnung und Jahresabschluss.',
+    metaDescription: 'Zertifizierter Buchhalter in Prishtina für Unternehmen im Kosovo: Buchhaltung, Steuererklärungen, Lohnabrechnung und Jahresabschluss. Kontaktieren Sie uns.',
     metaKeywords: [
       'Buchhaltung Kosovo', 'Buchhalter Prishtina', 'Steuererklärung Kosovo',
       'ATK', 'MwSt Kosovo', 'Lohnabrechnung Kosovo', 'Firmengründung Kosovo',
@@ -180,7 +180,7 @@ export function dictionary() {
     },
     calculator: {
       metaTitle: 'Gehaltsrechner Kosovo: Brutto zu Netto | ZEROZERO ACCOUNTING',
-      metaDescription: 'Brutto zu Netto oder Netto zu Brutto im Kosovo berechnen. Kostenloser Rechner für Gehälter, Lohnsteuer und Rentenbeiträge.',
+      metaDescription: 'Brutto zu Netto oder Netto zu Brutto im Kosovo berechnen. Kostenloser Rechner für Lohnsteuer und Rentenbeiträge, mit Beispielen und ohne Registrierung.',
       metaKeywords: ['Gehaltsrechner Kosovo', 'Lohnrechner Kosovo', 'Bruttogehalt', 'Nettogehalt', 'Brutto Netto', 'Netto Brutto', 'Lohnsteuer Kosovo', 'Rentenbeitrag Kosovo'],
       h1: 'Gehaltsrechner Kosovo: Brutto zu Netto und Netto zu Brutto',
       intro: [
@@ -473,7 +473,7 @@ export function dictionary() {
       title: 'Lernen Sie Hafiz Bajraktari kennen',
       intro: 'Der Gründer von ZEROZERO ACCOUNTING und Ihr Partner für die Buchhaltung.',
       metaTitle: 'Hafiz Bajraktari, Zertifizierter Buchhalter | ZEROZERO ACCOUNTING',
-      metaDescription: 'Hafiz Bajraktari, Gründer und CEO von ZEROZERO ACCOUNTING in Prishtina: zertifizierter Buchhalter und gerichtlicher Finanzsachverständiger.',
+      metaDescription: 'Hafiz Bajraktari, Gründer und CEO von ZEROZERO ACCOUNTING in Prishtina, Kosovo: zertifizierter Buchhalter und gerichtlicher Finanzsachverständiger.',
       metaKeywords: ['Hafiz Bajraktari', 'ZEROZERO ACCOUNTING', 'zertifizierter Buchhalter Kosovo', 'Finanzsachverständiger Kosovo', 'Buchhalter Prishtina'],
       members: [
         {

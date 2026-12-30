@@ -24,7 +24,7 @@ export const LOGO_ALT: Record<Locale, string> = {
 export const YEAR_END_ARTICLE: Record<Locale, YearEndArticle> = {
   sq: {
     title: 'Përgatitja për tatimet e fundvitit në Kosovë | ZEROZERO ACCOUNTING',
-    description: 'Listë praktike për bizneset në Kosovë: barazimet, stoqet, pagat, mjetet themelore dhe afatet para mbylljes së vitit tatimor.',
+    description: 'Listë praktike për bizneset në Kosovë: barazimi i llogarive, stoqet, pagat, mjetet themelore dhe afatet që duhen kontrolluar para mbylljes së vitit tatimor.',
     h1: 'Si të përgatiteni për tatimet e fundvitit',
     intro: 'Mbyllja e vitit shkon më lehtë kur dokumentet janë në rregull para se të afrohen afatet. Kjo listë ju ndihmon të mos harroni hapat kryesorë.',
     steps: [
@@ -52,7 +52,7 @@ export const YEAR_END_ARTICLE: Record<Locale, YearEndArticle> = {
   },
   de: {
     title: 'Jahresabschluss und Steuern im Kosovo vorbereiten | ZEROZERO ACCOUNTING',
-    description: 'Checkliste für Unternehmen im Kosovo: Kontenabstimmung, Inventur, Löhne, Anlagevermögen und Fristen vor dem Abschluss des Steuerjahres.',
+    description: 'Praktische Checkliste für Unternehmen im Kosovo: Kontenabstimmung, Inventur, Löhne, Anlagevermögen und Fristen vor dem Abschluss des Steuerjahres.',
     h1: 'So bereiten Sie die Jahressteuer vor',
     intro: 'Der Jahresabschluss gelingt leichter, wenn die Unterlagen vor den Fristen geordnet sind. Diese Checkliste nennt die wichtigsten Schritte.',
     steps: [
@@ -66,7 +66,7 @@ export const YEAR_END_ARTICLE: Record<Locale, YearEndArticle> = {
   },
   tr: {
     title: "Kosova'da Yıl Sonu Vergilerine Hazırlık | ZEROZERO ACCOUNTING",
-    description: "Kosova'daki işletmeler için kontrol listesi: hesap mutabakatı, stok sayımı, bordro, sabit kıymetler ve vergi yılı kapanış tarihleri.",
+    description: "Kosova'daki işletmeler için pratik kontrol listesi: hesap mutabakatı, stok sayımı, bordro, sabit kıymetler ve vergi yılı kapanışından önceki son tarihler.",
     h1: 'Yıl sonu vergilerine nasıl hazırlanılır?',
     intro: 'Belgeler son tarihlerden önce düzenliyse yıl kapanışı daha kolay olur. Bu liste temel adımları özetler.',
     steps: [
@@ -82,3 +82,30 @@ export const YEAR_END_ARTICLE: Record<Locale, YearEndArticle> = {
 
 // Languages where the article has its own text (the others still show English).
 export const ARTICLE_HAS_TR = new Set([YEAR_END_SLUG])
+
+// Meta descriptions of the resources list and of the two short articles. The visible intro
+// and card texts in the dictionaries are too short for search results and stay as they are.
+export const RESOURCES_DESCRIPTION: Record<Locale, string> = {
+  sq: 'Udhëzime praktike nga ZEROZERO ACCOUNTING për bizneset në Kosovë: gabimet e shpeshta në kontabilitet, tatimet e fundvitit dhe leximi i pasqyrave financiare.',
+  en: 'Practical guides from ZEROZERO ACCOUNTING for businesses in Kosovo: common accounting mistakes, year-end tax preparation and reading financial statements.',
+  de: 'Praktische Hinweise von ZEROZERO ACCOUNTING für Unternehmen im Kosovo: häufige Buchhaltungsfehler, Vorbereitung der Jahressteuer und Finanzberichte lesen.',
+  tr: "ZEROZERO ACCOUNTING'den Kosova'daki işletmeler için pratik bilgiler: sık yapılan muhasebe hataları, yıl sonu vergi hazırlığı ve mali tabloları okuma.",
+}
+
+// Turkish uses the English text because these two articles are still in English there.
+const MISTAKES_EN = 'Five common accounting mistakes small businesses make: mixed expenses, skipped reconciliations, late invoicing, no cash flow forecast, undocumented processes.'
+const STATEMENTS_EN = 'What the income statement, balance sheet and cash flow statement show about your business, and how to read the numbers like an owner, not just an accountant.'
+export const ARTICLE_DESCRIPTION: Record<string, Record<Locale, string>> = {
+  '5-accounting-mistakes-small-businesses-make': {
+    sq: "Pesë gabime të shpeshta në kontabilitet: shpenzime personale të përziera me biznesin, mungesa e pajtimeve mujore, vonesa në faturim dhe si t'i shmangni ato.",
+    en: MISTAKES_EN,
+    de: 'Fünf häufige Buchhaltungsfehler: private und geschäftliche Ausgaben mischen, Abstimmungen auslassen, Rechnungen spät stellen, und wie Sie sie vermeiden.',
+    tr: MISTAKES_EN,
+  },
+  'what-your-financial-statements-are-really-telling-you': {
+    sq: "Çfarë tregojnë pasqyra e të ardhurave, bilanci dhe fluksi i parasë për biznesin tuaj dhe si t'i lexoni numrat si drejtues, jo vetëm si kontabilist.",
+    en: STATEMENTS_EN,
+    de: 'Was Gewinn- und Verlustrechnung, Bilanz und Cashflow über Ihr Unternehmen zeigen und wie Sie die Zahlen wie ein Unternehmer lesen, nicht nur buchhalterisch.',
+    tr: STATEMENTS_EN,
+  },
+}

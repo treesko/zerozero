@@ -30,7 +30,7 @@ export const FAQ_PAGE: Record<Locale, FaqPageCopy> = {
   en: {
     navLabel: 'Questions and answers',
     metaTitle: 'Questions and Answers About Accounting in Kosovo | ZEROZERO ACCOUNTING',
-    metaDescription: 'Answers on accountant fees, how a foreigner can open a business, VAT registration, declarations and online bookkeeping in Kosovo.',
+    metaDescription: 'Answers on accountant fees, how a foreigner can open a business, when VAT registration is required, which declarations apply and online bookkeeping in Kosovo.',
     h1: 'Questions and answers about accounting in Kosovo',
     contactLabel: 'Contact',
     faq: [
@@ -45,7 +45,7 @@ export const FAQ_PAGE: Record<Locale, FaqPageCopy> = {
   de: {
     navLabel: 'Fragen und Antworten',
     metaTitle: 'Fragen und Antworten zur Buchhaltung im Kosovo | ZEROZERO ACCOUNTING',
-    metaDescription: 'Antworten zu Buchhalterkosten, Firmengründung durch Ausländer, Mehrwertsteuerregistrierung, Meldungen und Online-Buchhaltung im Kosovo.',
+    metaDescription: 'Antworten zu Buchhalterkosten, Firmengründung durch Ausländer, Mehrwertsteuerregistrierung, Meldungen neuer Unternehmen und Online-Buchhaltung im Kosovo.',
     h1: 'Fragen und Antworten zur Buchhaltung im Kosovo',
     contactLabel: 'Kontakt',
     faq: [
@@ -59,7 +59,7 @@ export const FAQ_PAGE: Record<Locale, FaqPageCopy> = {
   tr: {
     navLabel: 'Sorular ve cevaplar',
     metaTitle: "Kosova'da Muhasebe Hakkında Sorular ve Cevaplar | ZEROZERO ACCOUNTING",
-    metaDescription: "Kosova'da muhasebeci ücreti, yabancıların şirket kurması, KDV kaydı, beyannameler ve online muhasebe hakkında cevaplar.",
+    metaDescription: "Kosova'da muhasebeci ücreti, yabancıların şirket kurması, zorunlu KDV kaydı, yeni işletmelerin beyannameleri ve online muhasebe hakkında cevaplar.",
     h1: "Kosova'da muhasebe hakkında sorular ve cevaplar",
     contactLabel: 'İletişim',
     faq: [

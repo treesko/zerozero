@@ -11,7 +11,7 @@ import { Section } from '@/components/Section'
 import { SITE } from '@/lib/site'
 import { pageSocial } from '@/lib/social'
 import { ARTICLE_DATES } from '@/lib/articleDates'
-import { YEAR_END_SLUG, YEAR_END_ARTICLE, ARTICLE_HAS_TR } from '@/lib/seoTexts'
+import { YEAR_END_SLUG, YEAR_END_ARTICLE, ARTICLE_HAS_TR, ARTICLE_DESCRIPTION } from '@/lib/seoTexts'
 
 type Props = { params: { locale: Locale, slug: string } }
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<Props['para
   if (!article) return { title: { absolute: `${t.resources.title} | ${t.brand}` } }
   const seo = slug === YEAR_END_SLUG ? YEAR_END_ARTICLE[locale] : undefined
   const title = seo?.title ?? `${article.title} | ${t.brand}`
-  const description = seo?.description ?? article.excerpt
+  const description = seo?.description ?? ARTICLE_DESCRIPTION[slug]?.[locale] ?? article.excerpt
   return {
     title: { absolute: title },
     description,
@@ -56,7 +56,7 @@ export default async function ResourcePage({ params }: { params: Promise<Props['
       ]} />
       <ArticleJsonLd
         title={seo?.h1 ?? article.title}
-        description={seo?.description ?? article.excerpt}
+        description={seo?.description ?? ARTICLE_DESCRIPTION[slug]?.[locale] ?? article.excerpt}
         url={`${BASE_URL}/${locale}/resources/${slug}`}
         datePublished={ARTICLE_DATES[slug].published}
         dateModified={ARTICLE_DATES[slug].modified}

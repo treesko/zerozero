@@ -4,7 +4,7 @@ export function dictionary() {
     legalName: 'ZEROZERO ACCOUNTING L.L.C.',
     slogan: 'Saktësi. Qartësi. Besim.',
     metaTitle: 'Kontabilist në Kosovë | ZEROZERO ACCOUNTING',
-    metaDescription: 'Kontabilist i certifikuar në Prishtinë për biznese në Kosovë: kontabilitet, deklarime tatimore, paga dhe pasqyra financiare. Na kontaktoni.',
+    metaDescription: 'Kontabilist i certifikuar në Prishtinë për biznese në Kosovë: kontabilitet, deklarime tatimore në ATK, paga dhe pasqyra financiare. Na kontaktoni.',
     metaKeywords: [
       'kontabilitet', 'kontabilist Prishtinë', 'kontabilist Kosovë',
       'mbajtje e librave', 'deklarime tatimore', 'ATK', 'TVSH Kosovë',
@@ -187,7 +187,7 @@ export function dictionary() {
     },
     calculator: {
       metaTitle: 'Kalkulatori i Pagës në Kosovë: Bruto në Neto | ZEROZERO ACCOUNTING',
-      metaDescription: 'Llogaritni pagën bruto në neto ose neto në bruto në Kosovë. Kalkulator falas për pagat, tatimin dhe kontributet pensionale.',
+      metaDescription: 'Llogaritni pagën bruto në neto ose neto në bruto në Kosovë. Kalkulator falas për tatimin në paga dhe kontributet pensionale, me shembuj dhe pa regjistrim.',
       metaKeywords: ['kalkulator i pagës', 'kalkulator i pagave', 'paga bruto', 'paga neto', 'bruto në neto', 'neto në bruto', 'llogaritja e pagës në Kosovë', 'tatimi në paga', 'kontributet pensionale', 'paga në Kosovë', 'kalkulator bruto neto'],
       h1: 'Kalkulatori i Pagës në Kosovë: Bruto në Neto dhe Neto në Bruto',
       intro: [
@@ -287,7 +287,7 @@ export function dictionary() {
     },
     tvsh: {
       "metaTitle": "Kalkulatori i TVSH në Kosovë: 18% dhe 8% | ZEROZERO ACCOUNTING",
-      "metaDescription": "Llogaritni TVSH 18% ose 8% në Kosovë: nga shuma pa TVSH, nga totali me TVSH ose nga vetë shuma e TVSH. Falas, me shembuj dhe PDF.",
+      "metaDescription": "Llogaritni TVSH 18% ose 8% në Kosovë: nga shuma pa TVSH, nga totali me TVSH ose nga vetë shuma e TVSH. Falas, pa regjistrim, me shembuj dhe PDF.",
       "metaKeywords": [
         "kalkulatori i TVSH",
         "TVSH Kosovë",
@@ -482,7 +482,7 @@ export function dictionary() {
       title: 'Njihuni me Hafiz Bajraktarin',
       intro: 'Themeluesi i ZEROZERO ACCOUNTING dhe partneri juaj për kontabilitet.',
       metaTitle: 'Hafiz Bajraktari, Kontabilist i Certifikuar | ZEROZERO ACCOUNTING',
-      metaDescription: 'Hafiz Bajraktari, themelues dhe CEO i ZEROZERO ACCOUNTING në Prishtinë: kontabilist i certifikuar dhe ekspert gjyqësor financiar.',
+      metaDescription: 'Hafiz Bajraktari, themelues dhe CEO i ZEROZERO ACCOUNTING në Prishtinë: kontabilist i certifikuar dhe ekspert gjyqësor financiar. Punon direkt me klientët.',
       metaKeywords: ['Hafiz Bajraktari', 'ZEROZERO ACCOUNTING', 'kontabilist i certifikuar', 'ekspert gjyqësor financiar', 'kontabilist Prishtinë'],
       members: [
         {

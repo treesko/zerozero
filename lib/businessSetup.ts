@@ -31,7 +31,7 @@ export const BUSINESS_SETUP: Record<Locale, BusinessSetupCopy> = {
     navLabel: 'Hap Biznes',
     metaTitle: 'Hapja e Biznesit në Kosovë | ZEROZERO ACCOUNTING',
     metaDescription:
-      'Hapni dhe menaxhoni biznesin në Kosovë me një partner. Regjistrim biznesi, kontabilitet, tatime dhe paga në shqip, anglisht dhe turqisht.',
+      'Hapni dhe menaxhoni biznesin në Kosovë me një partner: regjistrim në ARBK, kontabilitet, tatime dhe paga. Punojmë në shqip, anglisht dhe turqisht.',
     keywords: ['hapje biznesi Kosovë', 'regjistrim biznesi ARBK', 'biznes për të huaj Kosovë', 'SH.P.K. Kosovë', 'kontabilitet Prishtinë'],
     h1: 'Hapni biznesin tuaj në Kosovë me besim',
     subtitle:

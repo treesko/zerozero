@@ -180,7 +180,7 @@ export function dictionary() {
     },
     calculator: {
       metaTitle: 'Kosovo Salary Calculator: Gross to Net | ZEROZERO ACCOUNTING',
-      metaDescription: 'Calculate gross to net or net to gross salary in Kosovo. Free calculator for salaries, payroll tax and pension contributions.',
+      metaDescription: 'Calculate gross to net or net to gross salary in Kosovo. Free calculator for payroll tax and pension contributions, with examples and no registration.',
       metaKeywords: ['salary calculator Kosovo', 'payroll calculator Kosovo', 'gross salary', 'net salary', 'gross to net', 'net to gross', 'payroll tax Kosovo', 'pension contributions Kosovo'],
       h1: 'Kosovo Salary Calculator: Gross to Net and Net to Gross',
       intro: [
@@ -473,7 +473,7 @@ export function dictionary() {
       title: 'Meet Hafiz Bajraktari',
       intro: 'The founder of ZEROZERO ACCOUNTING and your accounting partner.',
       metaTitle: 'Hafiz Bajraktari, Certified Accountant | ZEROZERO ACCOUNTING',
-      metaDescription: 'Hafiz Bajraktari, founder and CEO of ZEROZERO ACCOUNTING in Prishtina: certified accountant and court-appointed financial expert.',
+      metaDescription: 'Hafiz Bajraktari, founder and CEO of ZEROZERO ACCOUNTING in Prishtina: certified accountant and court-appointed financial expert. Works directly with clients.',
       metaKeywords: ['Hafiz Bajraktari', 'ZEROZERO ACCOUNTING', 'certified accountant Kosovo', 'financial expert Kosovo', 'accountant Prishtina'],
       members: [
         {

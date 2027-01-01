@@ -24,6 +24,7 @@ export const SITE = {
   facebook: 'https://www.facebook.com/profile.php?id=61561896255149',
   instagram: 'https://www.instagram.com/zerozeroaccounting/',
   whatsapp: 'https://wa.me/38349140450',
+  tiktok: 'https://www.tiktok.com/@zerozeroks',
 } as const
 
 export type Locale = 'en' | 'sq' | 'de' | 'tr'

@@ -23,7 +23,7 @@ const descriptions: Record<Locale, { org: string; site: string }> = {
   },
 }
 
-const sameAs = [SITE.facebook, SITE.instagram, SITE.mapsUrl]
+const sameAs = [SITE.facebook, SITE.instagram, SITE.tiktok, SITE.mapsUrl]
 
 const address = {
   '@type': 'PostalAddress',
